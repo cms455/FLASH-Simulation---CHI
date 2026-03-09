@@ -1,0 +1,221 @@
+#!/usr/bin/env python
+
+import os
+import fnmatch
+import re
+import string
+import sys
+import numpy as np
+import matplotlib
+import matplotlib.pyplot as plt
+from   matplotlib import cm
+
+
+def usage ():
+    print " Usage: ./THSCfiles2pdf all          (converts ALL Thomson scattering files in current directory)"
+    print "        ./THSCfiles2pdf <filenames>  (converts selected files in current directory)"
+
+def informUser ():
+    print "\n"
+    print "**************************************************************************************"
+    print "*   Wellcome to the Thomson Scattering Detector Screen ASCII file -> PDF Converter   *"
+    print "**************************************************************************************"
+    print "\n"
+    print " Matplotlib Version used:", matplotlib.__version__
+    print "\n"
+    print " Current type options for the PDF converter:"
+    print "\n"
+    print "     1: Absolute scattering intensities"
+    print "     2: Relative [0-1] scattering intensities"
+    print "\n"
+    print " Output: filename               -> filename_2Dplot.pdf"
+    print "         all filename_timelabel -> filename_TimeResolved.pdf"
+    print "\n"
+
+def getUserInput ():
+    print "Enter desired Scattering Intensity Output"
+    outputType = input ("Scattering Intensity Type (1 or 2): ")
+    if outputType == 1:
+       scatteredIntensityType = 'absolute'
+    elif outputType == 2:
+       scatteredIntensityType = 'relative'
+    else:
+       print "No proper Scattering Intensity Output chosen!"
+       sys.exit (0)
+    return scatteredIntensityType
+            
+if __name__ == "__main__":
+
+     argList = sys.argv[1:]   # gets a list of all arguments
+     sizeArgList = len (argList)
+
+     if (sizeArgList == 0):
+         usage ()
+         sys.exit (0)
+     if (argList[0] == "all"):
+         files = os.listdir (os.curdir)
+     else:
+         files = argList
+#
+#       Check, if there are Thomson detector files present in the user's list
+#       of files.
+#
+     ThscFiles = []
+     for fileName in files:
+         match = re.search ('ThscDetectorFile',fileName)
+         if match and os.path.isfile (fileName):
+            ThscFiles.append (fileName)
+
+     if len (ThscFiles) == 0:
+        print "No Thomson scattering files to convert!"
+        sys.exit (0)
+#
+#       Thomson detector files are present. Generate unique lists of (excluding
+#       any .pdf files):
+#
+#           1) Thomson detector file names for 2D plots 
+#           2) All of the Thomson detector files (2D and potentially 3D files
+#              with time labels)
+#
+#    ...Explanation of pattern search:
+#
+#                [\d\.E\-\+\_]      : this represents any character of the set {0-9,.,E,-,+,_}
+#                the * afterwards   : search for repetitions of [\d\.E\-\+\_]
+#                [\d\.E\-\+\_]*     : this represents any sequence of the set {0-9,.,E,-,+,_}
+#                (?!\.pdf)          : exclude string .pdf from the search
+#                \Z                 : all that comes before should be at the end of the file name
+#
+#       The (?!\.pdf)\Z prevents an attempt conversion of already present .pdf files.
+#
+#
+     informUser ()
+
+     scatteredIntensityType = getUserInput ()
+
+     if scatteredIntensityType == 'absolute':
+        intensityLabel = 'Absolute Scattered Intensity'
+     elif scatteredIntensityType == 'relative':
+        intensityLabel = 'Relative Scattered Intensity'
+
+     files          = ThscFiles
+     ThscFiles      = []
+     ThscFiles2D    = []
+     ThscFiles3D    = []
+     directoryFiles = os.listdir (os.curdir)
+
+     for fileName in files:
+         nameLabels = string.split (fileName,'_')
+         numberLabels = len (nameLabels)
+         fileName2D = nameLabels [0] + '_' + nameLabels [1]
+
+         if fileName2D not in ThscFiles2D:
+            ThscFiles2D.append (fileName2D)
+            fileNameSearch = fileName2D + '[\d\.E\-\+\_]*(?!\.pdf)\Z'
+
+            for directoryFile in directoryFiles:
+                match = re.search (fileNameSearch, directoryFile)
+                if match:
+                   ThscFiles.append (directoryFile)
+                   if directoryFile != fileName2D:
+                      ThscFiles3D.append (directoryFile)
+#
+#     print "\n".join(ThscFiles)
+#     print 
+#     print "\n".join(ThscFiles2D)
+#     print 
+#     print "\n".join(ThscFiles3D)
+#
+#     exit ()
+#
+#       Generate all 2D and 3D plots.
+#
+     for fileName2D in ThscFiles2D:
+
+         print "Converting 2D Thomson scattering detector file",fileName2D,"..."
+         data = np.loadtxt (fileName2D)
+
+         if scatteredIntensityType == 'relative':
+            maxValue = max (data[:,1])
+            if maxValue == 0.0:
+               print "2D Thomson scattering detector file",fileName2D,"has only zeros!"
+               print "Cannot create relative Intensity 2D plot! Creating absolute instead!"
+            else:
+               data[:,1] = data[:,1] / maxValue
+
+         plt.figure (figsize = (10,10))
+         plt.plot (data[:,0],data[:,1],'k-')                    # k- is black solid line
+         plt.xlabel ("Wavelength in nm")
+         plt.ylabel (intensityLabel)
+         plt.title ("Total Thomson Scattering for " + fileName2D)
+         plt.savefig (fileName2D + '_2Dplot.pdf')
+#         plt.show ()
+         plt.close ()
+
+         fileNames3D = fnmatch.filter (ThscFiles3D, fileName2D + '*')
+#
+#       Array containing the time-labeled files is not guaranteed to be time ordered.
+#       Extract the time label and get the sorting indices in ascending time order.
+#
+         if len (fileNames3D) > 0:
+
+            sizeT = len (fileNames3D)                           # dimension of time array
+            t = np.empty ([sizeT],dtype=float)
+
+            for fileName3D in fileNames3D:
+                nameLabels = string.split (fileName3D,'_')      # extract time from file
+                n = fileNames3D.index (fileName3D)              # index of current time in array
+                t [n] = float (nameLabels [len (nameLabels)-1]) # as string and convert
+
+            tmin = min (t)                                       # smallest time
+            tmax = max (t)                                       # largest time
+            tindex = np.argsort (t)                              # time indices in ascending order
+
+            for n in xrange (0,sizeT):
+
+                fileIndex  = tindex [n]
+                fileName3D = fileNames3D [fileIndex]
+                data       = np.loadtxt (fileName3D)
+
+                print "Adding 3D Thomson scattering time labeled detector file",fileName3D,"..."
+
+                if n == 0:
+
+                   sizeX = len (data [:,0])
+                   xmin  = data [0        ,0]
+                   xmax  = data [sizeX - 1,0]
+
+                   if (sizeX != len (data[:,1])):
+                       print "Data size mismatch in Thomson scattering detector file",fileName3D,"!"
+                       sys.exit ()
+                   x = np.empty ([sizeX,sizeT],dtype=float)
+
+                else:
+
+                   if ((sizeX != len (data[:,0])) or (sizeX != len (data[:,1]))):
+                       print "Data size mismatch in Thomson scattering detector file",fileName3D,"!"
+                       sys.exit ()
+
+                   if ((xmin != data[0,0]) or (xmax != data[sizeX - 1,0])):
+                       print "X-axis extent mismatch in Thomson scattering detector file",fileName3D,"!"
+                       sys.exit ()
+
+                x [:,n] = data [:,1]
+
+            if scatteredIntensityType == 'relative':
+               maxValue = np.amax (x)
+               if maxValue == 0.0:
+                  print "Time resolved Thomson scattering detector files for",fileName2D,"have only zeros!"
+                  print "Cannot create relative Intensity Time resolved plot! Creating absolute instead!"
+               else:
+                  x [:,:] = x [:,:] / np.amax (x)
+
+            plt.figure (figsize = (10,10))
+            plt.imshow (x, cmap=cm.magma, interpolation='bicubic',extent=(tmin,tmax,xmin,xmax),aspect='auto')
+            plt.xlabel ("Simulation time in s")
+            plt.ylabel ("Wavelength in nm")
+            cbar = plt.colorbar ()
+            cbar.set_label (intensityLabel)
+            plt.title ("Time interpolation image for " + fileName2D)
+            plt.savefig (fileName2D + '_TimeResolved.pdf')
+#            plt.show ()
+            plt.close ()

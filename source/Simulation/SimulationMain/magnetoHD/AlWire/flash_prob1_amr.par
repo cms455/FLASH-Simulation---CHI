@@ -1,0 +1,171 @@
+############################################################
+######            AL WIRE TEST PROBLEM                ######
+######            Problem 1: Constant Resistivity     ###### 
+######                                                ######
+#  Author: Leland Ellison                                  #
+#                                                          #
+#  Description:                                            #
+#      Cylindrical MHD test problem with a conductor       #
+#  on axis, constant resistivity, driven with a constant   #
+#  current. Analytic solution for B(r, t) and T(r,t)       #
+#  is available in terms of series of Bessel functions.    #
+#                                                          #
+#  Setup command:                                          #
+#  ./setup magnetoHD/AlWire -auto -2d +cylindrical +pm4dev +usm 
+############################################################
+
+run_comment = "Testing mag diffusion + circuits"
+log_file    = "alwire.log"
+basenm      = "alwire_"
+unitsystem="none"
+
+###########################
+#                         #
+#  USER SIM PARAMETERS    #
+#                         #
+###########################
+
+probType = 1  # 1: Constant Resistivity 2: Spatially varying resistivity 
+
+sim_rWire = 0.1     # Wire radius [cm]
+sim_densWire = 2.7  # Wire density [g/cm3]
+sim_densVac = 1e-6  # Vacuum density [g/cm3]
+#      Resistivity of Aluminum in [s]: ~3.1e-18
+#      Resistivity of Aluminum in 'none' units: ~222.5
+#      222.5 = c^2/4pi* 3.1E-18 
+sim_eta0 = 222.5    # Wire resistivity, const or et0*r**2
+
+###########################
+#                         #
+#     TIME PARAMETERS     #
+#                         #
+###########################
+tmax           = 5e-6      # stop time in s
+dtmin          = 1.0e-15    # minimum timestep in s
+dtinit         = 1.0e-13    # Initial timestep in s
+dtmax          = 5e-8       # Maximum allowable timestep in us
+nend           = 1000000    # Maximum number of steps to take
+tstep_change_factor = 2.0   # Maximum timestep changes
+cfl            = 0.3        # dt_hydro multiplier
+## Timestep multipliers
+dt_diff_factor  = 1.e20     # Set large for implicit
+
+##########################
+#                        #
+#     I/O PARAMETERS     #
+#                        #
+##########################
+
+### Checkpoint Options  ###
+checkpointFileIntervalTime = 1e-6
+#checkpointFileIntervalStep = 1
+
+### Plot Options ###
+plotFileNumber       = 0
+#plotFileIntervalStep = 100
+plotFileIntervalTime = 1e-6
+plot_var_1           = "dens"
+plot_var_2           = "magz"
+plot_var_3           = "temp"
+plot_var_4           = "pres"
+plot_var_5           = "cury"
+
+### Restart Options ###
+restart              = .false.
+#checkpointFileNumber = 0
+
+###########################
+#                         #
+#     MESH PARAMETERS     #
+#                         #
+###########################
+geometry = "cylindrical"
+
+# Domain size:
+xmin            = 0.0    # radial direction
+xmax            = 0.15    
+ymin            = 0.0    # axial direction
+ymax            = 0.1
+
+# AMR settings
+nblockx	        = 16     # total blocks in x direction - Level 1
+nblocky	        = 16     # total blocks in y direction - Level 1
+lrefine_min	    = 1
+lrefine_max     = 3 
+nrefs           = 10   # Evaluate refinement criteria every nrefs cycles
+refine_var_1	= "magz"
+eintSwitch	= 0.0
+flux_correct    = .true.   # AMR Flux conservation
+
+############################
+#                          #
+#     HYDRO PARAMETERS     #
+#                          #
+############################
+useHydro = .false.   # false to turn off hydro motion
+ 
+useDiffuseVisc   = .false.
+useViscosity		= .false.
+#diff_visc_nu 		= 4.0E-4
+
+# Hydro boundary conditions:
+xl_boundary_type = "axisymmetric" 
+xr_boundary_type = "circuit" 
+yl_boundary_type = "periodic"
+yr_boundary_type = "periodic"
+zl_boundary_type = "outflow"
+zr_boundary_type = "outflow"
+
+##########################
+#                        #
+#     EOS PARAMETERS     #
+#                        #
+##########################
+eosModeInit        = "dens_temp" 
+hy_eosModeGc       = "dens_temp" 
+eos_singlespeciesa = 1.0
+eos_singlespeciesz = 1.0
+smallt             = 1.E-10
+smallx             = 1.E-10
+smlrho             = 1.E-7
+#	Specific heats ratio
+gamma              = 1.66666666666666667
+
+##########################
+#                        #
+#     MHD PARAMETERS     #
+#                        #
+##########################
+
+#	DivB control switch
+killdivb	= .true.
+# Resistivity
+useDiffuse	= .true.
+useMagneticResistivity	= .true.
+useMagHarmonicAvg = .true.
+resistivitySolver = "implicit"
+resistivityForm = "perpendicular"
+res_mt_materialModel="Constant"
+resistivity = 222.5
+res_useVac = .true.
+res_vacuumModel = "dens"
+res_vacDens = 1.E-3
+res_vacRes  = 1.E8
+diff_useQOhmEdgeMethod = .true.
+diff_magThetaImplct = 1.0
+diff_magzXlBoundaryType = "neumann"
+diff_magzXrBoundaryType = "circuit"
+diff_magzYlBoundaryType = "neumann"
+diff_magzYrBoundaryType = "neumann"
+diff_magzZlBoundaryType = "neumann"
+diff_magzZrBoundaryType = "neumann"
+
+gr_hypreMag_SolverType = "HYPRE_GMRES"
+gr_hypreMag_MaxIter = 1000
+gr_hypreMag_reltol = 1.e-10
+gr_hypreMag_Floor = 0.0
+
+conserveAngField = .true.   # Required for hy_fullSpecMsFluxHandling+MHD
+conserveAngMom = .false.
+
+circ_currFile = "current_prob1.dat"

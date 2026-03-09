@@ -1,0 +1,56 @@
+#	Configuration file for the Relativistic 2D Riemann  problem
+
+REQUIRES Driver
+REQUIRES physics/Hydro
+REQUIRES physics/Eos
+
+D sim_dens1 Density in Upper Right region
+D sim_velx1 Velocity in Upper Right region
+D sim_vely1 Velocity in Upper Right region
+D sim_pres1 Pressure in Upper Right region
+
+D sim_dens2 Density in Upper Left region
+D sim_velx2 Velocity in Upper Left region
+D sim_vely2 Velocity in Upper Left region
+D sim_pres2 Pressure in Upper Left region
+
+D sim_dens3 Density in Lower Right region
+D sim_velx3 Velocity in Lower Right region
+D sim_vely3 Velocity in Lower Right region
+D sim_pres3 Pressure in Lower Right region
+
+D sim_dens4 Density in Lower Left region
+D sim_velx4 Velocity in Lower Left region
+D sim_vely4 Velocity in Lower Left region
+D sim_pres4 Pressure in Lower Left region
+
+D sim_smallP small pres
+D sim_smallX
+
+PARAMETER sim_smallP REAL 1e-12
+PARAMETER sim_smallX REAL 1.e-12
+
+PARAMETER sim_dens1 REAL 1.5
+PARAMETER sim_velx1 REAL 0.
+PARAMETER sim_vely1 REAL 0.
+PARAMETER sim_pres1 REAL 1.5
+
+PARAMETER sim_dens2 REAL 0.5323
+PARAMETER sim_velx2 REAL 1.206
+PARAMETER sim_vely2 REAL 0.
+PARAMETER sim_pres2 REAL 0.3
+
+PARAMETER sim_dens3 REAL 0.138
+PARAMETER sim_velx3 REAL 1.206
+PARAMETER sim_vely3 REAL 1.206
+PARAMETER sim_pres3 REAL 0.029
+
+PARAMETER sim_dens4 REAL 0.5323
+PARAMETER sim_velx4 REAL 0.
+PARAMETER sim_vely4 REAL 1.206
+PARAMETER sim_pres4 REAL 0.3
+
+D sim_x0 initial x location for 2DRP interaction point
+PARAMETER sim_x0 REAL 0.8
+D sim_y0 initial y location for 2dRP interaction point
+PARAMETER sim_y0 REAL 0.8

@@ -1,0 +1,110 @@
+# Runtime parameters for the proton emission validation test.
+
+basenm            = "PEval_"
+useProtonEmission = .true.
+
+##########################
+#  PARTICLES PARAMETERS  #
+##########################
+
+keepLostParticles  = .false.
+
+################################
+#  PROTON EMISSION PARAMETERS  #
+################################
+
+pem_maxProtonCount            = 10000
+pem_printMain                 = .true.
+pem_printDetectors            = .true.
+pem_printProtons              = .false.
+pem_cellStepTolerance         = 1.0e-12
+pem_cellWallThicknessFactor   = 1.0e-12
+pem_ignoreElectricalField     = .true.        # default true
+pem_screenProtonBucketSize    = 10000
+pem_detectorFileNameTimeStamp = .false.       # do not add time stamp to detector file name
+pem_useParabolicApproximation = .true.
+pem_RungeKuttaMethod          = "CashKarp45"  # is default, others -> BogShamp23,Fehlberg34
+pem_opaqueBoundaries          = .false.
+pem_emissionConeHalfApexAngle = 5.0           # degrees
+pem_emissionConeCenterX       = 1.5           # 
+pem_emissionConeCenterY       = 5.0           # have emission cone directed to center of detector screen
+pem_emissionConeCenterZ       = 1.5           # 
+pem_xxxxFuelFractionD         = 1.0           # the only species 'xxxx' has only deuterium
+
+
+pem_numberOfDetectors = 1
+
+pem_detectorCenterX_1           = 1.5               # place detector at center of domain XZ plane
+pem_detectorCenterY_1           = 5.0               # place detector behind domain in XZ plane
+pem_detectorCenterZ_1           = 1.5               # place detector at center of domain XZ plane
+pem_detectorNormalX_1           = 0.0               #
+pem_detectorNormalY_1           = 1.0               # place detector screen normal to XZ plane
+pem_detectorNormalZ_1           = 0.0               #
+pem_detectorSideLength_1        = 3.0               # detector screen covers all domain
+pem_detectorSideTiltingAngle_1  = 0.0               # no tilting of the screen
+pem_detectorSideTiltingAxis_1   = "z"               #
+
+##########################
+# SIMMULATION PARAMETERS #
+##########################
+
+sim_xCenter                  = 1.5
+sim_zCenter                  = 1.5
+sim_clockwiseB               = .false.     # i.e. a radially outward force
+sim_magneticFluxDensity      = 0           # zero Gauss, emitted protons not deflected
+sim_printBlockVariables      = .false.
+sim_cellNumberEmittedProtons = 10
+
+#######################
+#  HYDRO PARAMETERS   #
+#######################
+#
+# No HYDRO parameters needed! HYDRO not included in setup!
+#
+#######################
+#    EOS PARAMETERS   #
+#######################
+#
+# No EOS parameters needed! EOS not included in setup!
+#
+#########################
+#   OUTPUT PARAMETERS   #
+#########################
+#
+# No IO parameters needed! IO is included in setup, but no IO is performed!
+#
+#######################
+#   TIME PARAMETERS   #
+#######################
+tmax           = 1.0e-08
+dtmin          = 1.0e-15  # irrelevant -> no Hydro
+dtinit         = 1.0e-14  # irrelevant -> no Hydro
+dtmax          = 1.0e-11  # irrelevant -> no Hydro
+nend           = 1        # irrelevant -> no Hydro
+
+#######################
+#   MESH PARAMETERS   #
+#######################
+
+geometry = cartesian
+
+xmin = 0.0
+xmax = 3.0
+ymin = 0.0
+ymax = 1.0
+zmin = 0.0
+zmax = 3.0
+
+xl_boundary_type  = "outflow"
+xr_boundary_type  = "outflow"
+yl_boundary_type  = "outflow"
+yr_boundary_type  = "outflow"
+zl_boundary_type  = "outflow"
+zr_boundary_type  = "outflow"
+
+lrefine_min = 1
+lrefine_max = 1
+
+Nblockx = 3         # Number of top-level blocks for x direction
+Nblocky = 1         # Number of top-level blocks for y direction
+Nblockz = 3         # Number of top-level blocks for y direction

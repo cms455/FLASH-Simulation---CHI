@@ -1,0 +1,14 @@
+# Config file for the Opacity/OpacityMain/method/Tabulated unit
+
+D control parameter indicating use of logarithmic opacities
+PARAMETER eos_useLogTables BOOLEAN TRUE
+
+D use geometric spacing for density/temperature grid in interpolated sesame tables. When false linear spacing is used
+PARAMETER eos_tabUseGeoSpace BOOLEAN TRUE
+
+USESETUPVARS MoreDataFiles
+IF MoreDataFiles
+  DATAFILES *.imx
+ENDIF
+
+REQUIRES ./Hdf5TableRead

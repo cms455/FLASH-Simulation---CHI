@@ -1,0 +1,44 @@
+How HYPRE Is Used In FLASH
+==========================
+
+FLASH uses HYPRE for solving parabolic PDEs, as part of a scheme for
+advancing diffusive terms in multiphysics applications that also
+include, in the typical three-temperature HEDP case, hyperbolic terms
+(hydrodynamics / MHD) and various sorts of source terms. A typical
+application will, for each time step,
+
+ (1) advance electron energy (electron thermal conduction);
+ (2) (aaybe) advance ion internal energy (ion thermal conduction);
+ (3) advance radiation energy in multiple energy groups (flux-limited
+     diffusion approximation).
+
+The essential work of each those advances requires solving an elliptic
+PDE (not a system) which is discretized to have the form
+
+     A \cdot x = b,
+
+for the unknown vector b representing values of a temperature (cases
+(1) and (2)) or group-specific radiation energy density (case (3)) in
+all cells of an AMR grid.  Here the rhs b is explicitly given by the
+previous state of the solution. The matrix A is constructed as a
+discrete representation of \div \dot K \grad plus some diagonal terms,
+where K represents a field of coefficients that may exhibit strong
+location dependence. The Connectivity of the Matrix is determined by
+relatively simple stencils for the differential terms based on
+multilinear approximations, so that in 3D, each cells couples to 6
+neighbors in uniform parts of the domain and up to 15 neigbors at
+resolution jumps of the AMR grid. (Ongoing code development for
+anisotropic conduction for (1) and (2) will require larger stencils.)
+A semi-structured HYPRE grid is constructed for storing the matrix and
+handing it to HYPRE for solving.  We use either preconditioned
+conjugate gradient or GMRES as solvers, with BoomerAMG as
+preconditioner.  The number of energy groups determines the number of
+independent linear problems that need to be solved for (3). We expect
+great benefit to the fidelity of simulations from increasing the
+resolution in frequency space and thus increasing the number of energy
+groups, because the opacities and thus the coefficients K depend
+strongly on group frequency. The diffusions solves (3) can easily
+dominate the total compute time even for moderate numbers of energy
+groups, say 10 or less. Improvements in the efficiency of HYPRE
+solvers and preconditioners can therefore directly improve the quality
+of possible HEDP simulations.

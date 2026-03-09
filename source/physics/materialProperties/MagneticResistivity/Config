@@ -1,0 +1,12 @@
+# Config file for source/physics/materialProperties/MagneticResistivity
+
+DEFAULT MagneticResistivityMain
+
+CHILDORDER localAPI
+
+D useMagneticResistivity flags whether the magnetic resistivity material property is being used
+
+PARAMETER useMagneticResistivity BOOLEAN CONSTANT FALSE
+
+D res_addAnomRes  adds anomalous resistivity to classic calculation
+PARAMETER res_addAnomRes BOOLEAN FALSE

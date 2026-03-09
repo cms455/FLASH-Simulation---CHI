@@ -1,0 +1,13 @@
+# Config file for the Circuit unit (McBride implementation).
+
+# need Diffuse_getQOhm if using mag. energy Vt method
+REQUIRES physics/Diffuse/DiffuseMain/Unsplit/MHD
+
+DATAFILES Voc_PRSTAB_Fig11.dat
+
+D circ_cylLength  Cylinder length used in B-flux calculation for 1D sims
+PARAMETER circ_cylLength REAL 1.0
+
+D circ_voltFile   Name of the file that holds the voltage data
+PARAMETER circ_voltFile STRING "voltage.dat"
+

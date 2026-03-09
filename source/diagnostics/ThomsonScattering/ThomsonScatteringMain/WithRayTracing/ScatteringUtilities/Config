@@ -1,0 +1,6 @@
+# 
+#  Keyword DATAFILES invokes copying of all specified files to the object directory
+#  where the simulation will be run. * is a wildcard sequence.
+#
+
+DATAFILES thsc_dZFunctionData*

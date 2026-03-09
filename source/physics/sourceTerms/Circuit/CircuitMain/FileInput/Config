@@ -1,0 +1,7 @@
+# Config file for the Circuit unit (FileInput implementation).
+
+D circ_currFile   Name of the file that holds the current data
+PARAMETER circ_currFile STRING "current.dat"
+
+D circ_calcPower flag to calculate power dissipated by the circuit element representing the MHD domain
+PARAMETER circ_calcPower BOOLEAN FALSE

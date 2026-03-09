@@ -1,0 +1,157 @@
+#	Runtime parameters for the 2D anisotropic conduction test problem.
+#	Please also look at default.par for more runtime parameters in the object directory
+
+#      Setup command: ./setup -auto magnetoHD/AnisoCond +cartesian +nofbs +usm3t +supportAnisoCond
+#
+
+# Turn off hydro
+useHydro = .false.
+updateHydroFluxes = .false.
+
+#	Specific heats ratio
+gamma		= 1.6667
+eosModeInit        = "dens_temp_gather"
+eosMode            = "dens_ie_gather"
+eos_singlespeciesa = 1.0
+eos_singlespeciesz = 1.0
+
+#       Grid dimensionality and geometry
+geometry	= "cartesian"
+
+
+#	Size of computational volume
+xmin		= -1.
+xmax		= 1.
+ymin		= -1.
+ymax		= 1.
+zmin		= -1.
+zmax		= 1.
+
+
+#	Boundary conditions
+xl_boundary_type = "outflow"
+xr_boundary_type = "outflow"
+yl_boundary_type = "outflow"
+yr_boundary_type = "outflow"
+zl_boundary_type = "outflow"
+zr_boundary_type = "outflow"
+
+
+#	Parameters for initial model
+#	Density (g/cc), temperature (keV), and magnetic field (T)
+rhoinit		= 0.1
+tempinit	= 1.0
+bxinit		= 0.0
+byinit		= 10.0
+bzinit		= 0.0
+
+
+#	Simulation (grid, time, I/O) parameters
+run_comment	= "3D anisotropic conduction problem (B=10)"
+log_file        = "3d_aniso_cond_B10.log"
+basenm          = "3d_aniso_cond_B10_"
+restart         = .false.
+#checkPointFileNumber=1
+#plotFileNumber  = 1
+nend            = 1000000
+tmax            = 100.e-9
+cfl		= 0.8
+dtmax		= 1.0e-9
+plot_var_1	= "dens"
+plot_var_2	= "tele"
+plot_var_3	= "tion"
+plot_var_4	= "trad"
+plot_var_5	= "magx"
+plot_var_6	= "magy"
+
+
+checkpointFileIntervalTime = 5.e-9
+plotFileIntervalTime = 2.0e-9
+
+
+#	AMR parameters
+nblockx	= 1
+nblocky	= 1
+nblockz = 1
+
+
+#	DivB control switch
+killdivb	= .true.
+
+#	Flux Conservation for AMR
+flux_correct    = .true.
+
+## Conduction
+useDiffuse = .true.
+useConductivity = .true.
+diff_useEleCond = .true.
+diff_useIonCond = .true.
+diff_anisoCondForEle = .true.
+diff_useCrossCond = .true.
+diff_thetaImplct               = 1.
+diff_ionThetaImplct               = 1.
+gr_hypreSolverType = "HYPRE_GMRES"
+
+diff_eleXlBoundaryType = "neumann"
+diff_eleXrBoundaryType = "neumann"
+diff_eleYlBoundaryType = "neumann"
+diff_eleYrBoundaryType = "neumann"
+diff_eleZlBoundaryType = "neumann"
+diff_eleZrBoundaryType = "neumann"
+
+diff_ionXlBoundaryType = "neumann"
+diff_ionXrBoundaryType = "neumann"
+diff_ionYlBoundaryType = "neumann"
+diff_ionYrBoundaryType = "neumann"
+diff_ionZlBoundaryType = "neumann"
+diff_ionZrBoundaryType = "neumann"
+
+## -------------------------------------------------------------##
+##  SWITCHES SPECIFIC TO THE UNSPLIT STAGGERED MESH MHD SOLVER  ##
+#	I. INTERPOLATION SCHEME:
+order		= 2      # Interpolation order (First/Second order)
+slopeLimiter    = "mc"   # Slope limiters (minmod, mc, vanLeer, hybrid, limited)
+LimitedSlopeBeta= 1.     # Slope parameter for the "limited" slope by Toro
+charLimiting	= .true. # Characteristic limiting vs. Primitive limiting
+
+
+#	II. MAGNETIC(B) AND ELECTRIC(E) FIELDS:
+E_modification	= .true.           # High order algorithm for E-field construction
+energyFix	= .true.           # Update magnetic energy using staggered B-fields
+ForceHydroLimit	= .false.          # Pure Hydro Limit (B=0)
+prolMethod      = "injection_prol" # Prolongation method (injecton_prol, balsara_prol)
+
+
+#	III. RIEMANN SOLVERS:
+RiemannSolver	= "Roe"       # Roe, HLL, HLLC, HLLD, LF
+shockInstabilityFix = .false. # Carbuncle instability fix for the Roe solver
+entropy         = .false.     # Entropy fix for the Roe solver
+
+
+#	IV. STRONG SHOCK HANDELING SCHEME:
+shockDetect	= .false.     # Shock Detect for numerical stability
+## -------------------------------------------------------------##
+
+
+#	The parameters below are only necessary for the Uniform Grid
+
+iGridSize	= 16	#defined as nxb * iprocs
+jGridSize	= 16	#defined as nyb * jprocs
+kGridSize	= 16	#defined as nzb * kprocs
+iProcs		= 1	#num procs in i direction
+jProcs		= 1	#num procs in j direction
+kProcs		= 1	#num procs in k direction
+
+# When using UG, iProcs, jProcs and kProcs must be specified.
+# These are the processors along each of the dimensions
+# FIXEDBLOCKSIZE mode ::
+#	When using fixed blocksize, iGridSize etc are redundant in
+#	runtime parameters. These quantities are calculated as 
+#	iGridSize = NXB*iprocs
+#	jGridSize = NYB*jprocs
+#	kGridSize = NZB*kprocs
+# NONFIXEDBLOCKSIZE mode ::
+#	iGridSize etc must be specified. They constitute the global
+#	number of grid points in the physical domain without taking 
+#	the guard cell into account. The local blocksize is calculated
+#	as iGridSize/iprocs  etc.

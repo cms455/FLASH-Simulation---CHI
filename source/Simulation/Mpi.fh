@@ -1,0 +1,13 @@
+#ifdef HAVE_MPIF08_MODULE
+
+   use mpi_f08
+
+#elif defined(HAVE_MPI_MODULE)
+
+   use mpi
+
+#else
+
+   include "mpif.h"
+
+#endif

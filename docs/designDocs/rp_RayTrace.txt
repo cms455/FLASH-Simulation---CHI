@@ -1,0 +1,4 @@
+
+physics/RayTrace
+    useRayTrace [BOOLEAN] CONSTANT [FALSE]
+        flag indicating whether to use RayTrace unit

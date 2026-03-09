@@ -1,0 +1,9 @@
+#       Config file for Circuit unit
+
+DEFAULT CircuitMain
+
+D useCircuit flags whether the Circuit source term is being used
+PARAMETER useCircuit BOOLEAN CONSTANT FALSE
+
+# localAPI comes earlier while linking so can be overriden easily
+CHILDORDER localAPI

@@ -1,0 +1,32 @@
+set(CMAKE_MODULE_PATH /Users/adamreyes/Documents/research/repos/FLASH/tools/cmake)
+# look for packages
+set(PYBIND11_DIR /opt/homebrew/lib/python3.11/site-packages/pybind11)
+set(MPI_DIR "/usr/local/flash-deps/openMPI")
+set(HDF5_PATH "/usr/local/flash-deps/hdf5")
+set(HYPRE_DIR "/usr/local/flash-deps/hypre2.29")
+
+include_directories
+
+# find_package(PYBIND11 REQUIRED)
+# find_package(HDF5)
+
+# set(MPI_HOME ${MPI_DIR})
+
+
+# find_package(HYPRE REQUIRED)
+# Find include directories
+
+
+# specify compilers
+set(CMAKE_Fortran_COMPILER  ${MPI_DIR}/bin/mpif90)
+set(CMAKE_C_COMPILER  ${MPI_DIR}/bin/mpicc)
+set(CMAKE_CXX_COMPILER ${MPI_DIR}/bin/mpicxx)
+find_package(MPI REQUIRED )
+
+#compiler flags
+set(F90FLAGS "-ffree-line-length-0 -fdefault-real-8 -fdefault-double-8 -fallow-argument-mismatch")
+set(CFLAGS "")
+set(CXXFLAGS "")
+
+#library specific flags
+set(CFLAGS_HDF5 "-DH5_USE_16_API")

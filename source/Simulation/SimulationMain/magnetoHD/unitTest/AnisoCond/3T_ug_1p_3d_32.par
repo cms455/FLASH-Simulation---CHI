@@ -1,0 +1,160 @@
+#	Runtime parameters for Anisotropic Conduction Test
+#	Please also look at default.par for more runtime parameters in the object directory
+
+#      Setup command: ./setup -auto magnetoHD/unitTest/AnisoCond -3d +cartesian +nofbs +usm3T \
+#                             -unit=physics/Eos/EosMain/multiTemp/Gamma \
+#                             -unit=physics/materialProperties/Conductivity/ConductivityAniso/Constant \
+#			      +supportAniso
+
+# Turn off hydro
+useHydro = .false.
+updateHydroFluxes = .false.
+
+#	Specific heats ratio
+gamma		= 1.6667
+eosModeInit        = "dens_temp_equi"
+eosMode            = "dens_ie_gather"
+#eos_combinedTempRule = 0
+eos_singlespeciesa = 1.0
+eos_singlespeciesz = 1.0
+
+#       Grid dimensionality and geometry
+geometry	= "cartesian"
+
+
+#	Size of computational volume
+xmin		= -1.
+xmax		= 1.
+ymin		= -1.
+ymax		= 1.
+zmin		= -1.
+zmax		= 1.
+
+
+#	Boundary conditions
+xl_boundary_type = "outflow"
+xr_boundary_type = "outflow"
+yl_boundary_type = "outflow"
+yr_boundary_type = "outflow"
+zl_boundary_type = "outflow"
+zr_boundary_type = "outflow"
+
+
+#	Parameters for initial model
+#	Density (g/cc), temperature (keV), and magnetic field (T)
+rhoinit		= 0.1
+tempinit	= 1.0
+bxinit		= 0.0
+byinit		= 10.0
+bzinit		= 0.0
+toff		= 30.0e-9
+maxTol		= 1.0e-3
+
+#	Simulation (grid, time, I/O) parameters
+run_comment	= "Anisotropic Conduction Test Problem"
+log_file        = "aniso_cond.log"
+basenm          = "aniso_cond_"
+restart         = .false.
+checkPointFileNumber=0
+checkpointFileIntervalTime = 1.0
+checkpointFileIntervalStep = 1
+nend            = 100
+tmax            = 0.5e-9
+cfl		= 0.8
+
+
+#	AMR parameters
+nblockx	= 1
+nblocky	= 1
+nblockz = 1
+
+
+#	DivB control switch
+killdivb	= .true.
+
+#	Flux Conservation for AMR
+flux_correct    = .FALSE.
+
+## Thermal Conduction
+
+useDiffuse = .true.
+useConductivity = .true.
+diff_useEleCond = .true.
+diff_useIonCond = .true.
+
+diff_anisoCondForEle   = .TRUE.
+diff_anisoCondForIon   = .FALSE.
+diff_useCrossCond = .FALSE.
+
+diff_thetaImplct               = 0.5
+diff_ionThetaImplct               = 1.
+gr_hypreSolverType = "HYPRE_GMRES"
+
+## Constant values for unit test
+cond_constantIsochoric = 2.e13   # for when we do not model anisotropy
+cond_constantParallel = 2.e13
+cond_constantPerpendicular = 5.e12
+cond_constantCross = 5.e12
+
+diff_eleXlBoundaryType = "neumann"
+diff_eleXrBoundaryType = "neumann"
+diff_eleYlBoundaryType = "neumann"
+diff_eleYrBoundaryType = "neumann"
+diff_eleZlBoundaryType = "neumann"
+diff_eleZrBoundaryType = "neumann"
+
+diff_ionXlBoundaryType = "neumann"
+diff_ionXrBoundaryType = "neumann"
+diff_ionYlBoundaryType = "neumann"
+diff_ionYrBoundaryType = "neumann"
+diff_ionZlBoundaryType = "neumann"
+diff_ionZrBoundaryType = "neumann"
+
+## -------------------------------------------------------------##
+##  SWITCHES SPECIFIC TO THE UNSPLIT STAGGERED MESH MHD SOLVER  ##
+#	I. INTERPOLATION SCHEME:
+order		= 2      # Interpolation order (First/Second order)
+slopeLimiter    = "mc"   # Slope limiters (minmod, mc, vanLeer, hybrid, limited)
+LimitedSlopeBeta= 1.     # Slope parameter for the "limited" slope by Toro
+charLimiting	= .true. # Characteristic limiting vs. Primitive limiting
+
+
+#	II. MAGNETIC(B) AND ELECTRIC(E) FIELDS:
+E_modification	= .true.           # High order algorithm for E-field construction
+energyFix	= .true.           # Update magnetic energy using staggered B-fields
+ForceHydroLimit	= .false.          # Pure Hydro Limit (B=0)
+prolMethod      = "injection_prol" # Prolongation method (injecton_prol, balsara_prol)
+
+
+#	III. RIEMANN SOLVERS:
+RiemannSolver	= "Roe"       # Roe, HLL, HLLC, HLLD, LF
+entropy         = .false.     # Entropy fix for the Roe solver
+
+
+#	IV. STRONG SHOCK HANDELING SCHEME:
+shockDetect	= .false.     # Shock Detect for numerical stability
+## -------------------------------------------------------------##
+
+
+#	The parameters below are only necessary for the Uniform Grid
+
+iGridSize	= 32	#defined as nxb * iprocs
+jGridSize	= 32	#defined as nyb * jprocs
+kGridSize	= 32	#defined as nzb * kprocs
+iProcs		= 1	#num procs in i direction
+jProcs		= 1	#num procs in j direction
+kProcs		= 1	#num procs in k direction
+
+# When using UG, iProcs, jProcs and kProcs must be specified.
+# These are the processors along each of the dimensions
+# FIXEDBLOCKSIZE mode ::
+#	When using fixed blocksize, iGridSize etc are redundant in
+#	runtime parameters. These quantities are calculated as 
+#	iGridSize = NXB*iprocs
+#	jGridSize = NYB*jprocs
+#	kGridSize = NZB*kprocs
+# NONFIXEDBLOCKSIZE mode ::
+#	iGridSize etc must be specified. They constitute the global
+#	number of grid points in the physical domain without taking 
+#	the guard cell into account. The local blocksize is calculated
+#	as iGridSize/iprocs  etc.

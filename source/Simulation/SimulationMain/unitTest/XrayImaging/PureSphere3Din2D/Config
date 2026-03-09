@@ -1,0 +1,51 @@
+# The setup that tests the X-ray imaging unit.
+#
+# Sample setup line:
+#
+#   ./setup unitTest/XrayImaging/PureSphere3Din2D
+#
+#             -auto
+#             -2d
+#             -geometry=cylindrical
+#             -parfile=flash.par.all3
+#             -maxblocks=1000
+#             +XrayImaging
+#             -without-unit=physics/Hydro    (get rid of Hydro -> get rid of a ton of UNK variables using memory)
+#             -without-unit=physics/Eos      (is also not needed here)
+#             -objdir=objectXrayImaging
+#             -nxb=8
+#             -nyb=8
+#             -nzb=8
+#             -debug
+#             +noio
+#             xray_maxDetectors=3
+#             ms_maxelems=4
+#             threadXrayTrace=True           (enables threading of X-ray tracing)
+#             species=dom,sphr               (two species: one for sphere, one for rest of domain)
+#
+# The +XrayImaging shortcut activates the inclusion of the X-ray Imaging unit.
+#
+
+REQUIRES diagnostics/XrayImaging/XrayImagingMain
+
+#
+# Define unk variables to be used by X-ray imaging unit. This is necessary, because Hydro is not
+# used for setup. The variables needed are...
+#
+#   !!!this is not needed anymore, since the X-ray imaging code defines all these variables!!!
+#
+#VARIABLE bdry
+#VARIABLE dens
+#
+# Parameters
+#
+
+D       sim_sphereRadius             Radius of sphere inside domain
+D       sim_densitySphere            Density of sphere
+D       sim_densityDomain            Density of the rest of the domain
+D       sim_printBlockVariables      Print what is in each block on each processor?
+
+PARAMETER  sim_sphereRadius              REAL     -1.0
+PARAMETER  sim_densitySphere             REAL     -1.0
+PARAMETER  sim_densityDomain             REAL     -1.0
+PARAMETER  sim_printBlockVariables       BOOLEAN  false

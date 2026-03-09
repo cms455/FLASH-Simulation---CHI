@@ -1,0 +1,27 @@
+set(TEMP_PATH = ${CMAKE_MODULE_PATH})
+set(CMAKE_MODULE_PATH "")
+set(HDF5_ROOT ${HDF5_DIR})
+set(HDF5_PREFER_PARALLEL TRUE)
+find_package(HDF5 MODULE REQUIRED ${HDF5_COMPONENTS})
+set(CMAKE_MODULE_PATH ${TEMP_PATH})
+list(APPEND CFLAGS_HDF5 "-DH5_USE_16_API")
+
+ if(NOT TARGET hdf5::hdf5)
+	find_path(HDF5_INCLUDE_DIR NAMES hdf5.h HINTS ${HDF5_DIR}/include)
+	find_library(HDF5_LIBRARY NAMES hdf5 HINTS ${HDF5_DIR}/lib)
+	include(FindPackageHandleStandardArgs)
+	find_package_handle_standard_args(HDF5
+	  FOUND_VAR HDF5_FOUND
+	  REQUIRED_VARS
+	    HDF5_LIBRARY
+	    HDF5_INCLUDE_DIR
+	)
+	if(HDF5_FOUND AND NOT TARGET hdf5::hdf5)
+	  add_library(hdf5::hdf5 UNKNOWN IMPORTED)
+	  set_target_properties(hdf5::hdf5 PROPERTIES
+	    IMPORTED_LOCATION "${HDF5_LIBRARY}"
+       INTERFACE_COMPILE_OPTIONS "${CFLAGS_HDF5}"
+	    INTERFACE_INCLUDE_DIRECTORIES "${HDF5_INCLUDE_DIR}"
+	  )
+endif()
+ endif()

@@ -1,0 +1,7 @@
+#       Configuration file for DaviesWen Resistivity Unit Test
+
+PPDEFINE RES_UNITTEST
+
+REQUIRES physics/materialProperties/MagneticResistivity/MagneticResistivityMain/DaviesWen
+
+DATAFILES davieswen_coeffs.dat

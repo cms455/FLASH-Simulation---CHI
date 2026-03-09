@@ -1,0 +1,347 @@
+##python:genLines
+
+def genLines (setupvars):
+
+    yield """
+REQUIRES  Multispecies
+REQUIRES  flashUtilities/rng
+REQUIRES  numericalTools/Roots
+REQUIRES  Grid/GridParticles
+REQUIRES  diagnostics/ThomsonScattering/localAPI/WithRayTracing
+REQUIRES  diagnostics/ThomsonScattering/ThomsonScatteringMain/WithRayTracing/CreateRays
+REQUIRES  diagnostics/ThomsonScattering/ThomsonScatteringMain/WithRayTracing/Detectors
+REQUIRES  diagnostics/ThomsonScattering/ThomsonScatteringMain/WithRayTracing/InteractionRegion
+REQUIRES  diagnostics/ThomsonScattering/ThomsonScatteringMain/WithRayTracing/LaserBeams
+REQUIRES  diagnostics/ThomsonScattering/ThomsonScatteringMain/WithRayTracing/LaserPulses
+REQUIRES  diagnostics/ThomsonScattering/ThomsonScatteringMain/WithRayTracing/ScatteringUtilities
+REQUIRES  diagnostics/ThomsonScattering/ThomsonScatteringMain/WithRayTracing/Species
+REQUIRES  diagnostics/ThomsonScattering/ThomsonScatteringMain/WithRayTracing/Spectrum
+REQUIRES  diagnostics/ThomsonScattering/ThomsonScatteringMain/WithRayTracing/TraceRays
+
+PPDEFINE  FLASH_THSC
+
+D  dens_variable  The DENS variable holds the mass density in each cell.
+D  depo_variable  The DEPO variable holds the laser energy in each cell as specific energy (per mass unit).
+D  eele_variable  The EELE variable holds the electron energy in each cell.
+D  icnt_variable  The ICNT variable counts incident laser rays in each cell
+D  scnt_variable  The SCNT variable counts incident detector rays in each cell
+D  tele_variable  The TELE variable holds the electron temperature in each cell.
+D  tion_variable  The TION variable holds the ion temperature in each cell.
+D  velx_variable  The VELX variable holds the bulk velocity x-component of each cell.
+D  vely_variable  The VELY variable holds the bulk velocity y-component of each cell.
+D  velz_variable  The VELZ variable holds the bulk velocity z-component of each cell.
+
+VARIABLE dens
+VARIABLE depo
+VARIABLE eele
+VARIABLE icnt
+VARIABLE scnt
+VARIABLE tele
+VARIABLE tion
+VARIABLE velx
+VARIABLE vely
+VARIABLE velz
+
+D       thsc_cellTimeEnergyDeposition    If true, calculates cell energy deposition based only on time spent in cell
+D       thsc_cellWallThicknessFactor     Fraction of the shortest cell edge defining the cell wall thickness
+D       thsc_detectorWriteFormatX        Format string for writing out the x-axis data to detector file(s)
+D       thsc_detectorWriteFormatY        Format string for writing out the y-axis data to detector file(s)
+D       thsc_enforcePositiveNele         Rescale the number of electrons gradient such that it is always >= 0? 
+D       thsc_enforcePositiveTele         Rescale the electron temperature gradient such that it is always >= 0? 
+D       thsc_maxRayCount                 Maximum number of rays per processor
+D       thsc_numberOfDetectors           Total number of Thomson scattering detectors
+D       thsc_numberOfLaserBeams          Total number of Thomson scattering laser beams
+D       thsc_numberOfPulses              Total number of Thomson scattering laser pulses
+D       thsc_printEnergyInfo             Print details about the laser energy entering/leaving the domain?
+D       thsc_printLaserBeams             Print details about each laser beam?
+D       thsc_printDetectors              Print details about each detector?
+D       thsc_printMain                   Print details about the Thomson scattering run?
+D       thsc_printPulses                 Print details about each laser pulse?
+D       thsc_printRays                   Print details about each Thomson ray currently generated?
+D       thsc_printSpecies                Print details about the species present in the current simulation?
+D       thsc_rayDeterminism              If true, the Grid Unit will use the Sieve Algorithm to move the ray particle.
+D       thsc_rayZeroPower                Below this value (erg/s), the Thomson ray is considered to have zero power
+D       thsc_recalculateCellData         If true, the Thomson scattering calculates its own cell data for each block
+D       useThomsonScattering             Use the unit?
+D       threadThscRayTrace               Use threading when tracing the Thomson rays through each block?
+
+PARAMETER  thsc_cellTimeEnergyDeposition   BOOLEAN    false
+PARAMETER  thsc_cellWallThicknessFactor    REAL       1.0e-06
+PARAMETER  thsc_detectorWriteFormatX       STRING     "es20.10"
+PARAMETER  thsc_detectorWriteFormatY       STRING     "es20.10"
+PARAMETER  thsc_enforcePositiveNele        BOOLEAN    true
+PARAMETER  thsc_enforcePositiveTele        BOOLEAN    true
+PARAMETER  thsc_maxRayCount                INTEGER    100000
+PARAMETER  thsc_numberOfDetectors          INTEGER    -1
+PARAMETER  thsc_numberOfLaserBeams         INTEGER    -1
+PARAMETER  thsc_numberOfPulses             INTEGER    -1
+PARAMETER  thsc_printEnergyInfo            BOOLEAN    true
+PARAMETER  thsc_printLaserBeams            BOOLEAN    false
+PARAMETER  thsc_printDetectors             BOOLEAN    false
+PARAMETER  thsc_printMain                  BOOLEAN    false
+PARAMETER  thsc_printPulses                BOOLEAN    false
+PARAMETER  thsc_printRays                  BOOLEAN    false
+PARAMETER  thsc_printSpecies               BOOLEAN    false
+PARAMETER  thsc_rayDeterminism             BOOLEAN    false
+PARAMETER  thsc_rayZeroPower               REAL       1.0e-06
+PARAMETER  thsc_recalculateCellData        BOOLEAN    false
+PARAMETER  useThomsonScattering            BOOLEAN    true
+
+USESETUPVARS threadThscRayTrace
+IF threadThscRayTrace
+   PARAMETER threadThscRayTrace BOOLEAN true
+ELSE
+   PARAMETER threadThscRayTrace BOOLEAN false
+ENDIF
+"""
+
+    ##################################
+    #                                #
+    #     CREATE PULSE PARAMETERS    #
+    #                                #
+    ##################################
+
+    #   Set the maximum number of pulses:
+    #   ---------------------------------
+    #   The maximum number of pulses is in the variable thsc_maxPulses
+    #   which is added to Flash.h via a PPDEFINE statement. The default
+    #   maximum number of pulses is 1. The user can increase this number
+    #   by using the thsc_maxPulses=<new number> setup option.
+    #
+    #   Set the maximum number of pulse sections:
+    #   -----------------------------------------
+    #   Each pulse is defined by a piecewise linear function which
+    #   defines the laser power as a function of time. Each power/time
+    #   pair is called a section. The maximum number of sections per
+    #   pulse is in the variable thsc_maxPulseSections which is added to
+    #   Flash.h via a PPDEFINE statement. The default maximum number of
+    #   pulse sections is 20. The user can increase this number by using
+    #   the thsc_maxPulseSections=<new number> setup option.
+    #
+    #   Loop over the maximum number of pulses:
+    #   ---------------------------------------
+    #   Create runtime parameters to store the actual number of sections
+    #   for each pulse. Thus, thsc_numberOfSections_2 will store the
+    #   number of time/power pairs which define pulse 2.
+    #
+    #   Loop over the maximum number of sections for each pulse:
+    #   --------------------------------------------------------
+    #   We will create a runtime parameter for each time and power for
+    #   each section of each probe pulse
+
+    maxPulses = 1
+    if "thsc_maxPulses" in setupvars:
+        maxPulses = int(setupvars["thsc_maxPulses"])
+
+    maxPulseSections = 20
+    if "thsc_maxPulseSections" in setupvars:
+        maxPulseSections = int(setupvars["thsc_maxPulseSections"])
+
+    yield "PPDEFINE THSC_MAXPULSES "        + str (maxPulses)
+    yield "PPDEFINE THSC_MAXPULSESECTIONS " + str (maxPulseSections)
+
+    for i in range (maxPulses):
+
+        var1 = "thsc_numberOfSections_" + str (i+1)
+
+        yield "D " + var1 + " The number of time/power pairs (sections) for probe laser pulse " + str (i+1)
+        yield "PARAMETER " + var1 + " INTEGER -1"
+
+        for j in range (maxPulseSections):
+
+            var1 = "thsc_time_"  + str (i+1) + "_" + str (j+1)
+            var2 = "thsc_power_" + str (i+1) + "_" + str (j+1)
+
+            yield "D " + var1 + " The time (s)  for Thomson laser pulse " + str (i+1) + " section " + str (j+1)
+            yield "D " + var2 + " The power (W) for Thomson laser pulse " + str (i+1) + " section " + str (j+1)
+
+            yield "PARAMETER " + var1 + " REAL -1.0"
+            yield "PARAMETER " + var2 + " REAL -1.0"
+
+
+    ########################################
+    #                                      #
+    #     CREATE LASER BEAM PARAMETERS     #
+    #                                      #
+    ########################################
+
+    #   Set the maximum number of Thomson laser beams:
+    #   --------------------------------------
+    #   The maximum number of laser beams is in the variable thsc_maxLaserBeams, which is
+    #   added to Flash.h via a PPDEFINE statement. The default maximum number of laser beams
+    #   is 1. The user can increase this number by using the thsc_maxLaserBeams=<new number>
+    #   setup option. A runtime parameter thsc_numberOfLaserBeams is then created to store
+    #   the actual number of laser beams. Next we loop over the maximum number of laseer beams
+    #   and create the runtime parameters thsc_<property>_<beam number> to specify the properties
+    #   of each laser beam.
+
+    maxLaserBeams = 1
+    if "thsc_maxLaserBeams" in setupvars:
+        maxLaserBeams = int(setupvars["thsc_maxLaserBeams"])
+
+    yield "PPDEFINE THSC_MAXLASERBEAMS " + str (maxLaserBeams)
+
+    for i in range (maxLaserBeams):
+
+        var1  = "thsc_laserCrossSecFuncType_"    + str (i+1)
+        var2  = "thsc_laserGaussCenterMajor_"    + str (i+1)
+        var3  = "thsc_laserGaussCenterMinor_"    + str (i+1)
+        var4  = "thsc_laserGaussExponent_"       + str (i+1)
+        var5  = "thsc_laserGaussRadiusMajor_"    + str (i+1)
+        var6  = "thsc_laserGaussRadiusMinor_"    + str (i+1)
+        var7  = "thsc_laserLensSAMajor_"         + str (i+1)
+        var8  = "thsc_laserLensX_"               + str (i+1)
+        var9  = "thsc_laserLensY_"               + str (i+1)
+        var10 = "thsc_laserLensZ_"               + str (i+1)
+        var11 = "thsc_laserNoEnergyDeposition_"  + str (i+1)
+        var12 = "thsc_laserNumberOfRays_"        + str (i+1)
+        var13 = "thsc_laserPolarizationAngle_"   + str (i+1)
+        var14 = "thsc_laserPulseNumber_"         + str (i+1)
+        var15 = "thsc_laserSAMajorTorsAngle_"    + str (i+1)
+        var16 = "thsc_laserSAMajorTorsAxis_"     + str (i+1)
+        var17 = "thsc_laserTargetSAMajor_"       + str (i+1)
+        var18 = "thsc_laserTargetSAMinor_"       + str (i+1)
+        var19 = "thsc_laserTargetX_"             + str (i+1)
+        var20 = "thsc_laserTargetY_"             + str (i+1)
+        var21 = "thsc_laserTargetZ_"             + str (i+1)
+        var22 = "thsc_laserWavelength_"          + str (i+1)
+
+        yield "D " + var1  + " Function type which sets the irradiance pattern for laser beam "          + str (i+1)
+        yield "D " + var2  + " The gaussian center location along the major semiaxis for laser beam "    + str (i+1)
+        yield "D " + var3  + " The gaussian center location along the minor semiaxis for laser beam "    + str (i+1)
+        yield "D " + var4  + " The gaussian exponent for laser beam "                                    + str (i+1)
+        yield "D " + var5  + " The gaussian e-folding length along the major semiaxis for laser beam "   + str (i+1)
+        yield "D " + var6  + " The gaussian e-folding length along the minor semiaxis for laser beam "   + str (i+1)
+        yield "D " + var7  + " Lens major elliptical semiaxis length for laser beam "                    + str (i+1)
+        yield "D " + var8  + " The x coordinate of the lens center for laser beam "                      + str (i+1)
+        yield "D " + var9  + " The y coordinate of the lens center for laser beam "                      + str (i+1)
+        yield "D " + var10 + " The z coordinate of the lens center for laser beam "                      + str (i+1)
+        yield "D " + var11 + " If true, no energy deposition is done for laser beam "                    + str (i+1)
+        yield "D " + var12 + " The number of rays to be used for laser beam "                            + str (i+1)
+        yield "D " + var13 + " Polarization/scattering plane angle for laser beam (-ve -> unpolarized)"  + str (i+1)
+        yield "D " + var14 + " The pulse number to use for laser beam "                                  + str (i+1)
+        yield "D " + var15 + " Major {x,y,z} semiaxis rotation angle (in degrees) for laser beam "       + str (i+1)
+        yield "D " + var16 + " {x,y,z} global axis to use for rotating major semiaxis for laser beam"    + str (i+1)
+        yield "D " + var17 + " Target major elliptical semiaxis length for laser beam "                  + str (i+1)
+        yield "D " + var18 + " Target minor elliptical semiaxis length for laser beam "                  + str (i+1)
+        yield "D " + var19 + " The x coordinate of the target center for laser beam "                    + str (i+1)
+        yield "D " + var20 + " The y coordinate of the target center for laser beam "                    + str (i+1)
+        yield "D " + var21 + " The z coordinate of the target center for laser beam "                    + str (i+1)
+        yield "D " + var22 + " Wave length (in nm) of laser beam "                                       + str (i+1)
+
+        yield "PARAMETER " + var1  + ' STRING     " "'
+        yield "PARAMETER " + var2  + " REAL       0.0"
+        yield "PARAMETER " + var3  + " REAL       0.0"
+        yield "PARAMETER " + var4  + " REAL       -HUGE(1.0)"
+        yield "PARAMETER " + var5  + " REAL       -HUGE(1.0)"
+        yield "PARAMETER " + var6  + " REAL       -HUGE(1.0)"
+        yield "PARAMETER " + var7  + " REAL       -HUGE(1.0)"
+        yield "PARAMETER " + var8  + " REAL       -HUGE(1.0)"
+        yield "PARAMETER " + var9  + " REAL       -HUGE(1.0)"
+        yield "PARAMETER " + var10 + " REAL       -HUGE(1.0)"
+        yield "PARAMETER " + var11 + " BOOLEAN    false"
+        yield "PARAMETER " + var12 + " INTEGER    -HUGE(1)"
+        yield "PARAMETER " + var13 + " REAL       -1.0"
+        yield "PARAMETER " + var14 + " INTEGER    -HUGE(1)"
+        yield "PARAMETER " + var15 + " REAL       -HUGE(1.0)"
+        yield "PARAMETER " + var16 + ' STRING     " "'
+        yield "PARAMETER " + var17 + " REAL       -HUGE(1.0)"
+        yield "PARAMETER " + var18 + " REAL       -HUGE(1.0)"
+        yield "PARAMETER " + var19 + " REAL       -HUGE(1.0)"
+        yield "PARAMETER " + var20 + " REAL       -HUGE(1.0)"
+        yield "PARAMETER " + var21 + " REAL       -HUGE(1.0)"
+        yield "PARAMETER " + var22 + " REAL       -HUGE(1.0)"
+
+
+    ##################################
+    #                                #
+    #   CREATE DETECTOR PARAMETERS   #
+    #                                #
+    ##################################
+
+    #   Set the maximum number of Thomson scattering detectors:
+    #   ------------------------------------------
+    #   The maximum number of detectors is in the variable thsc_maxDetectors, which is added
+    #   to Flash.h via a PPDEFINE statement. The default maximum number of detectors
+    #   is 1. The user can increase this number by using the thsc_maxDetectors=<new number>
+    #   setup option. A runtime parameter thsc_numberOfDetectors is then created to store
+    #   the actual number of detectors. Next we loop over the maximum number of detectors
+    #   and create the runtime parameters thsc_<property>_<detector number> to specify
+    #   the properties of each detector.
+
+    maxDetectors = 1
+    if "thsc_maxDetectors" in setupvars:
+        maxDetectors = int(setupvars["thsc_maxDetectors"])
+
+    yield "PPDEFINE THSC_MAXDETECTORS " + str (maxDetectors)
+
+    for i in range (maxDetectors):
+
+        var1  = "thsc_detectorLaserBeamNumber_"     + str (i+1)
+        var2  = "thsc_detectorLensSAMajor_"         + str (i+1)
+        var3  = "thsc_detectorLensX_"               + str (i+1)
+        var4  = "thsc_detectorLensY_"               + str (i+1)
+        var5  = "thsc_detectorLensZ_"               + str (i+1)
+        var6  = "thsc_detectorNoRayDeflection_"     + str (i+1)
+        var7  = "thsc_detectorNoRayPowerLoss_"      + str (i+1)
+        var8  = "thsc_detectorNumberOfRays_"        + str (i+1)
+        var9  = "thsc_detectorNumberOfSpecPoints_"  + str (i+1)
+        var10 = "thsc_detectorSAMajorTorsAngle_"    + str (i+1)
+        var11 = "thsc_detectorSAMajorTorsAxis_"     + str (i+1)
+        var12 = "thsc_detectorScreenSpectralFlux_"  + str (i+1)
+        var13 = "thsc_detectorScreenWavelengths_"   + str (i+1)
+        var14 = "thsc_detectorSkipTimeResolve_"     + str (i+1)
+        var15 = "thsc_detectorTargetSAMajor_"       + str (i+1)
+        var16 = "thsc_detectorTargetSAMinor_"       + str (i+1)
+        var17 = "thsc_detectorTargetX_"             + str (i+1)
+        var18 = "thsc_detectorTargetY_"             + str (i+1)
+        var19 = "thsc_detectorTargetZ_"             + str (i+1)
+        var20 = "thsc_detectorUseRelativityTerm_"   + str (i+1)
+        var21 = "thsc_detectorWavelengthMax_"       + str (i+1)
+        var22 = "thsc_detectorWavelengthMin_"       + str (i+1)
+
+        yield "D " + var1  + " The laser beam number associated with the detector "                    + str (i+1)
+        yield "D " + var2  + " Lens major elliptical semiaxis length for detector "                    + str (i+1)
+        yield "D " + var3  + " The x coordinate of the lens center for detector "                      + str (i+1)
+        yield "D " + var4  + " The y coordinate of the lens center for detector "                      + str (i+1)
+        yield "D " + var5  + " The z coordinate of the lens center for detector "                      + str (i+1)
+        yield "D " + var6  + " If true, laser -> detector rays will not be deflected for detector "    + str (i+1)
+        yield "D " + var7  + " If true, laser -> detector rays have no power loss for detector "       + str (i+1)
+        yield "D " + var8  + " The number of rays to be used for detector "                            + str (i+1)
+        yield "D " + var9  + " The number of spectral points for detector "                            + str (i+1)
+        yield "D " + var10 + " Major {x,y,z} semiaxis rotation angle (in degrees) for detector "       + str (i+1)
+        yield "D " + var11 + " {x,y,z} global axis to use for rotating major semiaxis for detector"    + str (i+1)
+        yield "D " + var12 + " If true, power/frequency, if false, power output for detector "         + str (i+1)
+        yield "D " + var13 + " If true, wavelengths, if false, frequencies output for detector "       + str (i+1)
+        yield "D " + var14 + " If true, skip time resolve into time-tagged files for detector "        + str (i+1)
+        yield "D " + var15 + " Target major elliptical semiaxis length for detector "                  + str (i+1)
+        yield "D " + var16 + " Target minor elliptical semiaxis length for detector "                  + str (i+1)
+        yield "D " + var17 + " The x coordinate of the target center for detector "                    + str (i+1)
+        yield "D " + var18 + " The y coordinate of the target center for detector "                    + str (i+1)
+        yield "D " + var19 + " The z coordinate of the target center for detector "                    + str (i+1)
+        yield "D " + var20 + " Should the 1st order v/c correction of 2 * omega / omegaI be used? "    + str (i+1)
+        yield "D " + var21 + " The maximum recording spectral wavelength (in nm) for detector "        + str (i+1)
+        yield "D " + var22 + " The minimum recording spectral wavelength (in nm) for detector "        + str (i+1)
+
+        yield "PARAMETER " + var1  + " INTEGER    -HUGE(1)"
+        yield "PARAMETER " + var2  + " REAL       -HUGE(1.0)"
+        yield "PARAMETER " + var3  + " REAL       -HUGE(1.0)"
+        yield "PARAMETER " + var4  + " REAL       -HUGE(1.0)"
+        yield "PARAMETER " + var5  + " REAL       -HUGE(1.0)"
+        yield "PARAMETER " + var6  + " BOOLEAN    false"
+        yield "PARAMETER " + var7  + " BOOLEAN    false"
+        yield "PARAMETER " + var8  + " INTEGER    -HUGE(1)"
+        yield "PARAMETER " + var9  + " INTEGER    -HUGE(1)"
+        yield "PARAMETER " + var10 + " REAL       -HUGE(1.0)"
+        yield "PARAMETER " + var11 + ' STRING     " "'
+        yield "PARAMETER " + var12 + " BOOLEAN    true"
+        yield "PARAMETER " + var13 + " BOOLEAN    true"
+        yield "PARAMETER " + var14 + " BOOLEAN    false"
+        yield "PARAMETER " + var15 + " REAL       -HUGE(1.0)"
+        yield "PARAMETER " + var16 + " REAL       -HUGE(1.0)"
+        yield "PARAMETER " + var17 + " REAL       -HUGE(1.0)"
+        yield "PARAMETER " + var18 + " REAL       -HUGE(1.0)"
+        yield "PARAMETER " + var19 + " REAL       -HUGE(1.0)"
+        yield "PARAMETER " + var20 + " BOOLEAN    false"
+        yield "PARAMETER " + var21 + " REAL       -HUGE(1.0)"
+        yield "PARAMETER " + var22 + " REAL       -HUGE(1.0)"

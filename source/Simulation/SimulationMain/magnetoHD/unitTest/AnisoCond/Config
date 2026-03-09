@@ -1,0 +1,35 @@
+#       Configuration file for Anisotropic Conduction Test
+REQUIRES Driver/DriverMain/Unsplit
+REQUIRES physics/Hydro/HydroMain/unsplit/MHD_StaggeredMesh
+
+REQUESTS physics/Diffuse/DiffuseMain/Unsplit
+REQUESTS physics/materialProperties/Conductivity/ConductivityMain/Constant
+#REQUESTS Grid/GridSolvers/HYPRE/UG
+
+IF Grid=='PM4DEV'
+   DEFAULT paramesh
+ENDIF
+EXCLUSIVE paramesh
+
+VARIABLE tmpa                  # Analytical Temperature distribution
+VARIABLE diff                  # Difference between Numerical and Analytical Temp
+VARIABLE mref                  # variable used to mark refinement (AMR only)
+
+# Add custom variables below
+D   rhoinit
+D   tempinit
+D   bxinit
+D   byinit
+D   bzinit
+D   toff
+D   maxTol
+
+# ADD DESCRIPTION HERE
+ 
+PARAMETER  rhoinit     REAL    1.0
+PARAMETER  tempinit     REAL    1.0
+PARAMETER  bxinit     REAL    0.0
+PARAMETER  byinit     REAL    10.0
+PARAMETER  bzinit     REAL    0.0
+PARAMETER  toff     REAL    30.0E-9
+PARAMETER  maxTol REAL 1.0E-3

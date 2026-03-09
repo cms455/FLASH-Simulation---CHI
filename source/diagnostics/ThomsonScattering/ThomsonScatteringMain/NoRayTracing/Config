@@ -1,0 +1,338 @@
+##python:genLines
+
+def genLines (setupvars):
+
+    yield """
+REQUIRES  flashUtilities/rng
+REQUIRES  numericalTools/Roots
+REQUIRES  physics/utilities/PlasmaState
+REQUIRES  diagnostics/ThomsonScattering/localAPI/NoRayTracing
+REQUIRES  diagnostics/ThomsonScattering/ThomsonScatteringMain/NoRayTracing/LaserBeams
+REQUIRES  diagnostics/ThomsonScattering/ThomsonScatteringMain/NoRayTracing/LightDetection
+REQUIRES  diagnostics/ThomsonScattering/ThomsonScatteringMain/NoRayTracing/LaserRaysCreate
+REQUIRES  diagnostics/ThomsonScattering/ThomsonScatteringMain/NoRayTracing/RayTrace
+REQUIRES  diagnostics/ThomsonScattering/ThomsonScatteringMain/NoRayTracing/ScatteringUtilities
+
+USESETUPVARS IgnoreLabDependencies
+IF not IgnoreLabDependencies
+   REQUESTS physics/sourceTerms/EnergyDeposition/EnergyDepositionMain/Laser
+ENDIF
+
+
+D       thsc_3Din2D                      Use the 3D rays in a 2D cylindrical grid ray tracing?
+D       thsc_3Din2DwedgeAngle            Wedge angle (degrees, must be < 180) for 3D in 2D simulations (UNUSED in Simple method)
+D       thsc_cellStepTolerance           The allowed cell fractional error (units = cell edge) for a ray path step (UNUSED in Simple method)
+D       thsc_cellWallThicknessFactor     Fraction of the shortest cell edge defining the cell wall thickness
+D       thsc_computeSpectra              Whether to compute (and write) scattered light spectra
+D       thsc_detectorDGwriteFormat       Format string for writing out diagnostic variables to detector file(s)
+D       thsc_detectorFileNameTimeStamp   If true, a time stamp is added to each detector file name
+D       thsc_detectorFileAllowOverwrite  If false, attempts to rewrite an existing detector file cause an error
+D       thsc_detectorFileIntervalStep    minimum number of time steps between detector file writes
+D       thsc_detectorFileIntervalTime    minimum time interval between detector file writes
+D       thsc_spectrumFileNameTimeStamp   If true, a time stamp is added to each Thomson spectrum file name
+D       thsc_spectrumFileAllowOverwrite  If false, attempts to rewrite an existing Thomson spectrum file cause an error
+D       thsc_spectrumFileIntervalStep    minimum number of time steps between spectrum file writes (and computations)
+D       thsc_spectrumFileIntervalTime    minimum time interval between spectrum file writes (and computations)
+D       thsc_spectrumUseRelativityTerm   If true, use Pogutse's factor according to Froula et al. for all spectra
+D       thsc_detectorWriteAnglesInDeg    If true, write out angles in degrees, otherwise use radians
+D       thsc_detectorWriteTempInKeV      If true, write out electron and ion temperatures in keV, otherwise use kelvin
+D       thsc_detectorXYwriteFormat       Format string for writing out the first items to detector file(s)
+D       thsc_ignoreElectricalField       If true, the effect of the electrical field is ignored (default).
+D       thsc_maxRayCount              Maximum number of rays per processor
+D       thsc_numberOfBeams               Total number of probe beams
+D       thsc_numberOfPulses              Total number of probe laser pulses
+D       thsc_numberOfDetectors           Total number of Thomson scattering detectors
+D       thsc_printBeams                  Print details about each beam?
+D       thsc_printDetectors              Print details about each detector?
+D       thsc_printMain                   Print details about the Thomson scattering run?
+D       thsc_printPulses                 Print details about each pulse?
+D       thsc_recalculateCellData         If true, the Thomson scattering calculates its own cell data for each block
+D       thsc_detectedRayBucketSize      Bucket size for flushing out detected rays to disk.
+D       thsc_detectedRayDiagnostics     If true, calculates/records extra diagnostic values for the detected rays.
+D       thsc_nSubZonesI                 Number of sub-zone intervals in the X direction for Thomson scattering
+D       thsc_nSubZonesJ                 Number of sub-zone intervals in the Y direction for Thomson scattering
+D       thsc_nSubZonesK                 Number of sub-zone intervals in the Z direction for Thomson scattering
+D       useThomsonScattering             Use the unit?
+D       threadThomsonScBlockList         Use threading for Thomson scattering outer loop?
+D       threadThomsonScWithinBlock       Use threading for Thomson scattering inner loop?
+
+PARAMETER  thsc_3Din2D                     BOOLEAN    false
+#PARAMETER  thsc_3Din2DwedgeAngle           REAL       0.0
+#PARAMETER  thsc_cellStepTolerance          REAL       1.0e-06
+#PARAMETER  thsc_cellWallThicknessFactor    REAL       1.0e-06
+PARAMETER  thsc_computeSpectra             BOOLEAN    true
+PARAMETER  thsc_detectorDGwriteFormat      STRING     "es15.5"
+PARAMETER  thsc_detectorFileNameTimeStamp  BOOLEAN    true
+PARAMETER  thsc_detectorFileAllowOverwrite BOOLEAN    false
+PARAMETER  thsc_detectorFileIntervalStep   INTEGER    0
+PARAMETER  thsc_detectorFileIntervalTime   REAL       0.0       [0.0 ...]
+PARAMETER  thsc_spectrumFileNameTimeStamp  BOOLEAN    true
+PARAMETER  thsc_spectrumFileAllowOverwrite BOOLEAN    false
+PARAMETER  thsc_spectrumFileIntervalStep   INTEGER    0
+PARAMETER  thsc_spectrumFileIntervalTime   REAL       0.0       [0.0 ...]
+PARAMETER  thsc_spectrumUseRelativityTerm  BOOLEAN    true
+PARAMETER  thsc_detectorWriteAnglesInDeg   BOOLEAN    false
+PARAMETER  thsc_detectorWriteTempInKeV     BOOLEAN    false
+PARAMETER  thsc_detectorXYwriteFormat      STRING     "es20.10"
+PARAMETER  thsc_ignoreElectricalField      BOOLEAN    true
+PARAMETER  thsc_maxRayCount             INTEGER    100000
+PARAMETER  thsc_numberOfBeams              INTEGER    -1
+PARAMETER  thsc_numberOfPulses             INTEGER    -1
+PARAMETER  thsc_numberOfDetectors          INTEGER    -1
+PARAMETER  thsc_printBeams                 BOOLEAN    false
+PARAMETER  thsc_printDetectors             BOOLEAN    false
+PARAMETER  thsc_printMain                  BOOLEAN    false
+PARAMETER  thsc_printPulses                BOOLEAN    false
+PARAMETER  thsc_recalculateCellData        BOOLEAN    false
+PARAMETER  thsc_detectedRayBucketSize     INTEGER    100000
+PARAMETER  thsc_detectedRayDiagnostics    BOOLEAN    false
+PARAMETER  thsc_nSubZonesI                INTEGER    1  [1 ...]
+PARAMETER  thsc_nSubZonesJ                INTEGER    1  [1 ...]
+PARAMETER  thsc_nSubZonesK                INTEGER    1  [1 ...]
+PARAMETER  useThomsonScattering            BOOLEAN    true
+
+D thsc_logLevel controls the level of logging for some conditions.
+D & See ThomsonScattering.h for relevant THSC_LOGLEVEL_* definitions.
+D & Not yet used.
+PARAMETER thsc_logLevel INTEGER 700 [0 to ]
+
+USESETUPVARS threadBlockList, threadWithinBlock
+USESETUPVARS threadThomsonSc
+IF threadThomsonSc and threadBlockList
+   PARAMETER threadThomsonScBlockList BOOLEAN true
+ELSE
+   PARAMETER threadThomsonScBlockList BOOLEAN false
+ENDIF
+IF threadThomsonSc and threadWithinBlock
+   PARAMETER threadThomsonScWithinBlock BOOLEAN true
+ELSE
+   PARAMETER threadThomsonScWithinBlock BOOLEAN false
+ENDIF
+"""
+
+    ##################################
+    #                                #
+    #     CREATE PULSE PARAMTERS     #
+    #                                #
+    ##################################
+
+    #   Set the maximum number of pulses:
+    #   ---------------------------------
+    #   The maximum number of pulses is in the variable thsc_maxPulses
+    #   which is added to Flash.h via a PPDEFINE statement. The default
+    #   maximum number of pulses is 5. The user can increase this number
+    #   by using the thsc_maxPulses=<new number> setup option.
+    #
+    #   Set the maximum number of pulse sections:
+    #   -----------------------------------------
+    #   Each pulse is defined by a piecewise linear function which
+    #   defines the laser power as a function of time. Each power/time
+    #   pair is called a section. The maximum number of sections per
+    #   pulse is in the variable maxPulseSections which is added to
+    #   Flash.h via a PPDEFINE statement. The default maximum number of
+    #   pulse sections is 20. The user can increase this number by using
+    #   the thsc_maxPulseSections=<new number> setup option.
+    #
+    #   Loop over the maximum number of pulses:
+    #   ---------------------------------------
+    #   Create a runtime parameters to store the actual number of sections
+    #   for each pulse. Thus, thsc_numSections_2 will store the number of
+    #   time/power pairs which define pulse 2.
+    #
+    #   Loop over the maximum number of sections for each pulse:
+    #   --------------------------------------------------------
+    #   We will create a runtime parameter for each time and power for
+    #   each section of each probe pulse
+
+    maxPulses = 5
+    if "thsc_maxPulses" in setupvars:
+        maxPulses = int(setupvars["thsc_maxPulses"])
+
+    maxPulseSections = 20
+    if "thsc_maxPulseSections" in setupvars:
+        maxPulseSections = int(setupvars["thsc_maxPulseSections"])
+
+    yield "PPDEFINE THSC_MAXPULSES "        + str (maxPulses)
+    yield "PPDEFINE THSC_MAXPULSESECTIONS " + str (maxPulseSections)
+
+    for i in range (maxPulses):
+
+        var1 = "thsc_numberOfSections_" + str (i+1)
+
+        yield "D " + var1 + " The number of time/power pairs (sections) for probe laser pulse " + str (i+1)
+        yield "PARAMETER " + var1 + " INTEGER -1"
+
+        for j in range (maxPulseSections):
+
+            var1 = "thsc_time_"  + str (i+1) + "_" + str (j+1)
+            var2 = "thsc_power_" + str (i+1) + "_" + str (j+1)
+
+            yield "D " + var1 + " The time (s)  for probe laser pulse " + str (i+1) + " section " + str (j+1)
+            yield "D " + var2 + " The power (W) for probe laser pulse " + str (i+1) + " section " + str (j+1)
+
+            yield "PARAMETER " + var1 + " REAL -1.0"
+            yield "PARAMETER " + var2 + " REAL -1.0"
+
+
+    ##################################
+    #                                #
+    #     CREATE BEAM PARAMETERS     #
+    #                                #
+    ##################################
+
+    #   Set the maximum number of probe beams:
+    #   --------------------------------------
+    #   The maximum number of beams is in the variable maxBeams, which is added
+    #   to Flash.h via a PPDEFINE statement. The default maximum number of beams
+    #   is 6. The user can increase this number by using the thsc_maxBeams=<new number>
+    #   setup option. A runtime parameter thsc_numberOfBeams is then created to store
+    #   the actual number of beams. Next we loop over the maximum number of beams
+    #   and create the runtime parameters thsc_<property>_<beam number> to specify
+    #   the properties of each beam.
+
+    maxBeams = 6
+    if "thsc_maxBeams" in setupvars:
+        maxBeams = int(setupvars["thsc_maxBeams"])
+
+    yield "PPDEFINE THSC_MAXBEAMS " + str (maxBeams)
+
+    for i in range (maxBeams):
+
+        var1  = "thsc_beamLensX_"                  + str (i+1)
+        var2  = "thsc_beamLensY_"                  + str (i+1)
+        var3  = "thsc_beamLensZ_"                  + str (i+1)
+        var4  = "thsc_semiAxisMajorTorsionAngle_" + str (i+1)
+        var5  = "thsc_semiAxisMajorTorsionAxis_"  + str (i+1)
+        var6  = "thsc_beamTargetX_"                   + str (i+1)
+        var7  = "thsc_beamTargetY_"                   + str (i+1)
+        var8  = "thsc_beamTargetZ_"                   + str (i+1)
+        var9  = "thsc_targetSemiAxisMajor_"       + str (i+1)
+        var10 = "thsc_targetSemiAxisMinor_"       + str (i+1)
+        var11 = "thsc_lensSemiAxisMajor_"         + str (i+1)
+        var12 = "thsc_pulseNumber_"               + str (i+1)
+        var13 = "thsc_beamDetector_"                  + str (i+1)
+        var15 = "thsc_wavelength_"                + str (i+1)
+        var16 = "thsc_crossSectionFunctionType_"  + str (i+1)
+        var17 = "thsc_gaussianExponent_"          + str (i+1)
+        var18 = "thsc_gaussianRadiusMajor_"       + str (i+1)
+        var19 = "thsc_gaussianRadiusMinor_"       + str (i+1)
+        var20 = "thsc_gaussianCenterMajor_"       + str (i+1)
+        var21 = "thsc_gaussianCenterMinor_"       + str (i+1)
+        var22 = "thsc_beamDphi_"                  + str (i+1)
+        var23 = "thsc_gridType_"                  + str (i+1)
+        var24 = "thsc_beamPowerMeasureDist1_"     + str (i+1)
+        var25 = "thsc_beamPowerMeasureDist2_"     + str (i+1)
+
+        yield "D " + var1  + " The x coordinate of the lens center for beam "                  + str (i+1)
+        yield "D " + var2  + " The y coordinate of the lens center for beam "                  + str (i+1)
+        yield "D " + var3  + " The z coordinate of the lens center for beam "                  + str (i+1)
+        yield "D " + var4  + " Major semiaxis/{x,y,z} axis rotation angle (in degrees) for beam "  + str (i+1)
+        yield "D " + var5  + " {x,y,z} axis to use for rotating major semiaxis for beam"           + str (i+1)
+        yield "D " + var6  + " The x coordinate of the target (direction) for beam "              + str (i+1)
+        yield "D " + var7  + " The y coordinate of the target (direction) for beam "              + str (i+1)
+        yield "D " + var8  + " The z coordinate of the target (direction) for beam "              + str (i+1)
+        yield "D " + var9  + " Target major elliptical semiaxis length for beam "                  + str (i+1)
+        yield "D " + var10 + " Target minor elliptical semiaxis length for beam "                  + str (i+1)
+        yield "D " + var11 + " Lens major elliptical semiaxis length for beam "                    + str (i+1)
+        yield "D " + var12 + " The pulse number to use for probe beam "                                  + str (i+1)
+        yield "D " + var13 + " The detector associated with probe beam "                                  + str (i+1)
+        yield "D " + var15 + " Wave length [in microns] of probe beam "                              + str (i+1)
+        yield "D " + var16 + " Function type which sets the irradiance pattern for beam "          + str (i+1)
+        yield "D " + var17 + " The gaussian exponent for beam "                                    + str (i+1)
+        yield "D " + var18 + " The gaussian e-folding length along the major semiaxis for beam "   + str (i+1)
+        yield "D " + var19 + " The gaussian e-folding length along the minor semiaxis for beam "   + str (i+1)
+        yield "D " + var20 + " The gaussian center location along the major semiaxis for beam "    + str (i+1)
+        yield "D " + var21 + " The gaussian center location along the minor semiaxis for beam "    + str (i+1)
+        yield "D " + var22 + " Angle (deg) of linear polarization wrt scattering plane for beam "  + str (i+1)
+        yield "D " + var23 + " The type of shape for beam "                                        + str (i+1)
+        yield "D " + var24 + " Lower distance (before target) for measuring power of beam "        + str (i+1)
+        yield "D " + var25 + " Upper distance (behind target) for measuring power of beam "        + str (i+1)
+
+        yield "PARAMETER " + var1  + " REAL       -HUGE(1.0)"
+        yield "PARAMETER " + var2  + " REAL       -HUGE(1.0)"
+        yield "PARAMETER " + var3  + " REAL       -HUGE(1.0)"
+        yield "PARAMETER " + var4  + " REAL       -HUGE(1.0)"
+        yield "PARAMETER " + var5  + ' STRING     " "'
+        yield "PARAMETER " + var6  + " REAL       -HUGE(1.0)"
+        yield "PARAMETER " + var7  + " REAL       -HUGE(1.0)"
+        yield "PARAMETER " + var8  + " REAL       -HUGE(1.0)"
+        yield "PARAMETER " + var9  + " REAL       -HUGE(1.0)"
+        yield "PARAMETER " + var10 + " REAL       -HUGE(1.0)"
+        yield "PARAMETER " + var11 + " REAL       -HUGE(1.0)"
+        yield "PARAMETER " + var12 + " INTEGER    -HUGE(1)"
+        yield "PARAMETER " + var13 + " INTEGER    -HUGE(1)"
+        yield "PARAMETER " + var15 + " REAL       -HUGE(1.0)"
+        yield "PARAMETER " + var16 + ' STRING     " "'
+        yield "PARAMETER " + var17 + " REAL       -HUGE(1.0)"
+        yield "PARAMETER " + var18 + " REAL       -HUGE(1.0)"
+        yield "PARAMETER " + var19 + " REAL       -HUGE(1.0)"
+        yield "PARAMETER " + var20 + " REAL        0.0"
+        yield "PARAMETER " + var21 + " REAL        0.0"
+        yield "PARAMETER " + var22 + " REAL        40.64    [-45.0 ... 90.0]"
+        yield "PARAMETER " + var23 + ' STRING     " "'
+        yield "PARAMETER " + var24 + " REAL       -HUGE(1.0)"
+        yield "PARAMETER " + var25 + " REAL        HUGE(1.0)"
+
+
+    ##################################
+    #                                #
+    #   CREATE DETECTOR PARAMETERS   #
+    #                                #
+    ##################################
+
+    #   Set the maximum number of Thomson scattering detectors:
+    #   ------------------------------------------
+    #   The maximum number of detectors is in the variable maxDetectors, which is added
+    #   to Flash.h via a PPDEFINE statement. The default maximum number of detectors
+    #   is 1. The user can increase this number by using the thsc_maxDetectors=<new number>
+    #   setup option. A runtime parameter thsc_numberOfDetectors is then created to store
+    #   the actual number of detectors. Next we loop over the maximum number of detectors
+    #   and create the runtime parameters thsc_<property>_<detector number> to specify
+    #   the properties of each detector.
+
+    maxDetectors = 1
+    if "thsc_maxDetectors" in setupvars:
+        maxDetectors = int(setupvars["thsc_maxDetectors"])
+
+    yield "PPDEFINE THSC_MAXDETECTORS " + str (maxDetectors)
+
+    for i in range (maxDetectors):
+
+        var1  = "thsc_detectorCenterX_"            + str (i+1)
+        var2  = "thsc_detectorCenterY_"            + str (i+1)
+        var3  = "thsc_detectorCenterZ_"            + str (i+1)
+        var4  = "thsc_detectorTargetX_"            + str (i+1)
+        var5  = "thsc_detectorTargetY_"            + str (i+1)
+        var6  = "thsc_detectorTargetZ_"            + str (i+1)
+        var7  = "thsc_dOmegaOfDetector_"                  + str (i+1)
+        var8  = "thsc_detectorApertureAngle_"             + str (i+1)
+        var9  = "thsc_detectorTargetRadius_"              + str (i+1)
+        var10 = "thsc_spectrumLamsMin_"              + str (i+1)
+        var11 = "thsc_spectrumLamsMax_"              + str (i+1)
+        var12 = "thsc_spectrumNpts_"                 + str (i+1)
+
+        yield "D " + var1  + " The x coordinate of the spectral detector center "                    + str (i+1)
+        yield "D " + var2  + " The y coordinate of the spectral detector center "                    + str (i+1)
+        yield "D " + var3  + " The z coordinate of the spectral detector center "                    + str (i+1)
+        yield "D " + var4  + " The x coordinate of the spectral detector target location "             + str (i+1)
+        yield "D " + var5  + " The y coordinate of the spectral detector target location "             + str (i+1)
+        yield "D " + var6  + " The z coordinate of the spectral detector target location "             + str (i+1)
+        yield "D " + var7  + " Solid angle (as seen from scattering region) covered by detector "     + str (i+1)
+        yield "D " + var8  + " Aperture angle (conical opening, in degrees) of detector "             + str (i+1)
+        yield "D " + var9  + " Radius of target area for detector "                                   + str (i+1)
+        yield "D " + var10 + " Lower wavelength in nm for spectrum of detector "                      + str (i+1)
+        yield "D " + var11 + " Upper wavelength in nm for spectrum of detector "                      + str (i+1)
+        yield "D " + var12 + " Number of wavelengths for spectrum of detector  "                      + str (i+1)
+
+        yield "PARAMETER " + var1  + " REAL       -HUGE(1.0)"
+        yield "PARAMETER " + var2  + " REAL       -HUGE(1.0)"
+        yield "PARAMETER " + var3  + " REAL       -HUGE(1.0)"
+        yield "PARAMETER " + var4  + " REAL       -HUGE(1.0)"
+        yield "PARAMETER " + var5  + " REAL       -HUGE(1.0)"
+        yield "PARAMETER " + var6  + " REAL       -HUGE(1.0)"
+        yield "PARAMETER " + var7  + " REAL       -HUGE(1.0)"
+        yield "PARAMETER " + var8  + " REAL       -HUGE(1.0)"
+        yield "PARAMETER " + var9  + " REAL       -HUGE(1.0)"
+        yield "PARAMETER " + var10 + " REAL       -HUGE(1.0)"
+        yield "PARAMETER " + var11 + " REAL       -HUGE(1.0)"
+        yield "PARAMETER " + var12 + " INTEGER     0         [0 ...]"

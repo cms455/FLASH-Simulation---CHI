@@ -1,0 +1,4 @@
+
+eos_testEosType                = "eos_tab"
+eos_testSubType                = "sesame"
+eos_testTableFile              = "sesame_ascii_3719.ses"

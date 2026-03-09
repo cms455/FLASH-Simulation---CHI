@@ -1,0 +1,14 @@
+REQUIRES physics/materialProperties/MagneticResistivity/MagneticResistivityMain/Constant
+REQUIRES physics/materialProperties/MagneticResistivity/MagneticResistivityMain/SpitzerHighZ
+REQUIRES physics/materialProperties/MagneticResistivity/MagneticResistivityMain/DaviesWen
+REQUIRES physics/materialProperties/MagneticResistivity/MagneticResistivityMain/Vacuum
+
+PPDEFINE RES_MULTITYPE
+
+PARAMETER res_mt_materialModel STRING ""
+
+# Multispecies requied soon
+#    See multispeciesMain/Config --> Python function that generates a Config at setup
+#        e.g., add an additional res_ + spec + ResType and related flags
+#    But mimic what OpacityMain/Multispecies does to keep it scoped to MagneticResistivity
+

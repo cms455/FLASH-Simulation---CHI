@@ -1,0 +1,12 @@
+## Simple, bare-bones flash.par for JiHeldCond test
+#
+# setup command; ./setup -auto magnetoHD/unitTest/JiHeldCond -1d +usm3t +mtmmmt species=dumy 
+
+run_comment = "JiHeldCond"		# comment for run
+log_file    = "JiHeldCond.log"	# name of log file to create
+basenm      = "JiHeldCond_"		# base name for output files (both checkpoint and plot files)
+
+nend                           = 1
+eos_dumyEosType = "eos_gam"
+useHydro = .false.
+

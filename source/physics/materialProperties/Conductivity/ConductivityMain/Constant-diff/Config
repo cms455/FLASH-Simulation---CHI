@@ -1,0 +1,7 @@
+# Configuration file for the constant conductivity
+
+PARAMETER diff_constant REAL 0.0
+
+PARAMETER diff_constantParallel REAL 0.0
+PARAMETER diff_constantPerpendicular REAL 0.0
+PARAMETER diff_constantCross REAL 0.0

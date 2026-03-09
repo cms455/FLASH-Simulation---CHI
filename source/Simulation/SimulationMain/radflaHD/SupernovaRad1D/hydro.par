@@ -1,0 +1,162 @@
+#	Runtime parameters for the spherical CSM interaction problem.
+
+run_comment     = "1-D spherical CSM interaction model"
+
+#	Parameters for initial model
+
+model_file = "20sm_presn_inp.dat"
+
+mass_loss = 6.3e+24
+vel_wind = 1.e+07 
+vel_mult = 0.0
+
+#	Computational volume parameters
+
+#		Grid dimensionality and geometry
+
+geometry	= "spherical"
+
+#		Size of computational volume
+
+#useburn = .false.
+#useShockBurn = .false.
+usegravity = .true.
+#useCool = .false.
+
+xmin		= 0.
+xmax		= 1.0736955d16 #1.5d14
+
+#use_cma_advection = .false.
+#use_cma_flattening = .false.
+#hybrid_riemann = .false.
+#ppm_modifystates = .false.
+
+irenorm = 1
+
+#		Boundary conditions
+
+xl_boundary_type = "reflect"
+xr_boundary_type = "outflow"
+
+grav_boundary_type = "isolated"
+
+#	Simulation (grid, time, I/O) parameters
+
+gr_lrefineMaxRedDoByLogR = .true.
+x_refine_center = 0.0
+y_refine_center = 0.0
+z_refine_center = 0.0
+gr_lrefineMaxRedRadiusFact = .20
+gr_lrefineMaxRedLogBase = 2.0
+
+gr_lrefineMaxRedDoByTime = .true.
+gr_lrefineMaxRedTimeScale = 100.0
+gr_lrefineMaxRedTRef = 0.0
+
+
+basenm          = "csmint_"
+restart         = .false.
+checkpointFileNumber = 0000
+point_mass = 0.0
+
+#gamma = 1.333333
+
+
+cfl		= 0.5
+lrefine_min     = 2
+lrefine_max     = 24
+nblockx		= 10
+interpol_order                 = 2 
+convertToConsvdForMeshCalls   = .false.
+converttoconsvdinmeshinterp   = .true.
+
+refine_var_1 = "dens"
+refine_var_2 = "temp"
+#refine_var_3 = "velx"
+
+nend            = 10000000
+
+#	checkpoint file output parameters
+checkpointFileIntervalTime = 0
+checkpointFileIntervalStep = 100
+
+tmax  = 1.0e10
+dtmax = 1.0e10
+
+eosModeInit = "dens_pres"
+eosMode     = "dens_ie"
+gamma = 1.6667
+
+eintSwitch     = -1e100 #1.0e-4
+eos_forceConstantInput = .true.
+eos_maxnewton = 100
+
+smalle		= 1.d-50
+smallp		= 1.d-30
+smallx          = 1.d-20
+
+#Helmholtz EOS works for 10^4 K <= T <= 10^11 K
+#                   and 10^-10 <= rho <= 10^11 g/cm^3
+
+smallt		= 1.0d+0
+smlrho		= 2.0d-20
+eos_coulombMult = 0.0
+
+
+#	plotfile output parameters
+plotfileIntervalTime = 0.
+plotfileIntervalStep = 0
+plotfileNumber = 0
+
+mpole_rscale2 = 1.0e-4
+mpole_scaleType2 = 2
+mpole_lmax = 0
+
+#Plot Variables
+plot_var_2 = "dens"
+plot_var_3 = "pres"
+plot_var_4 = "temp"
+plot_var_5 = "gamc"
+
+
+##  SWITCHES SPECIFIC TO THE UNSPLIT HYDRO SOLVER               ##
+#       I. INTERPOLATION SCHEME:
+order           = 3      # Interpolation order (first/second/third/fifth order)
+slopeLimiter    = "mc"   # Slope limiters (minmod, mc, vanLeer, hybrid, limited)
+LimitedSlopeBeta= 1.     # Slope parameter for the "limited" slope by Toro
+charLimiting    = .true. # Characteristic limiting vs.Primitive limiting
+
+use_avisc       = .true. # use artificial viscosity (originally for PPM)
+cvisc           = 0.1    # coefficient for artificial viscosity
+use_flattening  = .true. # use flattening (dissipative) (originally for PPM)
+use_steepening  = .false. # use contact steepening (originally for PPM)
+use_upwindTVD   = .false. # use upwind biased TVD slope for PPM (need nguard=6)
+flux_correct    = .true.
+EOSforRiemann   = .false.
+transOrder      = 1
+use_3dFullCTU   = .false.
+
+#       II. RIEMANN SOLVERS: 
+RiemannSolver   = "hllc"       # Roe, HLL, HLLC, LLF, Marquina
+entropy         = .false.     # Entropy fix for the Roe solver
+
+#       III. STRONG SHOCK HANDELING SCHEME:
+shockDetect     = .false.     # Shock Detect for numerical stability
+
+# Gravity
+useGravity                     = .TRUE.
+updateGravity                  = .TRUE.
+grav_boundary_type             = "isolated"
+mpole_3daxisymmetry            = .false.
+mpole_dumpMoments              = .FALSE.
+mpole_PrintRadialInfo	       = .FALSE.
+mpole_IgnoreInnerZone	       = .TRUE.
+mpole_lmax                     = 0
+mpole_ZoneRadiusFraction_1     = 1.0
+mpole_ZoneExponent_1           = 0.05
+mpole_ZoneType_1	       = "logarithmic"
+point_mass                     = 0.0
+point_mass_rsoft               = 0.e0
+use_gravHalfUpdate             = .TRUE. 
+use_gravConsv		       = .FALSE.
+use_gravPotUpdate	       = .FALSE.

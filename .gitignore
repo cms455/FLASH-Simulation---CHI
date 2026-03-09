@@ -1,0 +1,18 @@
+# Entire object directory (compiled files)
+object/
+
+# FLASH binary output files
+*_hdf5_chk_*
+*_hdf5_plt_cnt_*
+*_hdf5_part_*
+*_forced_hdf5_plt_cnt_*
+*.hdf5
+*.h5
+
+# Log files
+*.log
+amr_runtime_parameters.dump
+LargestSummary.out
+
+# Tar archives
+*.tar.gz

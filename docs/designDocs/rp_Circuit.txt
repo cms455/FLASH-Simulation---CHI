@@ -1,0 +1,46 @@
+
+physics/sourceTerms/Circuit
+    useCircuit [BOOLEAN] CONSTANT [FALSE]
+        flags whether the Circuit source term is being used
+
+physics/sourceTerms/Circuit/CircuitMain
+    circ_initIload [REAL] [0.]
+        Valid Values: Unconstrained
+
+    useCircuit [BOOLEAN] [TRUE]
+        flags whether the Circuit source term is being used
+
+physics/sourceTerms/Circuit/CircuitMain/CESZAR
+    circ_CESZAR_V0 [REAL] [115.0e3]
+        Valid Values: Unconstrained
+        Initial potential of capacitor in CESZAR circuit
+    circ_cylLength [REAL] [1.0]
+        Valid Values: Unconstrained
+        Cylinder length used in B-flux calculation for 1D sims
+
+physics/sourceTerms/Circuit/CircuitMain/Constant
+    circ_currConstant [REAL] [0.]
+        Valid Values: Unconstrained
+        Constant value for current (A)
+
+physics/sourceTerms/Circuit/CircuitMain/FileInput
+    circ_currFile [STRING] ["current.dat"]
+        Valid Values: Unconstrained
+        Name of the file that holds the current data
+
+physics/sourceTerms/Circuit/CircuitMain/McBride
+    circ_cylLength [REAL] [1.0]
+        Valid Values: Unconstrained
+        Cylinder length used in B-flux calculation for 1D sims
+    circ_initFlux [REAL] [0.]
+        Valid Values: Unconstrained
+
+    circ_initIstack [REAL] [0.]
+        Valid Values: Unconstrained
+
+    circ_initVc [REAL] [0.]
+        Valid Values: Unconstrained
+
+    circ_voltFile [STRING] ["voltage.dat"]
+        Valid Values: Unconstrained
+        Name of the file that holds the voltage data

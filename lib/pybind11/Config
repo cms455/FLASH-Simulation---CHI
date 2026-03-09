@@ -1,0 +1,4 @@
+# in order to embed the python interpreter in FLASH pybind11 needs to know where the python
+# include path are located and the python libraries
+# these can be found with the output of python3-config --includes & python3-config --libs
+TYPE EXTERNAL

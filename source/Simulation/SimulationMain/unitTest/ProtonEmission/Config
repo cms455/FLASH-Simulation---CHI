@@ -1,0 +1,27 @@
+# The setup that tests the Proton Emission unit.
+#
+# Sample setup line:
+#
+#   ./setup unitTest/ProtonEmission
+#
+#             -auto
+#             -3d
+#             -geometry=cartesian
+#             -parfile=flash.par
+#             -maxblocks=4000
+#             +protonEmission
+#             -without-unit=physics/Hydro    (get rid of Hydro -> get rid of a ton of UNK variables using memory)
+#             -without-unit=physics/Eos      (is also not needed here)
+#             -objdir=objectProtonEmission
+#             -nxb=8
+#             -nyb=8
+#             -nzb=8
+#             +noio                          (no IO -> avoid writing huge plot and checkpoint files)
+#             pem_maxDetectors=4
+#             threadProtonTrace=True         (enables threading of proton tracing)
+#
+# The +protonEmission shortcut activates the inclusion of the Proton Emission unit.
+#
+
+REQUIRES diagnostics/ProtonEmission/ProtonEmissionMain
+REQUIRES Simulation/SimulationMain/unitTest/ProtonEmission/Validation

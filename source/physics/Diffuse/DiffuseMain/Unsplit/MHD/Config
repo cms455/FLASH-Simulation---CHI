@@ -1,0 +1,62 @@
+PPDEFINE VERTEX_DIVB
+
+D res1_variable holds "parallel diffusion coefficient" for advancing magnetic diffusion problem
+VARIABLE RES1  # Parallel magnetic resistivity in Cell (i)
+
+D res2_variable holds "perpendicular diffusion coefficient" for advancing magnetic diffusion problem
+VARIABLE RES2  # Perpendicular magnetic resistivity in Cell (i)
+
+SCRATCHCENTERVAR qohm
+
+USESETUPVARS nDim
+
+IF nDim == 1
+    SCRATCHVAR Ez
+ENDIF
+
+D Implicitness parameter for magnetic diffusion
+PARAMETER diff_magThetaImplct REAL 1.0 [0.0 ... 1.0]
+
+PARAMETER diff_magzOnly BOOLEAN FALSE
+D diff_magzOnly switch that can be used to only diffuse azimuthal magnetic field in 2d r-z cylindrical. Can potentially be much faster
+
+PARAMETER diff_staggeredUpdate BOOLEAN TRUE
+D diff_staggeredUpdate switch whether to interpolate edge electric fields from cell-centered magnetic diffusion for a CT update
+
+PARAMETER diff_conserveAngFieldMag BOOLEAN FALSE
+D diff_conserveAngFieldMag switch for angular field conservation in magnetic diffusion
+
+PARAMETER diff_useEdgeDerivsMag BOOLEAN TRUE
+
+D diff_useQOhmEdgeMethod is a flag to use edge-based ohmic heating calc instead of zone-based method
+PARAMETER diff_useQOhmEdgeMethod BOOLEAN FALSE
+
+D Partition AR ohmic heating among both ions and electrons. 0: off 1: Tummel model 2:Farmermodel
+PARAMETER diff_magAnomIonHeat   INTEGER 0 [0 ... 2]
+
+D diff_minJ Sets a floor for the current density when calculating edge Electric fields.
+PARAMETER diff_minJ REAL 1.E-12
+
+D diff_splitMagZ switch to split the evolution of MAGZ_VAR into it's own HYPRE solve. Only valid in dim<3D
+PARAMETER diff_splitMagZ BOOLEAN FALSE
+
+IF nDim == 2
+   EDGE ETA1
+   EDGE ETA2
+   EDGE CP1
+   EDGE CP2
+ENDIF
+
+IF nDim == 3
+   EDGE ETA1
+   EDGE ETA2
+   EDGE ETA3
+   EDGE ETA4
+   EDGE CP1
+   EDGE CP2
+   EDGE CP3
+   EDGE CP4
+ENDIF
+
+VARIABLE MGXO
+VARIABLE MGYO

@@ -1,0 +1,56 @@
+"""
+.. _flashH
+
+FlashH
+------
+
+This module provides variables that are drawn from your simulation's ``Flash.h`` header file ``#defines`` statements.
+"""
+CONSTANT_ZERO= 0
+CONSTANT_ONE = 1
+CONSTANT_TWO = 2
+
+NDIM = %(ndim)s
+
+PROP_VARS_BEGIN =  CONSTANT_ZERO
+UNK_VARS_BEGIN  = PROP_VARS_BEGIN
+
+%(pyVariableDefines)s
+NPROP_VARS = %(nvars)s
+PROP_VARS_END = PROP_VARS_BEGIN + NPROP_VARS - CONSTANT_ZERO
+
+SPECIES_BEGIN = PROP_VARS_END + CONSTANT_ZERO
+%(pyspeciesDefines)s
+
+NSPECIES = %(nspecies)s
+SPECIES_END = SPECIES_BEGIN + NSPECIES - CONSTANT_ZERO
+
+MASS_SCALARS_BEGIN = SPECIES_END + CONSTANT_ZERO
+
+%(pymassscalarsDefines)s
+NMASS_SCALARS = %(nmass_scalars)s
+MASS_SCALARS_END = MASS_SCALARS_BEGIN+NMASS_SCALARS-CONSTANT_ZERO
+
+NMASS_SCALAR_GROUPS = %(nmassscalar_groups)s 
+
+NMULTIFLUID = %(nmultifluid)s
+MULTIFLUID_BEGIN = MASS_SCALARS_END+CONSTANT_ZERO
+MFA_BEGIN = MULTIFLUID_BEGIN
+MFA_END = MFA_BEGIN+NMULTIFLUID-CONSTANT_ZERO
+MFB_BEGIN = MFA_BEGIN+NMULTIFLUID
+MFB_END = MFB_BEGIN+NMULTIFLUID-CONSTANT_ZERO
+MULTIFLUID_END = MFB_END
+
+%(pymultifluidDefines)s
+%(pymultifluidDefines_A)s
+%(pymultifluidDefines_B)s
+
+
+NUNK_VARS = NPROP_VARS + NSPECIES + NMASS_SCALARS + 2*NMULTIFLUID
+UNK_VARS_END = UNK_VARS_BEGIN - CONSTANT_ZERO + NUNK_VARS
+
+
+%(pyfacevarDefines)s    
+NFACE_VARS =  %(nfacevars)s
+
+%(pyppDefines!\n)s

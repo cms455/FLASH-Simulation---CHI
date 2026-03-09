@@ -1,0 +1,102 @@
+#	Runtime parameters for the Sod problem in polar coordinates.
+
+#	Parameters for initial model
+
+#		Density, pressure, and velocity on either side of interface
+
+sim_rhoLeft	= 0.125
+sim_rhoRight	= 0.125
+sim_pLeft		= 0.2
+sim_pRight		= 0.1
+sim_uLeft		= 4.0
+sim_uRight		= 4.0
+
+#		Angle and position of interface relative to X'(=x') and Y'(=y') axes in x'-y' plane
+
+sim_xangle		= 15.    # Angle of direction normal to the interface with the X (=r) axis
+sim_yangle		= 75.
+sim_posn		= -0.6  # X-intersect of interface: distance of point [X',Y',Z']=[sim_posn,0,0] from sim_confGeometry origin
+
+#		Gas ratio of specific heats
+
+gamma           = 1.4
+
+#	Computational volume parameters
+
+#               Grid dimensionality and geometry
+
+geometry = polar
+sim_confGeometry = cartesian
+
+#		Size of computational volume
+
+xmin		= 0.
+xmax		= 1.
+ymin	= 0.0
+ymax	= 360.0
+zmin		= 0.
+zmax		= 1.
+
+#		Boundary conditions
+
+xl_boundary_type      = "reflecting"
+xr_boundary_type      = "outflow"
+
+#       checkpoint file output parameters
+checkpointFileIntervalTime = 0.05
+checkpointFileIntervalStep = 0
+checkpointFileNumber = 0
+
+#       plotfile output parameters
+plotfileIntervalTime = 0.01
+plotfileIntervalStep = 0
+plotfileNumber = 0
+plot_var_1 = "dens"
+plot_var_2 = "pres"
+plot_var_3 = "temp"
+
+
+#	Simulation (grid, time, I/O) parameters
+
+cfl		= 0.8
+lrefine_max     = 5 # 6
+nblockX         = 1
+nblockY         = 1 # 4
+refine_var_1    = "dens"
+refine_var_2    = "pres"
+basenm          = "sod_pol_"
+restart         = .false.
+nend            = 50000
+tmax            = 1.00
+
+#convertToConsvdInMeshInterp = .FALSE.
+#convertToConsvdForMeshCalls = .FALSE.
+
+run_comment	= "Sod-like cylindrical/polar problem"
+log_file	= "sod_pol.log"
+eintSwitch     = 1.e-4
+
+## -------------------------------------------------------------##
+##  SWITCHES SPECIFIC TO THE UNSPLIT HYDRO SOLVER               ##
+#	I. INTERPOLATION SCHEME:
+order		= 2      # Interpolation order (first/second/third/fifth order)
+#slopeLimiter    = "mc"   # Slope limiters (minmod, mc, vanLeer, hybrid, limited)
+LimitedSlopeBeta= 1.     # Slope parameter for the "limited" slope by Toro
+charLimiting	= .true. # Characteristic limiting vs. Primitive limiting
+
+use_avisc	= .TRUE. # use artificial viscosity (originally for PPM)
+#cvisc		= 0.1     # coefficient for artificial viscosity
+#use_flattening	= .false. # use flattening (dissipative) (originally for PPM)
+#use_steepening	= .false. # use contact steepening (originally for PPM)
+use_upwindTVD	= .false. # use upwind biased TVD slope for PPM (need nguard=6)
+
+#	II. RIEMANN SOLVERS:
+#RiemannSolver	= "HLL"       # Roe, HLL, HLLC, LLF, Marquina
+entropy         = .false.     # Entropy fix for the Roe solver
+
+hy_fPresInMomFlux = 1.0       # Part of pressure gradient term in momentum equation to include in momentum fluxes
+
+#	III. STRONG SHOCK HANDELING SCHEME:
+shockDetect	= .TRUE.     # Shock Detect for numerical stability
+shockLowerCFL   = .FALSE. 
+## -------------------------------------------------------------##

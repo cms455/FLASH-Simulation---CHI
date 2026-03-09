@@ -1,0 +1,9 @@
+REQUIRES physics/Hydro/HydroMain
+REQUIRES physics/Eos/EosMain/Gamma
+REQUIRES physics/materialProperties/MagneticResistivity/MagneticResistivityMain
+REQUIRES physics/Diffuse/DiffuseFluxBased
+# Labels
+
+PARAMETER tiny                 REAL     1.e-16
+
+

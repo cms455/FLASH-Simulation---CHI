@@ -1,0 +1,8 @@
+## logLambda function lives in PlasmaState unit
+REQUIRES physics/utilities/PlasmaState
+
+D res_addAnomRes  adds anomalous resistivity to classic calculation
+PARAMETER res_addAnomRes BOOLEAN FALSE
+
+D res_anomCoef coefficient for anomalous resistivity
+PARAMETER res_anomCoef REAL 0.01

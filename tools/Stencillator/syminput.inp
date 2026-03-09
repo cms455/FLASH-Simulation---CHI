@@ -1,0 +1,10 @@
+# # # UG # # #
+xx=[-0.5,-0.5,-0.5,0.5,0.5,0.5,1.5,1.5,1.5];yy=[-0.5,0.5,1.5,-0.5,0.5,1.5,-0.5,0.5,1.5];case="UG";funcarr=(f1,fx,fxx, fy,fxy,fxxy, fyy,fxyy,fxxyy);Dyb=[0,0,2, 0,0,0, 2,0,0]
+xx=[-S(1)/2,-S(1)/2,-S(1)/2,S(1)/2,S(1)/2,S(1)/2,S(3)/2,S(3)/2,S(3)/2];yy=[-S(1)/2,S(1)/2,S(3)/2,-S(1)/2,S(1)/2,S(3)/2,-S(1)/2,S(1)/2,S(3)/2];case="UG";funcarr=(f1,fx,fxx, fy,fxy,fxxy, fyy,fxyy,fxxyy);Dyb=[0,0,2*ki, 0,0,0, 2*ki,0,0]
+
+xx=[-0.5,-0.5,-0.5,0.5,0.5,0.5,1.5,1.5,1.5];yy=[-0.5,0.5,1.5,-0.5,0.5,1.5,-0.5,0.5,1.5];case="UG";funcarr=(f1,fx,fxx, fy,fxy,fxxy, fyy,fxyy,fxxyy);Dyb=[0,0,2, 0,2,0, 2,0,0]
+xx=[-S(1)/2,-S(1)/2,-S(1)/2,S(1)/2,S(1)/2,S(1)/2,S(3)/2,S(3)/2,S(3)/2];yy=[-S(1)/2,S(1)/2,S(3)/2,-S(1)/2,S(1)/2,S(3)/2,-S(1)/2,S(1)/2,S(3)/2];case="UG";funcarr=(f1,fx,fxx, fy,fxy,fxxy, fyy,fxyy,fxxyy);Dyb=[0,0,ka*bx*bx+ki, 0,2*ka*bx*by,0, ka*by*by+ki,0,0]
+
+xx=[-0.5,-0.5,-0.25,0.5,0.5,0.5,1.5,1.5,1.5];yy=[-0.5,0.5,1.25,-0.5,0.5,1.5,-0.5,0.5,1.5];case="AMR";funcarr=(f1,fx,fxx, fy,fxy,fxxy, fyy,fxyy,fxxyy);Dyb=[0,0,2, 0,2,0, 2,0,0]
+xx=[-S(1)/2,-S(1)/2,-S(1)/4,S(1)/2,S(1)/2,S(1)/2,S(3)/2,S(3)/2,S(3)/2];yy=[-S(1)/2,S(1)/2,S(5)/4,-S(1)/2,S(1)/2,S(3)/2,-S(1)/2,S(1)/2,S(3)/2];case="AMR";funcarr=(f1,fx,fxx, fy,fxy,fxxy, fyy,fxyy,fxxyy);Dyb=[0,0,ka*bx*bx+ki, 0,2*ka*bx*by,0, ka*by*by+ki,0,0]
+

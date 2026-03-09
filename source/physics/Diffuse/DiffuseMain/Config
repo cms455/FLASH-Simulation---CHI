@@ -1,0 +1,128 @@
+REQUESTS physics/materialProperties/Conductivity
+REQUESTS physics/Hydro
+
+# Note: No default!!
+#DEFAULT UG
+
+# mutually exclusive with other implementations
+EXCLUSIVE Unsplit Split CG
+
+
+REQUIRES physics/Diffuse/localAPI
+
+D	  useDiffuse whether any method of the Diffuse unit should contribute to fluxes
+PARAMETER useDiffuse      BOOLEAN  TRUE
+D	  dt_diff_factor  factor that scales the timestep returned by Diffuse_computeDt
+PARAMETER dt_diff_factor  REAL     0.8
+D	  useDiffuseTherm   whether Diffuse_therm should contribute to fluxes
+PARAMETER useDiffuseTherm   BOOLEAN  TRUE       # thermal conductivity
+D	  useDiffuseSpecies whether Diffuse_species [TO BE IMPLEMENTED] should contribute to fluxes
+PARAMETER useDiffuseSpecies BOOLEAN  TRUE       # species diffusion
+D	  diffusion_cutoff_density  density below which we no longer diffuse
+PARAMETER diffusion_cutoff_density REAL 1.e-30
+
+D	  useDiffuseComputeDtTherm    flags whether Diffuse_computeDt considers thermal conduction
+D	  useDiffuseComputeDtVisc     flags whether Diffuse_computeDt considers viscosity
+D	  useDiffuseComputeDtSpecies  flags whether Diffuse_computeDt considers species mass diffusion
+D	  useDiffuseComputeDtMagnetic flags whether Diffuse_computeDt considers magnetic resistivity
+D         diff_anisoCondForEle        flags whether to use anisotropic heat conductivition (for electrons or 1T)
+D         diff_useCrossCond            flags whether to use cross term in anisotropic heat conduction
+D         diff_doMagDiff               flags whether to do magnetic diffusion (as opposed to flux-based)
+D         diff_doAnisoMagDiff          flags whether to do anisotropic magnetic diffusion
+PARAMETER useDiffuseComputeDtTherm    BOOLEAN TRUE
+PARAMETER useDiffuseComputeDtVisc     BOOLEAN TRUE
+PARAMETER useDiffuseComputeDtSpecies  BOOLEAN TRUE
+PARAMETER useDiffuseComputeDtmagnetic BOOLEAN TRUE
+
+PARAMETER diff_useEleCond      BOOLEAN FALSE
+PARAMETER diff_useIonCond      BOOLEAN FALSE
+
+PARAMETER diff_doMagDiff        BOOLEAN FALSE
+PARAMETER diff_doAnisoMagDiff   BOOLEAN FALSE
+
+USESETUPVARS SupportAnisoCond
+IF SupportAnisoCond
+   PARAMETER diff_anisoCondForEle    BOOLEAN TRUE
+   PARAMETER diff_useCrossCond    BOOLEAN FALSE
+D            diff_anisoCondForIon If using anisotropic diffusion, apply it to ion thermal conduction?
+   PARAMETER diff_anisoCondForIon BOOLEAN FALSE
+ELSE
+   PARAMETER diff_anisoCondForEle    BOOLEAN CONSTANT FALSE # cannot be turned on in parfile!
+   PARAMETER diff_useCrossCond    BOOLEAN CONSTANT FALSE
+ENDIF
+
+D diff_scaleFactThermSaTempDiff	Factor applied to the temperature difference
+D & (or internal energy difference)
+D & that is computed by the standalone thermal Diffusion implementation.
+D diff_scaleFactThermSaTime	Factor applied to the time step for which 
+D & the standalone thermal Diffusion implementation computes the temperature
+D & (or internal energy) increase or decrease.
+
+PARAMETER diff_scaleFactThermSaTempDiff	REAL	1.0
+PARAMETER diff_scaleFactThermSaTime	REAL	1.0
+
+D diff_eleXlBoundaryType Electron conduction bcTypes.
+PARAMETER diff_eleXlBoundaryType STRING "neumann"
+PARAMETER diff_eleXrBoundaryType STRING "neumann"
+PARAMETER diff_eleYlBoundaryType STRING "neumann"
+PARAMETER diff_eleYrBoundaryType STRING "neumann"
+PARAMETER diff_eleZlBoundaryType STRING "neumann"
+PARAMETER diff_eleZrBoundaryType STRING "neumann"
+
+D diff_ionXlBoundaryType Ion conduction bcTypes.
+PARAMETER diff_ionXlBoundaryType STRING "neumann"
+PARAMETER diff_ionXrBoundaryType STRING "neumann"
+PARAMETER diff_ionYlBoundaryType STRING "neumann"
+PARAMETER diff_ionYrBoundaryType STRING "neumann"
+PARAMETER diff_ionZlBoundaryType STRING "neumann"
+PARAMETER diff_ionZrBoundaryType STRING "neumann"
+
+D diff_magxXlBoundaryType magnetic diffusion bcTypes for magx.
+PARAMETER diff_magxXlBoundaryType STRING "neumann"
+PARAMETER diff_magxXrBoundaryType STRING "neumann"
+PARAMETER diff_magxYlBoundaryType STRING "neumann"
+PARAMETER diff_magxYrBoundaryType STRING "neumann"
+PARAMETER diff_magxZlBoundaryType STRING "neumann"
+PARAMETER diff_magxZrBoundaryType STRING "neumann"
+
+D diff_magyXlBoundaryType magnetic diffusion bcTypes for magy.
+PARAMETER diff_magyXlBoundaryType STRING "neumann"
+PARAMETER diff_magyXrBoundaryType STRING "neumann"
+PARAMETER diff_magyYlBoundaryType STRING "neumann"
+PARAMETER diff_magyYrBoundaryType STRING "neumann"
+PARAMETER diff_magyZlBoundaryType STRING "neumann"
+PARAMETER diff_magyZrBoundaryType STRING "neumann"
+
+D diff_magzXlBoundaryType magnetic diffusion bcTypes for magz.
+PARAMETER diff_magzXlBoundaryType STRING "neumann"
+PARAMETER diff_magzXrBoundaryType STRING "neumann"
+PARAMETER diff_magzYlBoundaryType STRING "neumann"
+PARAMETER diff_magzYrBoundaryType STRING "neumann"
+PARAMETER diff_magzZlBoundaryType STRING "neumann"
+PARAMETER diff_magzZrBoundaryType STRING "neumann"
+
+
+D dfcf_variable for holding left-hand multiplier 'factor A' for Diffuse_solveScalar calls
+VARIABLE DFCF                  # A variable field by which the RHS of Diffusion equation can be scaled.
+
+# Variable to store flux limit in each cell
+D fllm_variable stores flux limit (input) when Diffuse_fluxLimiter is called
+VARIABLE FLLM
+
+D diff_eleFlMode Electron conduction flux limiter mode
+PARAMETER diff_eleFlMode STRING "fl_none" ["fl_none", "fl_harmonic", "fl_minmax", "fl_larsen", "fl_levermorepomraning1981"]
+
+D diff_ionFlMode Ion conduction flux limiter mode
+PARAMETER diff_ionFlMode STRING "fl_none" ["fl_none", "fl_harmonic", "fl_minmax", "fl_larsen"]
+
+D diff_magFlMode Magnetic diffusion flux limiter mode
+PARAMETER diff_magFlMode STRING "fl_none" ["fl_none", "fl_harmonic", "fl_minmax", "fl_larsen", "fl_levermorepomraning1981"]
+
+D diff_eleFlCoef Electron conduction flux limiter coefficient
+PARAMETER diff_eleFlCoef REAL 1.0
+
+D diff_ionFlCoef Ion conduction flux limiter coefficient
+PARAMETER diff_ionFlCoef REAL 1.0
+
+D diff_magFlCoef Magnetic diffusion  flux limiter coefficient
+PARAMETER diff_magFlCoef REAL 1.0

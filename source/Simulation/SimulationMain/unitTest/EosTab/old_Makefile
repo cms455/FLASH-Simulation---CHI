@@ -1,0 +1,3 @@
+Simulation += eos_tabReadSesameTables.o \
+	      	  eos_tabEditSesameTables.o \
+			  eos_tabInterface.o

@@ -1,0 +1,62 @@
+SRC   = ThomsonScattering_data.F90 \
+      thsc_interface.F90 \
+      thsc_constInterface.F90 \
+      thsc_setupDetectedRays.F90 \
+      thsc_loadExternalData.F90 \
+      thsc_Zprime.F90 \
+      thsc_ThomsonFormFactor.F90 \
+      test_Thomson.F90 \
+      Driver_interface.F90 \
+      Driver_abortFlash.F90 \
+      ut_getFreeFileUnit.F90 
+OBJ   = $(SRC:.F90=.o)
+EXE   = test_Thomson
+
+FC = ifort
+FFLAGS = -g -r8 -O0 -traceback -fp-stack-check -real_size 64 -DSTANDALONE_TEST
+
+SLINK = ln -sv
+RM = rm -fv
+
+
+all:    $(OBJ)
+	$(FC) $(FFLAGS) -o $(EXE) $(OBJ)
+
+thsc_Zprime.o: Driver_interface.o ThomsonScattering_data.o
+ut_getFreeFileUnit.o: Driver_interface.o
+thsc_loadExternalData.o: ThomsonScattering_data.o
+thsc_interface.o: thsc_constInterface.o thsc_setupDetectedRays.o
+test_Thomson.o: thsc_interface.o ThomsonScattering_data.o
+
+link:
+	$(SLINK) ../../../../Simulation/constants.h
+	$(SLINK) ../../localAPI/thsc_interface.F90
+	$(SLINK) ../../localAPI/thsc_constInterface.F90
+	$(SLINK) ../ThomsonScattering.h
+#	$(SLINK) ../ThomsonScattering_data.F90
+	$(SLINK) ../ScatteringUtilities/thsc_loadExternalData.F90
+	$(SLINK) ../ScatteringUtilities/thsc_rdWTData
+	$(SLINK) ../ScatteringUtilities/thsc_idWTData
+	$(SLINK) ../ScatteringUtilities/thsc_Zprime.F90
+	$(SLINK) ../ScatteringUtilities/thsc_ThomsonFormFactor.F90
+	$(SLINK) ../../../../flashUtilities/general/ut_getFreeFileUnit.F90
+	$(SLINK) ../../../../Driver/Driver_interface.F90
+
+unlink:
+	$(RM) constants.h
+	$(RM) thsc_interface.F90
+	$(RM) thsc_constInterface.F90
+	$(RM) ThomsonScattering.h
+	$(RM) thsc_loadExternalData.F90
+	$(RM) thsc_rdWTData
+	$(RM) thsc_idWTData
+	$(RM) thsc_Zprime.F90
+	$(RM) thsc_ThomsonFormFactor.F90
+	$(RM) ut_getFreeFileUnit.F90
+	$(RM) Driver_interface.F90
+
+$(OBJ): %.o: %.F90
+	$(FC) -c $< $(FFLAGS) -o $@
+
+clean: unlink
+	$(RM) $(OBJ) $(EXE) *.mod

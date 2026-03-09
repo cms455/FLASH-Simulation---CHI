@@ -1,0 +1,29 @@
+PPDEFINE FLASH_UHD_VOF
+PPDEFINE NFLUIDS 2
+PPDEFINE FLUIDA 1
+PPDEFINE FLUIDB 2
+
+USESETUPVARS Mtmmmt
+
+MULTIFLUID frac EOSMAP: mf_frac
+MULTIFLUID dens EOSMAP: mf_dens
+MULTIFLUID eint EOSMAP: mf_eint
+MULTIFLUID game EOSMAP: mf_game
+MULTIFLUID gamc EOSMAP: mf_gamc
+MULTIFLUID temp EOSMAP: mf_temp
+
+USESETUPVARS ThreeT
+
+IF ThreeT
+    MULTIFLUID eion EOSMAP: mf_eion
+    MULTIFLUID pion EOSMAP: mf_pion
+    MULTIFLUID tion EOSMAP: mf_tion
+    MULTIFLUID eele EOSMAP: mf_eele
+    MULTIFLUID pele EOSMAP: mf_pele
+    MULTIFLUID tele EOSMAP: mf_tele
+    MULTIFLUID erad EOSMAP: mf_erad
+    MULTIFLUID prad EOSMAP: mf_prad
+    MULTIFLUID trad EOSMAP: mf_trad
+ENDIF
+
+VARIABLE mixd

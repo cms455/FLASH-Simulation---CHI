@@ -1,0 +1,11 @@
+# Config file for the Circuit unit (CESZAR circuit).
+
+# need Diffuse_getQOhm if using mag. energy Vt method
+REQUIRES physics/Diffuse/DiffuseMain/Unsplit/MHD
+
+D circ_cylLength  Cylinder length used in B-flux calculation for 1D sims
+PARAMETER circ_cylLength REAL 1.0
+
+D circ_CESZAR_V0  Initial potential of capacitor in CESZAR circuit
+PARAMETER circ_CESZAR_V0 REAL 115.0e3
+

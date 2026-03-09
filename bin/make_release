@@ -1,0 +1,40 @@
+#!/bin/sh -f
+
+# script to create the FLASH release version function
+
+# this routine will return the major a minor version number as a 
+# string
+CALLDIR=$(pwd)
+BASEDIR=$(dirname $0)
+FLASHDIR_D="${BASEDIR}/.."
+FLASHDIR=${1:-$FLASHDIR_D}
+
+cd $BASEDIR
+BASEDIR=$(pwd)
+
+rm -f flash_release.F90
+echo function setup_flashRelease\(\)            >  setup_flashRelease.F90
+echo                                           >> setup_flashRelease.F90
+echo character \(len = 80\) \:\: setup_flashRelease >> setup_flashRelease.F90
+echo                                           >> setup_flashRelease.F90
+
+# read in the release number from the RELEASE file
+
+# NOTE: setup copies make_release into the objects directory, so RELEASE
+# lies one directory above
+rawrelease=`cat "${FLASHDIR}"/RELEASE 2>/dev/null`
+
+cd ${FLASHDIR}/bin
+if grep -q "SVNBRIEF" ${FLASHDIR}/RELEASE 2>/dev/null; then
+    export SVNBRIEF=`${FLASHDIR}/bin/svnbrief.sh`
+fi
+cd $BASEDIR
+
+release=`eval echo ${rawrelease}`
+
+echo setup_flashRelease = \'FLASH $release\'    >> setup_flashRelease.F90
+echo                                           >> setup_flashRelease.F90
+echo return                                    >> setup_flashRelease.F90
+echo end                                       >> setup_flashRelease.F90
+
+cd $CALLDIR

@@ -1,0 +1,7 @@
+#       Configuration file for DaviesWen Thermoelectric Unit Test
+
+PPDEFINE THEL_UNITTEST
+
+REQUIRES physics/materialProperties/Thermoelectric/ThermoelectricMain/DaviesWen
+
+DATAFILES davieswen_coeffs.dat

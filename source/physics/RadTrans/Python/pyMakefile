@@ -1,0 +1,3 @@
+list(APPEND _pyMods RadTrans)
+
+pybind11_add_module(RadTrans NO_EXTRAS SHARED source/RadTrans_py11.cxx)

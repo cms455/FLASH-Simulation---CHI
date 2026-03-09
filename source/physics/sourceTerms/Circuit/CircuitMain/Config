@@ -1,0 +1,22 @@
+# Config file for the Circuit unit.
+
+REQUIRES physics/sourceTerms/Circuit/localAPI
+
+PPDEFINE USE_CIRCUIT
+
+DEFAULT Constant
+EXCLUSIVE Constant FileInput McBride
+
+D useCircuit flags whether the Circuit source term is being used
+PARAMETER useCircuit BOOLEAN TRUE
+
+D circ_useFluxVtMethod flags whether to use magnetic flux method when calculating induced load voltage
+PARAMETER circ_useFluxVtMethod BOOLEAN TRUE
+
+D circ_cylLength  Cylinder length used in B-flux calculation for 1D sims
+PARAMETER circ_cylLength REAL 1.0
+
+# these are needed for the emag Vt method
+VARIABLE CURX
+VARIABLE CURY
+VARIABLE CURZ

@@ -1,0 +1,12 @@
+# Config file for the PlasmaState/PlasmaStateMain implementation
+
+REQUIRES physics/utilities/PlasmaState/localAPI
+
+D         usePlasmaState flags whether the PlasmaState unit is being used at all
+PARAMETER usePlasmaState BOOLEAN TRUE
+
+D         useLogLambdaFloor flags whether to use a floor in the logLambda function
+PARAMETER useLogLambdaFloor BOOLEAN TRUE
+
+D         logLambdaFloor floor value for the logLambda function
+PARAMETER logLambdaFloor REAL 1.0

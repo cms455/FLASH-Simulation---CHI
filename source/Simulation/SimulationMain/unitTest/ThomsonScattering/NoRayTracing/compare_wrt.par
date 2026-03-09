@@ -1,0 +1,165 @@
+# Runtime parameters for the Thomson scattering unit test.
+
+basenm                        = "ThscTest_"
+useThomsonScattering          = .true.
+useHydro                      = .false.
+
+############################################
+#  THOMSON SCATTERING GENERAL PARAMETERS   #
+############################################
+
+thsc_cellTimeEnergyDeposition = .false.
+thsc_cellWallThicknessFactor  = 1.0e-10
+thsc_detectorWriteFormatX     = "es20.10"
+thsc_detectorWriteFormatY     = "es20.10"
+thsc_enforcePositiveNele      = .true.
+thsc_enforcePositiveTele      = .true.
+thsc_maxRayCount              = 100000
+thsc_printEnergyInfo          = .true.
+thsc_printLaserBeams          = .true.
+thsc_printDetectors           = .true.
+thsc_printMain                = .true.
+thsc_printPulses              = .true.
+thsc_printSpecies             = .true.
+thsc_rayZeroPower             = 1.0e-06
+
+##########################################
+#  THOMSON SCATTERING PULSE PARAMETERS   #
+##########################################
+
+thsc_numberOfPulses = 1
+
+thsc_numberOfSections_1 = 2
+thsc_time_1_1           = 0.e+00     # in seconds
+thsc_time_1_2           = 1.e-08     # in seconds
+thsc_power_1_1          = 1.e+09     # in Watt (J/s)
+thsc_power_1_2          = 1.e+09     # in Watt (J/s)
+
+##########################################
+#  THOMSON SCATTERING LASER PARAMETERS   #
+##########################################
+
+thsc_numberOfLaserBeams = 1
+
+thsc_laserCrossSecFuncType_1  =  "uniform"           # laser beam cross section function type
+#OLD#thsc_laserDetectorNumber_1    =  1                   # associated detector ID number
+thsc_laserGaussCenterMajor_1  =  0.0                 # gaussian origin location along major semiaxis
+thsc_laserGaussCenterMinor_1  =  0.0                 # gaussian origin location along minor semiaxis
+thsc_laserGaussExponent_1     =  1.0                 # gaussian exponent
+thsc_laserGaussRadiusMajor_1  =  1.0                 # gaussian e-folding length along major semiaxis
+thsc_laserGaussRadiusMinor_1  =  1.0                 # gaussian e-folding length along minor semiaxis
+thsc_laserLensSAMajor_1       =  0.5                 # lens major semiaxis length
+thsc_laserLensX_1             =  5.5                 # lens X coordinate
+thsc_laserLensY_1             = -0.5                 # lens Y coordinate
+thsc_laserLensZ_1             =  5.5                 # lens Z coordinate
+
+thsc_laserNumberOfRays_1      =  1                   # number of rays to be launched from laser
+thsc_laserPolarizationAngle_1 =  -1.0                # -ve -> means unpolarized
+thsc_laserPulseNumber_1       =  1                   # pulse ID number
+thsc_laserSAMajorTorsAngle_1  =  0.0                 # major semiaxis torsion angle
+thsc_laserSAMajorTorsAxis_1   =  "x"                 # major semiaxis torsion axis
+thsc_laserTargetSAMajor_1     =  0.5                 # target major semiaxis length
+thsc_laserTargetSAMinor_1     =  0.5                 # target minor semiaxis length
+thsc_laserTargetX_1           =  5.5                 # target X coordinate
+thsc_laserTargetY_1           =  5.5                 # target Y coordinate
+thsc_laserTargetZ_1           =  5.5                 # target Z coordinate
+thsc_laserWavelength_1        =  500                 # wave length (in nanometers)
+
+#############################################
+#  THOMSON SCATTERING DETECTOR PARAMETERS   #
+#############################################
+
+thsc_numberOfDetectors = 1
+
+thsc_detectorLensSAMajor_1        =  0.05             # lens major semiaxis length
+thsc_detectorLaserBeamNumber_1    =  1               # associated laser beam ID number
+thsc_detectorLensX_1              =  10.5            # lens X coordinate
+thsc_detectorLensY_1              =   5.5            # lens Y coordinate
+thsc_detectorLensZ_1              =  5.5             # lens Z coordinate
+
+thsc_detectorNumberOfRays_1       =  1               # number of rays to be launched from detector
+thsc_detectorNumberOfSpecPoints_1 =  1000 # 100             # number of spectral points on horizontal axis
+
+thsc_detectorSAMajorTorsAngle_1   =  0.0             # major semiaxis torsion angle
+thsc_detectorSAMajorTorsAxis_1    =  "z"             # major semiaxis torsion axis
+thsc_detectorScreenWavelengths_1  = .true.           # output on horizontal axis in wavelengths
+thsc_detectorTargetSAMajor_1      =  0.5             # target major semiaxis length
+thsc_detectorTargetSAMinor_1      =  0.5             # target minor semiaxis length
+
+thsc_detectorTargetX_1            =  5.5             # target X coordinate
+thsc_detectorTargetY_1            =  5.5             # target Y coordinate
+thsc_detectorTargetZ_1            =  5.5             # target Z coordinate
+thsc_detectorWavelengthMax_1      =  500.3 # 550             # maximum recording wave length (in nanometers)
+thsc_detectorWavelengthMin_1      =  499.7 # 450             # minimum recording wave length (in nanometers)
+
+##########################
+# SIMMULATION PARAMETERS #
+##########################
+
+sim_sphereTSMradius     = 1.0
+sim_densityTSM          = 1.0e-6    # g/cm^3
+sim_densitySUR          = 1.0e-10   # g/cm^3
+sim_printBlockVariables = .false.
+sim_sphereTSMcenterX    = 5.5       # cm
+sim_sphereTSMcenterY    = 5.5       # cm
+sim_sphereTSMcenterZ    = 5.5       # cm
+sim_sphereTSMradius     = 0.0001    # cm , enforce 1 cell only
+sim_tempSURelectrons    = 1.e-1     # eV
+sim_tempSURions         = 1.e-1     # eV
+sim_tempTSMelectrons    = 1.e+2     # eV
+sim_tempTSMions         = 1.e+2     # eV
+sim_velXTSM             = 0.0       # cm/s
+sim_velYTSM             = 50.0e5    # cm/s
+sim_velZTSM             = 0.0       # cm/s
+sim_velXSUR             = 0.0       # cm/s
+sim_velYSUR             = 0.0       # cm/s
+sim_velZSUR             = 0.0       # cm/s
+
+#######################
+#    EOS PARAMETERS   #
+#######################
+#eosmodeInit = "dens_temp"
+eosmodeInit = "eos_nop"
+
+#########################
+#   OUTPUT PARAMETERS   #
+#########################
+
+checkpointFileIntervalStep = 1
+plotFileNumber             = 0
+plot_var_1                 = "dens"
+plot_var_2                 = "depo"
+plot_var_3                 = "icnt"
+plot_var_4                 = "scnt"
+
+#######################
+#   TIME PARAMETERS   #
+#######################
+tmax           = 1.0e-08
+dtmin          = 1.0e-15
+dtinit         = 1.0e-14
+dtmax          = 1.0e-11
+nend           = 1
+
+#######################
+#   MESH PARAMETERS   #
+#######################
+
+geometry = cartesian
+
+xmin =  0.0
+xmax = 10.0
+ymin =  0.0
+ymax = 10.0
+zmin =  0.0
+zmax = 10.0
+
+xl_boundary_type  = "outflow"
+xr_boundary_type  = "outflow"
+yl_boundary_type  = "outflow"
+yr_boundary_type  = "outflow"
+zl_boundary_type  = "outflow"
+zr_boundary_type  = "outflow"
+
+lrefine_min = 1
+lrefine_max = 1

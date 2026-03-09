@@ -1,0 +1,85 @@
+# Config file for PISN_NOROT_2T
+
+#./setup radflaHD/SupernovaRad1D -1d -auto +spherical +mgd mgd_meshgroups=1 -nxb=16 -objdir mesa_sn_2T --maxblocks=1000 +pm4dev
+#   -site=macbro.uchicago.edu +uhd3tr +newMpole species=neut,prot,h1,he3,he4,c12,n14,o16,ne20,mg24,si28,s32,ar36,ca40,ti44,cr48,fe52,fe54,ni56
+#   ManualSpeciesDirectives=True +parallelio -without-unit=physics/Eos/EosMain/multiTemp/Multigamma RadTransImpl=MGD -parfile=flash_working.par
+
+REQUIRES Driver
+REQUIRES Grid
+REQUIRES physics/sourceTerms/Burn/BurnMain/nuclearBurn/Aprox19
+REQUIRES Simulation/SimulationComposition
+REQUESTS physics/Diffuse/DiffuseMain/Unsplit
+#REQUIRES physics/Hydro/HydroMain/unsplit_rad/Hydro_Unsplit
+#REQUIRES physics/Hydro/HydroMain/unsplit_rad/multiTemp
+REQUIRES physics/Eos/EosMain/multiTemp/MatRad3/Helmholtz/SpeciesBased
+REQUESTS physics/materialProperties/Opacity/OpacityMain/OPAL
+#REQUIRES physics/Gravity/GravityMain/Poisson/Multipole
+#REQUIRES physics/Gravity/GravityMain/PointMass
+REQUIRES physics/sourceTerms/Heatexchange/HeatexchangeMain/Immediate
+USESETUPVARS RadTransImpl
+IF RadTransImpl == "ExpRelax"
+  REQUESTS physics/RadTrans/RadTransMain/MGD/ExpRelax
+ENDIF
+IF RadTransImpl == "Unified"
+  REQUESTS physics/RadTrans/RadTransMain/MGD/Unified
+ENDIF
+REQUIRES Multispecies
+REQUIRES physics/sourceTerms/Heat/HeatMain/RadioactiveDecay
+REQUIRES flashUtilities/interpolation/oneDim
+REQUESTS IO/IOSingleCell
+
+
+PARAMETER nsub		INTEGER 4
+PARAMETER mass_loss	REAL 0.0
+PARAMETER vel_wind	REAL 0.0
+PARAMETER vel_mult	REAL 1.0
+PARAMETER r_exp_min	REAL 0.0
+PARAMETER r_exp_max	REAL 0.0
+PARAMETER ener_exp	REAL 0.0
+PARAMETER ExpEner	REAL 0.0
+PARAMETER shelltempfac  REAL 1.0
+PARAMETER sim_steep     REAL 1.0
+MASS_SCALAR ye          EOSMAPIN: YE
+
+D sim_rho Initial electron temperature
+PARAMETER sim_tele  REAL 1.0
+
+D sim_rho Initial ion temperature
+PARAMETER sim_tion  REAL 1.0
+
+D sim_rho Initial radiation temperature
+PARAMETER sim_trad  REAL 1.0
+
+#VARIABLE erad
+#VARIABLE tele
+#VARIABLE eele
+#VARIABLE trad
+#VARIABLE tion
+VARIABLE flxl
+VARIABLE flbs
+D opac_variable Saved Rosseland opacity
+VARIABLE opac TYPE: PER_MASS
+D copl_variable Saved coupling opacity 
+VARIABLE copl TYPE: PER_MASS
+D htac_mscalar Accumulated specific energy from No-Co heating
+MASS_SCALAR htac
+D ipri_mscalar Saved I prime from Ni-Co heating computation
+MASS_SCALAR ipri
+D tauo_variable optical depth
+VARIABLE tauo
+D taus_variable sum optical depth
+VARIABLE taus
+
+DATAFILES h-imx-1grp.cn4
+DATAFILES 15sm_shock_13.5msun_inp.dat
+
+##D sim_rho Initial radiation temperature
+##PARAMETER sim_trad  REAL 1.0
+
+#D sim_rho Initial electron temperature
+#PARAMETER sim_erad  REAL 1.0
+
+# params for 1D initialization
+D model_file 	Name of input file with 1D model
+PARAMETER model_file	STRING "file.dat"
+

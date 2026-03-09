@@ -1,0 +1,7 @@
+#       Configuration file for JiHeld Conductivity Unit Test
+
+PPDEFINE COND_UNITTEST
+
+REQUIRES physics/materialProperties/Conductivity/ConductivityMain/JiHeld
+
+DATAFILES jiheld_coeffs.dat

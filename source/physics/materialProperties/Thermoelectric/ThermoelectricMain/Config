@@ -1,0 +1,6 @@
+# Config file for source/physics/materialProperties/Thermoelectric/ThermoelectricMain
+
+DEFAULT Constant
+#PPDEFINE THERMOELECTRIC
+EXCLUSIVE Constant EppHain DaviesWen
+

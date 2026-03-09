@@ -1,0 +1,6 @@
+
+PARAMETER thel_constantParallel      REAL  0.0   # constant betaPar   component of thermoelectric tensor
+PARAMETER thel_constantPerpendicular REAL  0.0   # constant betaPerp  component of thermoelectric tensor
+PARAMETER thel_constantCross         REAL  0.0   # constant betaCross component of thermoelectric tensor
+PARAMETER thel_constantNew           REAL  0.0   # constant betaNew   component of thermoelectric tensor
+

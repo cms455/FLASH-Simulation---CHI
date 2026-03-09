@@ -1,0 +1,42 @@
+# initialization for unitTest/Cool/SutherlandDopita
+
+# AMR parameters
+lrefine_max = 3
+lrefine_min = 1
+
+sim_tempMin = 1.e5
+sim_tempMax = 1.e8
+sim_densMin = 1.e-30
+sim_densMax = 1.e-25
+sim_xnMin = 1.e-10
+sim_xnMax = 1.0
+
+refine_var_1 = "dens"
+refine_var_2 = "pres"
+refine_var_3 = "temp"
+
+smallt = 1.e1
+
+xmin = 0.e0
+xmax = 3.0856e24
+ymin = 0.e0
+ymax = 3.0856e24
+zmin = 0.e0
+zmax = 3.0856e24
+
+geometry = "cartesian"
+
+nblockx = 1
+nblocky = 1
+nblockz = 1
+
+smlrho = 1.0e-33
+smalle = 1.0e12
+smallt = 1.0e3
+smallp = 1.0e-25
+
+dtinit = 1.0e12
+dtmin = 1.0e12
+
+useCool = .true.
+cool_fctn_file = "m-05.cie"

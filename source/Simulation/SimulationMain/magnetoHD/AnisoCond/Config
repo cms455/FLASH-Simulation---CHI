@@ -1,0 +1,25 @@
+#       Configuration file for a 3D version of anisotropic conduction problem.
+
+REQUIRES physics/Eos/EosMain/multiTemp/Gamma
+
+# if in the future we have an amr test, +ug or +pm4dev should be specified in setup command
+REQUESTS Grid/GridSolvers/HYPRE/UG
+
+REQUESTS physics/Diffuse/DiffuseMain/Unsplit
+REQUESTS physics/materialProperties/Conductivity/ConductivityMain/EppHain
+
+# Add custom variables below
+# Add custom variables below
+D   rhoinit
+D   tempinit
+D   bxinit
+D   byinit
+D   bzinit
+
+# ADD DESCRIPTION HERE
+ 
+PARAMETER  rhoinit     REAL    1.0
+PARAMETER  tempinit     REAL    1.0
+PARAMETER  bxinit     REAL    0.0
+PARAMETER  byinit     REAL    1.0
+PARAMETER  bzinit     REAL    0.0

@@ -1,0 +1,9 @@
+#Config file for HYPRE-CUDA sub unit
+# source/Grid/GridSolvers/HYPRE/CUDA
+#CUDA sub-unit has  gr_hypreCudaWrapper.F90
+
+###======
+### No need to add this Macro in Flash.h 
+### Use -DHYPRE_USING_CUDA when compiling instead 
+###   B.Liu, 02/14/2023
+##PPDEFINE FLASH_HYPRE_CUDA

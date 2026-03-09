@@ -1,0 +1,102 @@
+# Runtime parameters for the X-ray imaging test.
+
+basenm         = "XItest_"
+useXrayImaging = .true.
+
+################################
+#   XRAY IMAGING PARAMETERS    #
+################################
+
+xray_maxXrayCount              = 100000
+xray_printMain                 = .true.
+xray_printDetectors            = .true.
+xray_printSpecies              = .true.
+xray_printXrays                = .false.
+xray_cellWallThicknessFactor   = 1.0e-12
+xray_screenXrayBucketSize      = 100000
+xray_detectorFileNameTimeStamp = .false.       # do not add time stamp to detector file name
+
+xray_numberOfDetectors = 1
+
+xray_detectorAlignWRTorigin_1    = .false.
+xray_detectorCenterX_1           = 5.0               # place detector at center of domain XZ plane
+xray_detectorCenterY_1           = 20.0              # place detector behind domain in XZ plane
+xray_detectorCenterZ_1           = 5.0               # place detector at center of domain XZ plane
+xray_detectorEnergyXrays_1       = 60000.0           # Rhodium X-ray (in eV)
+xray_detectorNormalX_1           = 0.0               #
+xray_detectorNormalY_1           = 1.0               # place detector screen normal to XZ plane
+xray_detectorNormalZ_1           = 0.0               #
+xray_detectorOriginX_1           = 5.0               #
+xray_detectorOriginY_1           = -10.0             # point origin parallel to y-axis
+xray_detectorOriginZ_1           = 5.0               #
+xray_detectorPerpXrays_1         = .true.            #
+xray_detectorResolution_1        = 1000
+xray_detectorSideLength_1        = 30.0              # detector screen covers all domain
+xray_detectorSideTiltingAngle_1  = 0.0               # no tilting of the screen
+xray_detectorSideTiltingAxis_1   = "z"               #
+xray_detectorTime2record_1       = 0.0               # immediately
+
+##########################
+# SIMMULATION PARAMETERS #
+##########################
+
+sim_objectRadius         = 2.5    # cm
+sim_densityInside        = 3.0    # g/cm^3
+sim_densityOutside       = 1.0    # g/cm^3
+sim_doCube               = .true.
+sim_doSphere             = .false.
+sim_printBlockVariables  = .false.
+
+#######################
+#  HYDRO PARAMETERS   #
+#######################
+#
+# No HYDRO parameters needed! HYDRO not included in setup!
+#
+#######################
+#    EOS PARAMETERS   #
+#######################
+#
+# No EOS parameters needed! EOS not included in setup!
+#
+#########################
+#   OUTPUT PARAMETERS   #
+#########################
+#
+# No IO parameters needed! IO is not included in setup!
+#
+#######################
+#   TIME PARAMETERS   #
+#######################
+tmax           = 1.0e-08
+dtmin          = 1.0e-15  # irrelevant -> no Hydro
+dtinit         = 1.0e-14  # irrelevant -> no Hydro
+dtmax          = 1.0e-11  # irrelevant -> no Hydro
+nend           = 1        # irrelevant -> no Hydro
+
+#######################
+#   MESH PARAMETERS   #
+#######################
+
+geometry = cartesian
+
+xmin = 0.0
+xmax = 10.0
+ymin = 0.0
+ymax = 10.0
+zmin = 0.0
+zmax = 10.0
+
+xl_boundary_type  = "outflow"
+xr_boundary_type  = "outflow"
+yl_boundary_type  = "outflow"
+yr_boundary_type  = "outflow"
+zl_boundary_type  = "outflow"
+zr_boundary_type  = "outflow"
+
+lrefine_min = 3
+lrefine_max = 3
+
+Nblockx = 1         # Number of top-level blocks for x direction
+Nblocky = 1         # Number of top-level blocks for y direction
+Nblockz = 1         # Number of top-level blocks for y direction

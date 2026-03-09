@@ -1,0 +1,4 @@
+# list(APPEND _pySources RuntimeParameters_py11.cxx)
+list(APPEND _pyMods RP)
+
+pybind11_add_module(RP NO_EXTRAS SHARED source/RuntimeParameters_py11.cxx)

@@ -1,0 +1,4 @@
+# Config file for the Circuit unit (Constant implementation).
+
+D circ_currConstant  Constant value for current (A)
+PARAMETER circ_currConstant REAL 0.

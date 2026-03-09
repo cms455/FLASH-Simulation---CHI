@@ -1,0 +1,4 @@
+# list(APPEND _pySources Driver_py11.cxx)
+list(APPEND _pyMods Driver)
+
+pybind11_add_module(Driver NO_EXTRAS SHARED source/Driver_py11.cxx)

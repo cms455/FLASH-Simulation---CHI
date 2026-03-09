@@ -1,0 +1,72 @@
+# The setup that tests the Thomson scattering unit.
+#
+# Sample setup line:
+#
+#   ./setup unitTest/ThomsonScattering/WithRayTracing
+#
+#             -auto
+#             -3d
+#             -geometry=cartesian
+#             -parfile=flash.par
+#             -maxblocks=1000
+#             +ThomsonScatteringWrt
+#             -without-unit=physics/Hydro    (get rid of Hydro -> get rid of a ton of UNK variables using memory)
+#             -objdir=objectThscUnitTest
+#             -nxb=10
+#             -nyb=10
+#             -nzb=10
+#             -debug
+#             +noio
+#             thsc_maxLaserBeams=1
+#             thsc_maxDetectors=100           (to set up the complete sphere of detectors)
+#             thsc_maxPulses=1
+#             thsc_maxPulseSections=10
+#             ms_maxelems=1                   (only one element needed for each SUR and TSM species)
+#             threadThomsonScattering=True    (enables use of threading for Thomson scattering unit)
+#             species=SUR,TSM                 (SUR = surrounding material, TSM = Thomson scattering material)
+#
+# The +ThomsonScatteringWrt shortcut activates the inclusion of the Thomson scattering unit with ray tracing.
+#
+
+REQUIRES diagnostics/ThomsonScattering/ThomsonScatteringMain/WithRayTracing
+REQUIRES physics/Eos/EosMain/multiTemp/Multigamma
+
+#
+# Parameters
+#
+
+D       sim_densityTSM               Density of Thomson scattering material sphere
+D       sim_densitySUR               Density of surrounding material
+D       sim_printBlockVariables      Print what is in each block on each processor?
+D       sim_sphereTSMcenterX         Center x-coordinate of Thomson scattering material sphere
+D       sim_sphereTSMcenterY         Center y-coordinate of Thomson scattering material sphere
+D       sim_sphereTSMcenterZ         Center z-coordinate of Thomson scattering material sphere
+D       sim_sphereTSMradius          Radius of Thomson scattering material sphere inside domain
+D       sim_tempTSMelectrons         Electron temperature (eV) of Thomson scattering material
+D       sim_tempTSMions              Ion temperature (eV) of Thomson scattering material
+D       sim_tempSURelectrons         Electron temperature (eV) of surrounding material
+D       sim_tempSURions              Ion temperature (eV) of surrounding material
+D       sim_velXTSM                  Bulk velocity x-component of Thomson scattering material
+D       sim_velYTSM                  Bulk velocity y-component of Thomson scattering material
+D       sim_velZTSM                  Bulk velocity z-component of Thomson scattering material
+D       sim_velXSUR                  Bulk velocity x-component of surrounding material
+D       sim_velYSUR                  Bulk velocity y-component of surrounding material
+D       sim_velZSUR                  Bulk velocity z-component of surrounding material
+
+PARAMETER  sim_densityTSM           REAL     -1.0
+PARAMETER  sim_densitySUR           REAL     -1.0
+PARAMETER  sim_printBlockVariables  BOOLEAN  false
+PARAMETER  sim_sphereTSMcenterX     REAL      0.0
+PARAMETER  sim_sphereTSMcenterY     REAL      0.0
+PARAMETER  sim_sphereTSMcenterZ     REAL      0.0
+PARAMETER  sim_sphereTSMradius      REAL     -1.0
+PARAMETER  sim_tempTSMelectrons     REAL     -1.0
+PARAMETER  sim_tempTSMions          REAL     -1.0
+PARAMETER  sim_tempSURelectrons     REAL     -1.0
+PARAMETER  sim_tempSURions          REAL     -1.0
+PARAMETER  sim_velXTSM              REAL      0.0
+PARAMETER  sim_velYTSM              REAL      0.0
+PARAMETER  sim_velZTSM              REAL      0.0
+PARAMETER  sim_velXSUR              REAL      0.0
+PARAMETER  sim_velYSUR              REAL      0.0
+PARAMETER  sim_velZSUR              REAL      0.0

@@ -1,0 +1,199 @@
+run_comment = "GEM challenge Simulation"
+log_file    = "CGEM_challenge.log"
+basenm      = "GEM_challenge_impB_hy_"
+
+# Configure with:
+# ./setup -auto magnetoHD/HEDS_sumSchool2019/GEM_challenge -2d +hdf5typeio -nxb=16 -nyb=16 +cartesian +usm3t species=cham -objdir=GEM_challenge
+
+
+##########################
+#                        #
+#     I/O PARAMETERS     #
+#                        #
+##########################
+
+### Checkpoint Options  ###
+
+### Plot Options ###
+plotFileNumber       = 0
+plotFileIntervalStep = 1000000
+plot_var_1           = "dens"
+plot_var_3           = "curz"
+plot_var_4           = "tion"
+plot_var_6           = "ye  "
+plot_var_7           = "sumy"
+plot_var_8           = "magx"
+plot_var_9           = "magy"
+plot_var_10          = "magz"
+
+
+### Restart Options ###
+restart              = .false.
+checkpointFileNumber = 0
+
+
+########################################
+#                                      #
+#     RADIATION/OPACITY PARAMETERS     #
+#                                      #
+########################################
+rt_useMGD       = .false.
+useRadTrans     = .false.
+useCool = .false.
+
+#################################
+#                               #
+#     CONDUCTION PARAMETERS     #
+#                               #
+#################################
+useDiffuse      = .true.
+useDiffuseTherm = .false.
+useConductivity = .false.
+diff_useEleCond = .false.
+diff_eleFlMode  = "fl_larsen"
+diff_eleFlCoef  = 0.06
+diff_thetaImplct = 1.0
+
+####################################
+#                                  #
+#     HEAT EXCHANGE PARAMETERS     #
+#                                  #
+####################################
+useHeatexchange = .false.
+
+
+############################
+#                          #
+#     HYDRO PARAMETERS     #
+#                          #
+############################
+useHydro = .false.
+ 
+order            = 2        # Interpolation order (first/second/third/fifth order)
+slopeLimiter     = "minmod" # Slope limiters (minmod, mc, vanLeer, hybrid, limited)
+LimitedSlopeBeta = 1.       # Slope parameter for the "limited" slope by Toro
+charLimiting     = .true.   # Characteristic limiting vs. Primitive limiting
+use_avisc        = .true.   # use artificial viscosity (originally for PPM)
+cvisc            = 0.1      # coefficient for artificial viscosity
+use_flattening   = .false.  # use flattening (dissipative) (originally for PPM)
+use_steepening   = .false.  # use contact steepening (originally for PPM)
+use_upwindTVD    = .false.  # use upwind biased TVD slope for PPM (need nguard=6)
+RiemannSolver    = "hllc"   # Roe, HLL, HLLC, LLF, Marquina, hybrid
+entropy          = .false.  # Entropy fix for the Roe solver
+shockDetect      = .false.  # Shock Detect for numerical stability
+use_hybridOrder  = .true.   # Enforce Riemann density jump
+
+# Hydro boundary conditions:
+xl_boundary_type = "periodic"
+xr_boundary_type = "periodic"
+
+# Hydro boundary conditions:
+yl_boundary_type = "reflecting"
+yr_boundary_type = "reflecting"
+
+##########################
+#                        #
+#     EOS PARAMETERS     #
+#                        #
+##########################
+eosModeInit      = "dens_pres"
+smallt           = 1.0
+smallx           = 1.0e-99
+eos_useLogTables = .false.
+smlrho = 1.6e-11
+
+############################
+#                          #
+#     MHD PARAMETERS       #
+#                          #
+############################
+
+use_Hall = .false.
+
+#	DivB control switch
+killdivb	= .false.
+
+##############################
+#                            #
+#     INITIAL CONDITIONS     #
+#                            #
+##############################
+
+eos_singleSpeciesA = 1.0
+eos_singleSpeciesZ = 1.0
+
+# Initial rho
+sim_rho =    1.
+
+# Initial rhoInf
+sim_rhoInf = 0.2
+
+
+# Initial B0
+sim_B0 = 1.e-0
+
+# Initial lambda
+sim_lambda = 0.5
+
+# Initial Lx
+sim_Lx = 25.6
+
+# Initial Ly
+sim_Ly = 12.8
+
+useMagneticResistivity = .true.
+res_constantParallel = 8.e-3
+res_constantPerpendicular = 8.e-3
+resistivitySolver = "implicit"
+resistivityForm = "perpendicular"
+
+
+###########################
+#                         #
+#     TIME PARAMETERS     #
+#                         #
+###########################
+tstep_change_factor = 1.10
+cfl            = 0.8
+dt_diff_factor = 1.0e+100 # Disable diffusion dt
+rt_dtFactor    = 0.02
+hx_dtFactor    = 1.0e+100
+tmax           = 50.
+checkpointFileIntervalTime = 10.
+checkpointFileIntervalStep = 10000000
+dtmin          = 1.0e-16
+dtinit         = 1.0e-2
+dtmax          = 1.e-1
+nend           = 1
+E_modification = .false.
+diff_useEdgeDerivsMag = .true.
+
+gr_hypreMag_MaxIter = 1000
+diff_magThetaImplct = 1.
+gr_hypreMag_reltol = 1.e-10
+
+
+###########################
+#                         #
+#     MESH PARAMETERS     #
+#                         #
+###########################
+geometry = "cartesian"
+
+# Domain size:
+xmin = -12.8
+xmax = 12.8
+
+ymin = -6.4
+ymax = 6.4
+
+
+# Total number of blocks:
+nblockx = 2
+nblocky = 1
+
+lrefine_max = 4
+lrefine_min = 1
+lrefine_min_init = 5
+refine_var_1 = "dens"
+

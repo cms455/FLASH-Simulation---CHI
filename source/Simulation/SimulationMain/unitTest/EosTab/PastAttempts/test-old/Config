@@ -1,0 +1,7 @@
+REQUIRES Driver
+
+# copy table data so we can read it
+DATAFILES al-imx-002.cn4
+DATAFILES he-imx-005.cn4
+
+

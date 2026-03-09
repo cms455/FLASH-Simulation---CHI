@@ -1,0 +1,80 @@
+# Setup Line Used:
+# For AMR Grid, 8^3 cells per block, 1 processors:
+
+./setup.py unitTest/XYZneu_3D_BiPCGSTAB -auto -3d -debug -nxb=8 -nyb=8 -nzb=8 -maxblocks=800 -gridinterpolation=native -parfile=(YOUR DIRECTORY)/source/Simulation/SimulationMain/unitTest/XYZneu_3D_BiPCGSTAB/flash_pm_3d.par +pm4dev -objdir=XYZNEU_3D_BIPCGSTAB_PRECOND PfftSolver=HomBcTrigSolver -site=(YOUR SITE) -noclobber
+
+# Uses BiPCGSTAB preconditioned by MultigridMC on a two-level AMR grid. Solves the harmonic manufactured solution on the cube:
+# phi(x,y,z) = cos(kx*x+alpha_x)*cos(ky*y+alpha_y)*cos(kz*z), kx=2*PI*waven_x/Lx, etc. where:
+# Number of waves in x, y and z for the solution.
+# waven_x = 1.
+# waven_y = 1.
+# waven_z = 1.
+
+# Phase angle for the solution in x (in rads)
+# alpha_x = 0.
+# alpha_y = 0.
+
+# Domain boundary conditions are homogeneous NEUMAN, see flash_pm_3d.par.
+
+# file for included units
+    Driver/DriverMain/Split
+    Grid/GridBoundaryConditions
+    Grid/GridMain/paramesh/paramesh4/Paramesh4dev/PM4_package/headers
+    Grid/GridMain/paramesh/paramesh4/Paramesh4dev/PM4_package/mpi_source
+    Grid/GridMain/paramesh/paramesh4/Paramesh4dev/PM4_package/source
+    Grid/GridMain/paramesh/paramesh4/Paramesh4dev/PM4_package/utilities/multigrid
+    Grid/GridMain/paramesh/paramesh4/Paramesh4dev/flash_avoid_orrery
+    Grid/GridSolvers/BiPCGStab/poisson/PrecondMultigridMC
+    Grid/GridSolvers/MultigridMC/poisson/PfftTopLevelSolve/HomBcTrig
+    Grid/GridSolvers/Pfft/HomBcTrigSolver
+    Grid/GridSolvers/Pfft/MeshReconfiguration/PtToPt
+    Grid/GridSolvers/Pfft/ProcessGrid
+    Grid/localAPI
+    IO/IOMain/hdf5/serial/PM
+    IO/localAPI
+    PhysicalConstants/PhysicalConstantsMain
+    RuntimeParameters/RuntimeParametersMain
+    Simulation/SimulationMain/unitTest/XYZneu_3D_BiPCGSTAB
+    flashUtilities/contiguousConversion
+    flashUtilities/datastructures/linkedlist
+    flashUtilities/general
+    flashUtilities/interpolation/oneDim
+    flashUtilities/nameValueLL
+    flashUtilities/sorting/quicksort
+    flashUtilities/system/memoryUsage/legacy
+    monitors/Logfile/LogfileMain
+    monitors/Timers/TimersMain/MPINative
+
+# If no hdf5 lib -> add +noio in setup line.
+
+# Execution line:
+# mpirun -n 1 ./flash4
+
+# STDOUT for Level 3-4 grid:
+ nto Grid Solve Poisson ..
+ BIPCGSTAB dr_restart F
+ [Grid_pfftInit]: Generating PFFT processor grid:           1           1           2
+  pfft_inLen:          32          32          16
+ pfft_midLen:          32          16          32
+ pfft_outLen:          32          32          16
+  pfft_t1Len:          32          32          16
+  pfft_t2Len:          32          16          32
+ workarraysize:      16384
+ Using derived data types for the MPI messages
+cycle    1 : res_norm_ratio =  6.28E-03 res norm =  2.63E-01 new to old ratio =  6.28E-03
+cycle    2 : res_norm_ratio =  7.71E-05 res norm =  3.23E-03 new to old ratio =  1.23E-02
+cycle    3 : res_norm_ratio =  2.89E-06 res norm =  1.21E-04 new to old ratio =  3.75E-02
+cycle    4 : res_norm_ratio =  1.11E-07 res norm =  4.64E-06 new to old ratio =  3.84E-02
+cycle    5 : res_norm_ratio =  5.51E-09 res norm =  2.31E-07 new to old ratio =  4.97E-02
+cycle    6 : res_norm_ratio =  2.68E-10 res norm =  1.12E-08 new to old ratio =  4.86E-02
+cycle    7 : res_norm_ratio =  1.36E-11 res norm =  5.68E-10 new to old ratio =  5.06E-02
+cycle    8 : res_norm_ratio =  7.01E-13 res norm =  2.94E-11 new to old ratio =  5.17E-02
+cyc1/2   1 res norm =  7.01E-13 new to old ratio =  7.01E-13
+ Elapsed Time in Preconditioner =   2.1480000000000001     
+ Poisson Solver time =   2.3359999999999999     
+ Mean Anl, Num=   1.7347234759768071E-018   1.3877787807814457E-017
+ L2 error =    4.7750102780418129E-004
+ Linf error =    1.2162658955714167E-003
+ ############################################
+ *** Wrote plotfile to GRID_Poisson_XYZNeu_forced_hdf5_plt_cnt_0000 ****
+ gr_pfftFinalize: pfft_setupOnce is F

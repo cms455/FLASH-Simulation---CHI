@@ -1,0 +1,10 @@
+
+PARAMETER res_vacuumModel STRING ""
+
+PARAMETER res_vacDensInsulating REAL 1e-20
+
+# Multispecies requied soon
+#    See multispeciesMain/Config --> Python function that generates a Config at setup
+#        e.g., add an additional res_ + spec + ResType and related flags
+#    But mimic what OpacityMain/Multispecies does to keep it scoped to MagneticResistivity
+

@@ -1,0 +1,34 @@
+#       Configuration file for AlWire test problem
+
+REQUIRES physics/Hydro/HydroMain
+
+USESETUPVARS ThreeT
+IF ThreeT
+  REQUIRES physics/Eos/EosMain/multiTemp/Gamma
+ELSE
+  REQUIRES physics/Eos/EosMain/Gamma
+ENDIF
+
+# -----------------  For Resistive MHD setup ------------------#
+REQUIRES physics/materialProperties/MagneticResistivity/MagneticResistivityMain/Multitype
+#------------------ End of Resistive MHD setup ----------------#
+REQUESTS physics/Diffuse/DiffuseMain/Unsplit
+
+REQUIRES physics/sourceTerms/Circuit/CircuitMain/FileInput
+
+MASS_SCALAR sele EOSMAP: SELE
+
+# Labels
+
+PARAMETER tiny                 REAL     1.e-16
+
+VARIABLE vecz                  # vector potential Az
+
+PARAMETER probType             INTEGER    1
+
+PARAMETER sim_rWire            REAL    0.1
+PARAMETER sim_densWire         REAL    2.7
+PARAMETER sim_densVac          REAL    1.e-6
+
+VARIABLE XCTR    # Add x center field for prob2 resistivity
+VARIABLE CURY

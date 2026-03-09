@@ -1,0 +1,38 @@
+# One species: cham
+# ./setup -auto magnetoHD/HallDriftWaves -2d +hdf5typeio -nxb=24 -nyb=24 +cartesian +usm3t species=cham
+
+
+REQUIRES Driver
+REQUIRES physics/Hydro
+REQUIRES physics/Hydro/HydroMain/unsplit/MHD_StaggeredMesh
+REQUIRES physics/Eos/EosMain/multiTemp/Gamma
+
+D sim_betaAmbient       Initial ambient beta
+PARAMETER sim_betaAmbient     REAL    1.E-5
+
+D sim_neAmbient     Initial ambient electron density
+PARAMETER sim_neAmbient    REAL    1.
+
+D sim_BxAmbient     Initial ambient Bx field
+PARAMETER sim_BxAmbient   REAL    1.
+
+D sim_dBPert     Initial amplitude of the perturbation
+PARAMETER sim_dBPert   REAL    1.
+
+D sim_modeNumb     Mode of the perturbation
+PARAMETER sim_modeNumb   INTEGER    1
+
+#D sim_killdivb     Divergence B
+#PARAMETER sim_killdivb   LOGICAL    .FALSE. 
+
+D sim_Artwood     Value of the Artwood number for the densiy profile
+PARAMETER sim_Artwood   REAL    1.
+
+D sim_x0     position of the density maximum
+PARAMETER sim_x0   REAL    1.
+
+D sim_dx0     scale of the density gradient
+PARAMETER sim_dx0   REAL    1.
+
+D sim_sliceXloc  where the lineout of Bz is taken
+PARAMETER sim_sliceXloc REAL		14.0 

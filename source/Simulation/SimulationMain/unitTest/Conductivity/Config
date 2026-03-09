@@ -1,0 +1,9 @@
+#            Configuration file for testing Conductivity unit
+
+REQUIRES Driver/DriverMain
+REQUIRES physics/materialProperties/Conductivity/ConductivityMain/unitTest
+REQUIRES physics/Eos/EosMain/Tabulated
+
+SPECIES TEST
+
+DATAFILES al-imx-003.cn4

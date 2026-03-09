@@ -1,0 +1,37 @@
+#       Configuration file for a 3D version of magnetic diffusion  problem.
+
+REQUESTS physics/Diffuse/DiffuseMain/Unsplit
+##REQUESTS physics/materialProperties/MagneticResistivity/MagneticResistivityMain/DaviesWen
+REQUESTS physics/materialProperties/MagneticResistivity/MagneticResistivityMain/Constant
+
+DATAFILES analytic_expAMR.dat analytic_impUG.dat analytic_impAMR.dat
+
+
+# Add custom variables below
+D   rhoinit
+D   tempinit
+D   bxinit
+D   byinit
+D   bzinit
+D   toffset
+D   sim_BBackground
+
+# ADD DESCRIPTION HERE
+ 
+PARAMETER  rhoinit     REAL    1.0
+PARAMETER  tempinit     REAL    1.0
+PARAMETER  bxinit     REAL    0.0
+PARAMETER  byinit     REAL    1.0
+PARAMETER  bzinit     REAL    0.0
+PARAMETER  toffset    REAL    3.0e-8
+PARAMETER  sim_BBackground REAL 0.0
+PARAMETER  res_constantPerpendicular  REAL    0.0
+ 
+PARAMETER sim_solnFile         STRING "analytic.dat"
+
+D sim_gaussComp B-field component radial/x-direction Gaussian profile is applied to
+PARAMETER sim_gaussComp INTEGER 1 
+VARIABLE maga
+ 
+ 
+ 

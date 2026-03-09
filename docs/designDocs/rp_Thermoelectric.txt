@@ -1,0 +1,14 @@
+
+physics/materialProperties/Thermoelectric/ThermoelectricMain/Constant
+    thel_constantCross [REAL] [0.0]
+        Valid Values: Unconstrained
+
+    thel_constantNew [REAL] [0.0]
+        Valid Values: Unconstrained
+
+    thel_constantParallel [REAL] [0.0]
+        Valid Values: Unconstrained
+
+    thel_constantPerpendicular [REAL] [0.0]
+        Valid Values: Unconstrained
+

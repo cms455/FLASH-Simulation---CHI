@@ -1,0 +1,4 @@
+
+eos_testEosType                = "eos_tab"
+eos_testSubType                = "ionmix4"
+eos_testTableFile              = "he-imx-005.cn4"

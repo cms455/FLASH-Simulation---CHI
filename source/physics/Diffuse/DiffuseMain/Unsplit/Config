@@ -1,0 +1,41 @@
+REQUESTS physics/Hydro
+REQUIRES Grid/GridSolvers/HYPRE/Unified
+USESETUPVARS MHD
+IF MHD
+   REQUESTS physics/Diffuse/DiffuseMain/Unsplit/MHD
+ENDIF
+
+D cond_variable holds "diffusion coefficient" for advancing diffusion problem
+VARIABLE COND  # Conductivity in Cell (i)
+
+USESETUPVARS SupportAnisoCond
+IF SupportAnisoCond
+   PPDEFINE FLASH_DIFFU_SUPPORTANISO
+
+   D parcond_variable holds "parallel diffusion coefficient" for advancing diffusion problem
+   VARIABLE CND1  # Parallel Conductivity in Cell (i)
+
+   D perpcond_variable holds "perpendicular diffusion coefficient" for advancing diffusion problem
+   VARIABLE CND2  # Perpendicular Conductivity in Cell (i)
+
+   D crosscond_variable holds "cross diffusion coefficient" for advancing diffusion problem
+   VARIABLE CND3  # Cross Conductivity in Cell (i)
+ENDIF
+
+D Implicitness parameter
+PARAMETER diff_thetaImplct REAL 0.5 [0.0 ... 1.0]
+
+D diff_ionThetaImplct Implicitness parameter for ion conduction
+PARAMETER diff_ionThetaImplct REAL 0.5 [0.0 ... 1.0]
+
+USESETUPVARS nDim
+SCRATCHCENTERVAR DFLX
+IF (nDim=='' or nDim >= 2)
+   SCRATCHCENTERVAR DFLY
+   IF nDim == 3
+      SCRATCHCENTERVAR DFLZ
+   ENDIF
+ENDIF
+
+D diff_updateEnergy update EINT and recompute TEMP.
+PARAMETER diff_updEint BOOLEAN FALSE

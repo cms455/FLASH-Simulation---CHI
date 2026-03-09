@@ -1,0 +1,34 @@
+# Config file for source/physics/materialProperties/MagneticResistivity/MagneticResistivityMain
+
+REQUIRES physics/materialProperties/MagneticResistivity/localAPI
+
+DEFAULT Constant
+PPDEFINE MAGNETIC_RESISTIVITY
+CHILDORDER Constant DaviesWen SpitzerHighZ Multitype
+
+D	  useMagneticResistivity flags whether the magnetic resistivity material property is being used
+PARAMETER useMagneticResistivity BOOLEAN TRUE
+
+D resistivitySolver  choose implicit or explicit solver
+PARAMETER resistivitySolver STRING "explicit" 
+
+D resistivityForm  choose the form of the resistive term used in Ohm's Law 
+PARAMETER resistivityForm STRING "perpendicular"
+
+D res_maxRes Ceiling value applied to the magnetic resistivities; use -1.0 to disable.
+PARAMETER res_maxRes REAL -1.0 [-1.0, 0.0 ...]
+
+D res_vacSpec  cells that are this species may be treated as vacuum
+PARAMETER res_vacSpec STRING "vacu"
+
+D res_vacDens  cells with density at or below this value treated as vacuum
+PARAMETER res_vacDens REAL 0.0
+
+D res_vacFrac  cells with vacuum  mass fraction greater than this value treated as vacuum
+PARAMETER res_vacFrac REAL 0.5
+
+D res_vacRes  vacuum resistivity added to total resistivity for vacuum cells
+PARAMETER res_vacRes REAL 0.0
+
+D res_useVac Flag for whether to apply vacuum conductivity models
+PARAMETER res_useVac BOOLEAN false

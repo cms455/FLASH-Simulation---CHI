@@ -1,0 +1,4 @@
+#
+# Set the default as     -> Ray tracing using cell averaging
+#
+DEFAULT   CellAverage

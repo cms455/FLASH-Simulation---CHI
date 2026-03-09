@@ -1,0 +1,12 @@
+REQUIRES Cpp/CppMain
+
+VISITOR Driver/Python
+VISITOR Grid/Python
+VISITOR physics/RadTrans/Python
+VISITOR RuntimeParameters/Python
+
+
+PPDEFINE FLASH_PY11
+
+LIBRARY pybind11 [pybind11::embed]
+

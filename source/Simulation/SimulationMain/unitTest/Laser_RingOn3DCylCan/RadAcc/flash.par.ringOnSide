@@ -1,0 +1,125 @@
+# Runtime parameters for the 3D laser ring on 3D cylindrical can unit test
+# with radial acceleration. Laser ring is shot perpendicular to the bottom
+# circular lid of the can.
+
+basenm                        = "Laser3DCylCan_"
+useEnergyDeposition           = .true.
+useHydro                      = .false.
+
+##########################
+#  PARTICLES PARAMETERS  #
+##########################
+
+keepLostParticles  = .false.
+
+#######################
+#  LASER PARAMETERS   #
+#######################
+
+ed_saveOutOfDomainRays = .true.
+
+ed_cellWallThicknessFactor = 1.e-6
+ed_cellStepTolerance       = 1.e-6
+ed_velocityStepTolerance   = 1.e-6
+ed_maxRayCount        = 1000000
+ed_gradOrder          = 2
+ed_printBeams         = .true.
+ed_printMain          = .true.
+ed_printPulses        = .true.
+ed_printRays          = .false.
+ed_rayZeroPower       = 1.e-100   # to ensure survival of each ray for large number of rays
+
+ed_useLaserIO                  = .true.
+ed_laserIOMaxNumberOfPositions = 30000
+ed_laserIOMaxNumberOfRays      = 32
+
+ed_numberOfPulses     = 1
+
+ed_numberOfSections_1 = 2
+ed_time_1_1           = 0.e+00     # in seconds
+ed_time_1_2           = 1.e-08     # in seconds
+ed_power_1_1          = 1.e-01     # in Watt (J/s)  # has to be number of rays times 1.e-07 -> each ray has 1 erg/s
+ed_power_1_2          = 1.e-01     # in Watt (J/s)  # has to be number of rays times 1.e-07 -> each ray has 1 erg/s
+
+ed_numberOfBeams      = 1
+
+ed_lensX_1                        =  0.0         # 
+ed_lensY_1                        = -2.0         # 
+ed_lensZ_1                        =  0.0         # shoot ring perpendicular
+ed_targetX_1                      =  0.0         # to mantle of 3D cylinder
+ed_targetY_1                      =  2.0         # 
+ed_targetZ_1                      =  0.0         # 
+ed_targetSemiAxisMajor_1          =  0.5         # target major semiaxis length
+ed_targetSemiAxisMinor_1          =  0.5         # target minor semiaxis length
+ed_lensSemiAxisMajor_1            =  0.5         # lens major semiaxis length
+ed_semiAxisMajorTorsionAngle_1    =  0.0         # major semiaxis torsion angle
+ed_semiAxisMajorTorsionAxis_1     =  "z"         # major semiaxis torsion axis
+ed_pulseNumber_1                  =  1           # pulse ID number
+ed_wavelength_1                   =  1.0         # wavelength in microns
+ed_adjustInitialRaySpeed_1        =  .true.     # adjust initial ray speed when entering domain ?
+ed_ignoreBoundaryCondition_1      =  .true.      # ignore domain boundary condition ?
+ed_crossSectionFunctionType_1     =  "uniform"   # beam cross section function type (equal weight)
+ed_gaussianExponent_1             =  1.0         # gaussian exponent
+ed_gaussianRadiusMajor_1          =  1.0         # gaussian e-folding length along major semiaxis
+ed_gaussianRadiusMinor_1          =  1.0         # gaussian e-folding length along minor semiaxis
+ed_gaussianCenterMajor_1          =  0.0         # gaussian origin location along major semiaxis
+ed_gaussianCenterMinor_1          =  0.0         # gaussian origin location along minor semiaxis
+ed_numberOfRays_1                 =  32          # number of rays wanted
+ed_gridType_1                     =  "radial2D"  # type of beam grid
+ed_gridnRadialTics_1              =  1           # number radial tics for radial grids
+ed_gridnAngularTics_1             =  32          # number of angular tics for radial grids (force rays on ring)
+
+##########################
+# SIMMULATION PARAMETERS #
+##########################
+
+sim_printBlockVariables = .false.
+
+#######################
+#    EOS PARAMETERS   #
+#######################
+eos_singleSpeciesA  = 1.0
+eos_singleSpeciesZ  = 1.0
+eosmodeInit         = "dens_temp"
+
+#########################
+#   OUTPUT PARAMETERS   #
+#########################
+
+checkpointFileIntervalStep = 1
+plotFileNumber             = 0
+plot_var_1                 = "dens"
+plot_var_2                 = "depo"
+
+#######################
+#   TIME PARAMETERS   #
+#######################
+tmax           = 1.0e-08
+dtmin          = 1.0e-15
+dtinit         = 1.0e-14
+dtmax          = 1.0e-11
+nend           = 1
+
+#######################
+#   MESH PARAMETERS   #
+#######################
+
+geometry = cylindrical
+
+xmin = 0.0              # radial min (must be 0)
+xmax = 1.0              # radial max
+ymin = -1.0             # z-direction min
+ymax = 1.0              # z-direction max
+#ymax = 0.4138              # z-direction max
+zmin = 0.0              # phi min (must be 0)
+zmax = 360.0            # phi max (must be 360 degrees)
+
+xl_boundary_type  = "axisymmetric"  # this is not true, must be changed in future
+xr_boundary_type  = "outflow"       # the cylinder mantle
+yl_boundary_type  = "outflow"       # the lower circular disk of the cylinder
+yr_boundary_type  = "outflow"       # the upper circular disk of the cylinder
+zl_boundary_type  = "periodic"      # the lowest phi angle
+zr_boundary_type  = "periodic"      # the largest phi angle
+
+lrefine_min = 4
+lrefine_max = 4

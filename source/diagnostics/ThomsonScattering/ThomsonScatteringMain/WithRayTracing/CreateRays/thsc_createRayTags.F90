@@ -1,0 +1,153 @@
+!!****if* source/diagnostics/ThomsonScattering/ThomsonScatteringMain/WithRayTracing/CreateRays/thsc_createRayTags
+!!
+!! NAME
+!!
+!!  thsc_createRayTags
+!!
+!! SYNOPSIS
+!!
+!!  call thsc_createRayTags ()
+!!
+!! DESCRIPTION
+!!
+!!  Creates a unique global tag number for each ray. This is achieved by
+!!  performing the following three steps:
+!!
+!!     1) Block unique tag assignment --> Assign consecutive tag values
+!!        starting from 1 in each block. After this step, the tags of the
+!!        rays in each LEAF block will have duplicate values.
+!!
+!!     2) Processor unique tag assignment --> Assign consecutive tag values
+!!        starting from 1 for all rays on the current processor. After this
+!!        step, the tags are unique at processor level but duplicated among
+!!        processors. This step is done by looping over all blocks on the
+!!        processor adding up all number of rays on the blocks lower than
+!!        the block being analyzed.
+!!
+!!     3) Global unique tag assignment --> Assign consecutive tag values
+!!        starting from 1 for all rays present on all processors at this
+!!        moment. Using MPI_Allgather, the same is done as for step 2) but
+!!        at processor level, i.e adding up all number of rays on the
+!!        processors lower than the processor being analyzed.
+!!
+!! ARGUMENTS
+!!
+!!  none
+!!
+!! NOTES
+!!
+!!  Since the tags consist of consecutive integers, This method of tag
+!!  generation will work for N rays in a simulation, where N is the maximum
+!!  integer representable on the machine.
+!!
+!!***
+
+subroutine thsc_createRayTags ()
+
+  use ThomsonScattering_data, ONLY : thsc_globalComm,     &
+                                     thsc_globalMe,       &
+                                     thsc_globalNumProcs, &
+                                     thsc_maxRayCount,    &
+                                     thsc_rayCount,       &
+                                     thsc_rays,           &
+                                     thsc_tagStart
+  
+  use Driver_interface,       ONLY : Driver_abortFlash
+  use Grid_interface,         ONLY : Grid_getLocalNumBlks
+
+#include "Flash_mpi_implicitNone.fh"
+
+#include "Flash.h"
+#include "constants.h"
+#include "ThomsonScattering.h"
+
+  integer :: block
+  integer :: blockID
+  integer :: error
+  integer :: localNumBlocks
+  integer :: myBlockTagOffset
+  integer :: myProcBlockTagOffset
+  integer :: myProcTagOffset
+  integer :: proc
+  integer :: ray
+
+  integer, allocatable :: localNumRays (:)     ! Number of rays on each process
+  integer, allocatable :: myBlockRays  (:)     ! Number of rays on each block
+!
+!
+!     ...Get the number of blocks on the current processor and allocate the
+!        necessary arrays.
+!
+!
+  call Grid_getLocalNumBlks (localNumBlocks)
+
+  allocate (myBlockRays  (0:localNumBlocks ))
+  allocate (localNumRays (1:thsc_globalNumProcs))
+!
+!
+!     ...Step 1: Assign each ray a unique contiguous tag on this process.
+!
+!
+  myBlockRays (0:localNumBlocks) = 0
+
+  do ray = 1, thsc_rayCount
+     blockID = int (thsc_rays (TRAY_BLCK,ray))
+     myBlockRays (blockID)  = myBlockRays (blockID) + 1
+     thsc_rays (TRAY_TAGS,ray) = real (myBlockRays (blockID))
+  end do
+!
+!
+!     ...Step 2: Calculate array that will determine block offsets for each block.
+!
+!  
+  do block = 2,localNumBlocks
+     myBlockRays (block) = myBlockRays (block) + myBlockRays (block - 1)
+  end do
+!
+!
+!     ...Step 3: Calculate processor offset for current processor.
+!
+!
+  call MPI_Allgather (thsc_rayCount,   &       ! this is being sent from i-th process
+                      1,               &       ! how many elements ?
+                      MPI_INTEGER,     &       ! type of elements sent
+                      localNumRays,    &       ! stored into i-th array element on all processes
+                      1,               &       ! number of elements stored
+                      MPI_INTEGER,     &       ! type of elements stored
+                      thsc_globalComm, &       ! communicator handle
+                      error            )       ! error handle
+
+  myProcTagOffset = 0
+
+  do proc = 1, thsc_globalMe
+     myProcTagOffset = myProcTagOffset + localNumRays (proc)
+  end do
+!
+!
+!     ...Combine steps 1,2 and 3 to calculate the globally unique tag. 
+!
+!
+  do ray = 1, thsc_rayCount
+
+     blockID = int (thsc_rays (TRAY_BLCK,ray))
+
+     myBlockTagOffset     = myBlockRays (blockID - 1)
+     myProcBlockTagOffset = myProcTagOffset + myBlockTagOffset
+
+     thsc_rays (TRAY_TAGS,ray) = thsc_rays (TRAY_TAGS,ray) + real (thsc_tagStart + myProcBlockTagOffset)
+
+  end do
+!
+!
+!     ...Deallocate arrays used. 
+!
+!
+  deallocate (myBlockRays )
+  deallocate (localNumRays)
+!
+!
+!     ...Ready! 
+!
+!
+  return
+end subroutine thsc_createRayTags

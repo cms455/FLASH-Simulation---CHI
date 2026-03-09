@@ -1,0 +1,20 @@
+# Request the Runge Kutta unit.
+#
+#     ./setup unitTest/RungeKutta/BinomialODE -auto
+#
+REQUIRES  numericalTools/Roots
+REQUIRES  numericalTools/RungeKutta
+
+D       sim_errorFraction              The error fraction for the dependent variables
+D       sim_RungeKuttaMethod           The method for the Runge Kutta stepper
+D       sim_xLast                      The last x value for the independent variable
+D       sim_xStart                     The starting x value for the independent variable
+D       sim_stepSize                   The step size
+D       sim_orderODE                   The order of the binomial ODE
+
+PARAMETER  sim_errorFraction                  REAL       1.0e-8
+PARAMETER  sim_RungeKuttaMethod               STRING     "CashKarp45"
+PARAMETER  sim_xLast                          REAL       10.0
+PARAMETER  sim_xStart                         REAL       0.0
+PARAMETER  sim_stepSize                       REAL       0.1
+PARAMETER  sim_orderODE                       INTEGER    5

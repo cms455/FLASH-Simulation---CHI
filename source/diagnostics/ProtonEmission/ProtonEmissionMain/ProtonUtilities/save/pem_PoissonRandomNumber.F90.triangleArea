@@ -1,0 +1,202 @@
+!!****if* source/diagnostics/ProtonEmission/ProtonEmissionMain/ProtonUtilities/pem_PoissonRandomNumber
+!!
+!! NAME
+!!
+!!  pem_PoissonRandomNumber
+!!
+!! SYNOPSIS
+!!
+!!  pem_PoissonRandomNumber (real (in) :: a)
+!!
+!! DESCRIPTION
+!!
+!!  Given the average number of integer events 'a', the function returns a random
+!!  integer, such that when the functions is called many times a Poisson distribution
+!!  of integer values is obtained with average 'a'. We distinguish 2 cases: 1) low
+!!  a in the range [0-12] and 2) high a in the range > 12.
+!!
+!!  Procedure:
+!!
+!!  1) Low a in the range [0-12]. In these cases a direct algorithm is used due
+!!     to Knuth:
+!!
+!!                   Set b = exp (-a), r = 0. and p = 1.
+!!                   do while (p > b)
+!!                      r = r + 1.
+!!                      generate uniform random number u = [0,1]
+!!                      p = p * u
+!!                   end do
+!!                   Poisson Random Number = r - 1.
+!!
+!!  2) High a > 12. Here we first approximate the Poisson distribution function
+!!     PDF (a,k) = a^k e^(-a) / k! using Stirling's formula for k! for large k:
+!!
+!!               PDF (a,k) = 1 / sqrt (2*Pi*k) * (a/k)^k * e^(k-a)
+!!
+!!     We will use the rejection method using an equilateral triangular area covering
+!!     most of the PDF (a,k) bell. The top triangular upper vertex UV for PDF (a,k)
+!!     will be:
+!!
+!!                             UV = 1 / (2 sqrt (a))
+!!
+!!     For the 2 side bounds SBL and SBU we look at the following PDF graph:
+!!
+!!
+!!        UV |------------------------------------------------------
+!!           |                            +
+!!           |                          +   +
+!!           |                        +   *   +
+!!           |                      +    * *    +
+!!           |                    +     *   *     +
+!!           |                  +      *     *      +
+!!           |                +       *       *       +
+!!           |              +        *         *        +
+!!           |            +         *           *         +
+!!           |          +         *               *         +
+!!           |        +        *      Area PDF       *        +
+!!           |      +      *                             *      +
+!!          --------|---------------------|---------------------|-----> k
+!!                 a-b                    a                    a+b
+!!                 SBL                                         SBU
+!!
+!!
+!!     The farther appart the SBL and SBU are chosen, the less efficient the code
+!!     becomes. We chose multiples of sqrt (2 * Pi * a) as b: 
+!!
+!!                              b = M * sqrt (2 * Pi * a)
+!!
+!!     In the code below we use M = 1. The maximum of PDF (a,k) occurs around
+!!     k = a - 1/2, hence we will take our lower and upper side bounds as (these are
+!!     real integer values):
+!!
+!!                             SBL =  aint (a - b)
+!!                             SBU =  aint (a + b) + 1.0
+!!
+!!     The uniform scale [0-1] is subdivided into SBU - SBL evenly spaced bins and the
+!!     bins are associated with the lowest integer value:
+!!
+!!              SBL    SBL+1   SBL+2                    SBU-1   <-- integer association
+!!           |-------|-------|-------|---- ...... ----|-------|
+!!          SBL    SBL+1   SBL+2  SBL+3             SBU-1    SBU
+!!
+!!     The first random uniform number x = [0,1] is associated with the [SBL-SBU] range
+!!     and the real number
+!!
+!!                              r =  SBL + x * (SBU - SBL)
+!!
+!!     is used to evaluate the PDF (a,r). The equilateral triangle function height value
+!!     h (r) at r is only a function of x (because we assume the triangle to be equilateral)
+!!     and the upper vertex value:
+!!
+!!                           h (r) = min (x,1-x) / Sqrt (a)
+!!
+!!     A second random uniform number y = [0,1] is multiplied by h (r) and the result
+!!     compared to PDF (a,r)
+!!
+!!                           y * h (r) ? PDF (a,r)
+!!
+!!     If y * h (r) > PDF (a,r), the the search is repeated with a new random uniform
+!!     number pair x,y = [0,1]. Otherwise the real integer k = aint (r) is formed and
+!!     returned.
+!!  
+!! ARGUMENTS
+!!
+!!  a : the Poisson average number of integer events
+!!
+!! NOTES
+!!        
+!!  Avoiding integer conversions during any stage of evaluation enables the
+!!  calculation of Poisson random numbers for very large Poisson average
+!!  values beyond machine integer representability.
+!!
+!!  Evaluation of the large k rescaled (by sqrt (2*Pi)) PDF approximation
+!!  1 / sqrt (k) * (a/k)^k * e^(k-a) is done transforming it into
+!!  1 / sqrt (k) * [(a/k) * e^((k-a)/k)]^k to avoid over and underflows.
+!!
+!!  Needs the (seeded) random number generator as provided in the FLASH
+!!  untilities directory. The random number generator has to be inititalized
+!!  (seeded) in order to be able to use this routine.
+!!
+!!***
+
+real function pem_PoissonRandomNumber (a)
+
+  use ut_randomInterface,  ONLY : ut_randomNumber,     &
+                                  ut_randomNumberArray
+
+  implicit none
+
+#include "constants.h"
+
+  real, intent (in) :: a
+
+  logical :: notFound
+
+  real    :: b,h,p
+  real    :: r, rInv
+  real    :: twoPi, twoPiInv
+  real    :: sbl, sbu, smx, srg
+  real    :: sqrtAvg, sqrtAvgInv
+
+  real    :: v (1:2)
+
+  real, parameter :: sqrt2pi = sqrt (PI + PI)
+!
+!
+!     ...Low 0 < a =< 12 case first.
+!
+!
+  If (a <= 12.0) then
+      b = exp (-a)
+      r = 0.0
+      p = 1.0
+      do while (p > b)
+         r = r + 1.0
+         call ut_randomNumber (h)
+         p = p * h
+      end do
+      pem_PoissonRandomNumber = r - 1.0
+      return
+  end if
+!
+!
+!     ...Large a > 12 case.
+!
+!
+  twoPi = PI + PI
+  twoPiInv = 1.0 / twoPi
+  sqrtAvg = sqrt (a)
+  sqrtAvgInv = 1.0 / sqrtAvg
+  b = sqrt2pi * sqrtAvg
+
+  sbl = aint (a - b)                   ! the lowest real/integer to be considered
+  smx = aint (a + b)                   ! the largest integer to be considered
+  sbu = smx + 1.0                      ! the largest real to be considered
+  srg = sbu - sbl                      ! the real range
+
+  notFound = .true.
+
+  do while (notFound)
+     call ut_randomNumberArray (v)
+     if (v(1) <= 0.5) then                       ! chose between left/right side of triangle
+         h = sqrt (v(1) * 0.5)                   ! the left side
+         r = sbl + h * srg                       ! pick random real in range
+     else
+         h = sqrt ((1.0 - v(1)) * 0.5)           ! the right side
+         r = sbu - h * srg
+     end if
+     rInv = 1.0 / r
+     p = a * rInv * exp ((r - a) * rInv)
+     p = sqrt (twoPiInv * rInv) * (p ** r)       ! this is PDF (a,r)
+     h = h * sqrtAvgInv   ! this is h (r)
+     notFound = (v (2) * h > p)                  ! reject or accept current search
+  end do
+
+  pem_PoissonRandomNumber = min (aint (r), smx)
+!
+!
+!     ...Ready!
+!
+!
+  return
+end function pem_PoissonRandomNumber

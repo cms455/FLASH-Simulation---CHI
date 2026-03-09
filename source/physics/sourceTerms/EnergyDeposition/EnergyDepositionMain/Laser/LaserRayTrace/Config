@@ -1,0 +1,6 @@
+#
+# Set the default as     -> Ray tracing using the cell average algorithm
+# Other option via setup -> Ray tracing using cubic interpolation
+#
+DEFAULT   CellAverage
+EXCLUSIVE CellAverage CubicInterpolation

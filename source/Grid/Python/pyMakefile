@@ -1,0 +1,4 @@
+# list(APPEND _pySources Grid_py11.cxx)
+list(APPEND _pyMods Grid)
+
+pybind11_add_module(Grid NO_EXTRAS SHARED source/Grid_py11.cxx)

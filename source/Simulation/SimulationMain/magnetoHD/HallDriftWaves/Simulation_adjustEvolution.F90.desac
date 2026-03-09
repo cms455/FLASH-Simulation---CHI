@@ -1,0 +1,233 @@
+!!****if* source/Simulation/SimulationMain/magnetoHD/Kink/Simulation_adjustEvolution
+!!
+!! NAME
+!!  Simulation_adjustEvolution
+!!
+!!
+!! SYNOPSIS
+!!  Simulation_adjustEvolution( integer(IN) :: blkcnt,
+!!                              integer(IN) :: blklst(blkcnt),
+!!                              integer(IN) :: nstep,
+!!                              real(IN) :: dt,
+!!                              real(IN) :: stime )
+!!
+!! DESCRIPTION
+!!  This routine is called every cycle. It can be used to adjust
+!!  the simulation while it is running.
+!!  
+!! ARGUMENTS
+!!  blkcnt - number of blocks
+!!  blklist - block list
+!!  nstep - current cycle number
+!!  dt - current time step length
+!!  stime - current simulation time
+!!
+!!***
+subroutine Simulation_adjustEvolution(blkcnt, blklst, nstep, dt, stime)
+  use Simulation_data
+  use Eos_data, ONLY : eos_singleSpeciesA, eos_singleSpeciesZ
+  use Grid_interface,  ONLY : Grid_getBlkIndexLimits, Grid_putPointData, Grid_getDomainBoundBox,&
+                              Grid_getBlkPtr, Grid_releaseBlkPtr
+  use Eos_interface,   ONLY : Eos, Eos_wrapped
+  implicit none
+
+#include "constants.h"
+#include "Flash.h"
+#include "Flash_mpi.h"
+#include "Eos.h"
+
+  integer, intent(in) :: blkcnt
+  integer, intent(in) :: blklst(blkcnt)
+  integer, intent(in) :: nstep
+  real, intent(in) :: dt
+  real, intent(in) :: stime
+
+  ! declare all local variables.
+  integer :: i, j, k, lb
+  integer :: blkLimits(2, MDIM)
+  integer :: blkLimitsGC(2, MDIM)
+  integer :: axis(MDIM)
+  real, allocatable :: xcent(:), ycent(:), zcent(:)
+  real :: mu_0, kb, mp, loc_pi
+  real :: rho0, rho, tele, trad, tion, zbar, abar, beta, ne, p_th, p_mag
+  real :: Bx, By, Bz, phaseB, loc_vx, loc_vy, loc_vz, loc_var
+  integer :: species
+  real, pointer, dimension(:,:,:,:) :: facexData,faceyData,facezData
+  real, dimension(2, MDIM) :: domainDimensions
+  logical,dimension(EOS_VARS+1:EOS_NUM)::eosMask=.false.
+  real, dimension(EOS_NUM)  ::  eosData
+  real, dimension(NSPECIES) :: eosMf
+  integer :: eosMode = MODE_DENS_TEMP_GATHER !! TOFIX: can be retrieved in a cleaner manner ?
+  integer :: vecLen = 1 !! TOFIX : why ?
+  real, pointer :: blkPtr(:,:,:,:)
+
+
+  ! Get the dimensions of the global domain
+  call Grid_getDomainBoundBox(domainDimensions)
+
+
+  ! EOS stuff
+  eosMask(EOS_EINTION) = .TRUE.
+  eosMask(EOS_EINTELE) = .TRUE.
+  eosMask(EOS_EINTRAD) = .TRUE.
+  eosMask(EOS_PRESION) = .TRUE.
+  eosMask(EOS_PRESELE) = .TRUE.
+  eosMask(EOS_PRESRAD) = .TRUE.
+#ifdef EOS_ENTRELE
+  eosMask(EOS_ENTRELE) = .TRUE.
+#endif
+#ifdef EOS_ENTRRAD
+  eosMask(EOS_ENTRRAD) = .TRUE.
+#endif
+
+  !------------------------------------------------------------------------------
+  mu_0 = 12.566370614e-7
+  kb = 1.38e-23
+  mp = 1.672649e-27*1.0e3
+  loc_pi = PI
+
+  ne = sim_neAmbient*1.0e6
+  beta = sim_betaAmbient
+
+  p_mag = 1.0e-8*(sim_BxAmbient*sim_BxAmbient)/(2.0*mu_0)
+  p_th = sim_betaAmbient*p_mag
+
+  abar = eos_singleSpeciesA
+  zbar = eos_singleSpeciesZ
+
+  tion = zbar*p_th/((1.0+zbar)*ne*kb)
+  tele = tion
+
+  rho0 = sim_neAmbient*(abar*mp)/zbar
+
+  ! for magnetic pertubation
+  phaseB = 2.0*loc_pi*sim_modeNumb/domainDimensions(2,JAXIS)
+
+
+  ! *******************************************
+  ! *                                         *
+  ! *     FORCE PROFILES DURING SIMULATION    *
+  ! *                                         *
+  ! *******************************************
+
+     do lb = 1, blkcnt
+    ! get the coordinate information for the current block from the database
+    call Grid_getBlkIndexLimits(blklst(lb),blkLimits,blkLimitsGC)
+    allocate(xcent(blkLimitsGC(HIGH, IAXIS)))
+    call Grid_getCellCoords(IAXIS, blklst(lb), CENTER, .true., &
+       xcent, blkLimitsGC(HIGH, IAXIS))
+    allocate(ycent(blkLimitsGC(HIGH, JAXIS)))
+    call Grid_getCellCoords(JAXIS, blklst(lb), CENTER, .true., &
+       ycent, blkLimitsGC(HIGH, JAXIS))
+    allocate(zcent(blkLimitsGC(HIGH, KAXIS)))
+    call Grid_getCellCoords(KAXIS, blklst(lb), CENTER, .true., &
+       zcent, blkLimitsGC(HIGH, KAXIS))
+
+    call Grid_getBlkPtr(blklst(lb), blkPtr)
+
+! #if NFACE_VARS > 0
+!     if (sim_killdivb) then
+!       call Grid_getBlkPtr(blklst(lb),facexData,FACEX)
+!       call Grid_getBlkPtr(blklst(lb),faceyData,FACEY)
+!       call Grid_getBlkPtr(blklst(lb),facezData,FACEZ)
+!     endif
+! #endif
+
+        
+    do k = blkLimitsGC(LOW,KAXIS), blkLimitsGC(HIGH,KAXIS)
+      do j = blkLimitsGC(LOW,JAXIS), blkLimitsGC(HIGH,JAXIS)
+        do i = blkLimitsGC(LOW,IAXIS), blkLimitsGC(HIGH,IAXIS)
+
+           axis(IAXIS) = i
+           axis(JAXIS) = j
+           axis(KAXIS) = k
+
+           rho = 0.5*rho0*((1.0+sim_Artwood) + (1.0-sim_Artwood)*tanh((xcent(i)-sim_x0)/sim_dx0))
+
+           call Grid_putPointData(blklst(lb), CENTER, DENS_VAR, EXTERIOR, axis, rho)           
+           !call Grid_putPointData(blklst(lb), CENTER, TEMP_VAR, EXTERIOR, axis, tele)
+           call Grid_putPointData(blklst(lb), CENTER, TION_VAR, EXTERIOR, axis, tion)
+           call Grid_putPointData(blklst(lb), CENTER, TELE_VAR, EXTERIOR, axis, tele)
+           call Grid_putPointData(blklst(lb), CENTER, TRAD_VAR, EXTERIOR, axis, 0.0)
+
+           loc_vx = 0.0
+           loc_vy = 0.0
+           loc_vz = 0.0
+
+           call Grid_putPointData(blklst(lb), CENTER, VELX_VAR, EXTERIOR, axis, loc_vx)           
+           call Grid_putPointData(blklst(lb), CENTER, VELY_VAR, EXTERIOR, axis, loc_vy)
+           call Grid_putPointData(blklst(lb), CENTER, VELZ_VAR, EXTERIOR, axis, loc_vz)
+
+
+           ! eosData(EOS_DENS) = rho
+           ! eosData(EOS_TEMPELE) = tele
+           ! eosData(EOS_TEMPION) = tion
+           ! eosData(EOS_TEMPRAD) = 0.0
+           ! eosMf = blkPtr(SPECIES_BEGIN:SPECIES_END,i,j,k)
+           ! call Eos(eosMode,vecLen,eosData,eosMf,eosMask)
+           ! call Grid_putPointData(blklst(lb), CENTER, EELE_VAR, EXTERIOR, axis, eosData(EOS_EINTELE))
+           ! call Grid_putPointData(blklst(lb), CENTER, EION_VAR, EXTERIOR, axis, eosData(EOS_EINTION))
+           ! call Grid_putPointData(blklst(lb), CENTER, ERAD_VAR, EXTERIOR, axis, eosData(EOS_EINTRAD))
+           ! call Grid_putPointData(blklst(lb), CENTER, PELE_VAR, EXTERIOR, axis, eosData(EOS_PRESELE))
+           ! call Grid_putPointData(blklst(lb), CENTER, PION_VAR, EXTERIOR, axis, eosData(EOS_PRESION))
+           ! call Grid_putPointData(blklst(lb), CENTER, PRAD_VAR, EXTERIOR, axis, eosData(EOS_PRESRAD))
+           ! call Grid_putPointData(blklst(lb), CENTER, PRES_VAR, EXTERIOR, axis, eosData(EOS_PRES))
+           ! call Grid_putPointData(blklst(lb), CENTER, TEMP_VAR, EXTERIOR, axis, eosData(EOS_TEMP))
+           ! call Grid_putPointData(blklst(lb), CENTER, GAMC_VAR, EXTERIOR, axis, eosData(EOS_GAMC))
+           ! call Grid_putPointData(blklst(lb), CENTER, EINT_VAR, EXTERIOR, axis, eosData(EOS_EINT))
+           ! loc_var = eosData(EOS_EINT) + (loc_vx**2 + loc_vy**2 + loc_vz**2)*0.5
+           ! call Grid_putPointData(blklst(lb), CENTER, ENER_VAR, EXTERIOR, axis, loc_var)
+           ! loc_var = 1.0+eosData(EOS_PRES)/(eosData(EOS_DENS)*eosData(EOS_EINT))
+           ! call Grid_putPointData(blklst(lb), CENTER, GAME_VAR, EXTERIOR, axis, loc_var)
+           ! loc_var = eosData(EOS_ZBAR)/eosData(EOS_ABAR)
+           ! !call Grid_putPointData(blklst(lb), CENTER, YE_MSCALAR, EXTERIOR, axis, loc_var)
+           ! loc_var = 1./eosData(EOS_ABAR)
+           !call Grid_putPointData(blklst(lb), CENTER, SUMY_MSCALAR, EXTERIOR, axis, eosData(EOS_PRESION))
+
+           ! Bx = 0.0
+           ! By = 0.0
+           ! Bz = sim_BxAmbient/sqrt(4.0*loc_pi) + sim_dBPert*cos(phaseB*ycent(j))/sqrt(4.0*loc_pi)
+
+           ! ! Cell-centered field
+           ! call Grid_putPointData(blklst(lb), CENTER, MAGX_VAR, EXTERIOR, axis, Bx) 
+           ! call Grid_putPointData(blklst(lb), CENTER, MAGY_VAR, EXTERIOR, axis, By) 
+           ! call Grid_putPointData(blklst(lb), CENTER, MAGZ_VAR, EXTERIOR, axis, Bz) 
+
+           ! Cell face-centered field eeded for StaggeredMesh scheme
+! #if NFACE_VARS > 0
+!            if (sim_killdivb) then
+!               facexData(MAG_FACE_VAR,i,j,k)= Bx
+!               faceyData(MAG_FACE_VAR,i,j,k)= By
+!               facezData(MAG_FACE_VAR,i,j,k)= Bz
+!            endif
+! #endif
+
+        enddo
+      end do
+    end do
+
+    call Grid_releaseBlkPtr(blklst(lb),blkPtr)
+
+    deallocate(xcent)
+    deallocate(ycent)
+    deallocate(zcent)
+
+
+! #if NFACE_VARS > 0
+!     if (sim_killdivb) then
+!       call Grid_releaseBlkPtr(blklst(lb),facexData,FACEX)
+!       call Grid_releaseBlkPtr(blklst(lb),faceyData,FACEY)
+!       call Grid_releaseBlkPtr(blklst(lb),facezData,FACEZ)
+!     endif
+! #endif
+
+     end do
+
+     !!!! EOS
+     do lb = 1, blkcnt
+      call Grid_getBlkIndexLimits(blklst(lb),blkLimits,blkLimitsGC)
+      call Eos_wrapped(eosMode,blkLimits,blklst(lb))
+     end do
+
+
+end subroutine Simulation_adjustEvolution

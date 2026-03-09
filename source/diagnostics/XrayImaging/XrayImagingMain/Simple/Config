@@ -1,0 +1,167 @@
+##python:genLines
+
+def genLines (setupvars):
+
+    yield """
+REQUIRES  Multispecies
+REQUIRES  numericalTools/Roots
+REQUIRES  Grid/GridParticles
+REQUIRES  diagnostics/XrayImaging/localAPI
+REQUIRES  diagnostics/XrayImaging/XrayImagingMain/Simple/XrayDetection
+REQUIRES  diagnostics/XrayImaging/XrayImagingMain/Simple/XraysCreate
+REQUIRES  diagnostics/XrayImaging/XrayImagingMain/Simple/XraysTrace
+REQUIRES  diagnostics/XrayImaging/XrayImagingMain/Simple/XrayUtilities
+REQUIRES  diagnostics/XrayImaging/XrayImagingMain/Opacities/BiggsLighthill
+
+PPDEFINE  FLASH_XRAY
+
+D       bdry_variable   The boundary indicator in each cell
+D       dens_variable   The density in each cell
+
+VARIABLE bdry
+VARIABLE dens
+
+D       xray_3Din2D                      Use 3D X-rays in a 2D cylindrical domain X-ray imaging application?
+D       xray_cellWallThicknessFactor     Fraction of the shortest cell edge defining the cell wall thickness
+D       xray_detectorDGwriteFormat       Format string for writing out diagnostic variables to detector file(s)
+D       xray_detectorFileNameTimeStamp   If true, a time stamp is added to each detector file name
+D       xray_detectorXYwriteFormat       Format string for writing out X-ray (x,y) pairs to detector file(s)
+D       xray_maxXrayCount                Maximum number of X-rays per processor
+D       xray_numberOfDetectors           Total number of X-ray detectors
+D       xray_printDetectors              Print details about each detector?
+D       xray_printMain                   Print details about the X-ray imaging run?
+D       xray_printSpecies                Print details about the species present in the current simulation?
+D       xray_printXrays                  Print details about each X-ray initially generated?
+D       xray_XrayDeterminism             If true, the Grid Unit will use the Sieve Algorithm to move the X-ray.
+D       xray_recalculateCellData         If true, the X-ray imaging calculates its own cell data for each block
+D       xray_screenXrayBucketSize        Bucket size for flushing out screen X-rays to disk.
+D       useXrayImaging                   Use the X-ray imaging?
+D       threadXrayTrace                  Use threading when tracing the X-rays through each block?
+
+PARAMETER  xray_3Din2D                     BOOLEAN    false
+PARAMETER  xray_cellWallThicknessFactor    REAL       1.0e-06
+PARAMETER  xray_detectorDGwriteFormat      STRING     "es15.5"
+PARAMETER  xray_detectorFileNameTimeStamp  BOOLEAN    true
+PARAMETER  xray_detectorXYwriteFormat      STRING     "es20.10"
+PARAMETER  xray_maxXrayCount               INTEGER    100000
+PARAMETER  xray_numberOfDetectors          INTEGER    -1
+PARAMETER  xray_printDetectors             BOOLEAN    false
+PARAMETER  xray_printMain                  BOOLEAN    false
+PARAMETER  xray_printSpecies               BOOLEAN    false
+PARAMETER  xray_printXrays                 BOOLEAN    false
+PARAMETER  xray_XrayDeterminism            BOOLEAN    false
+PARAMETER  xray_recalculateCellData        BOOLEAN    false
+PARAMETER  xray_screenXrayBucketSize       INTEGER    100000
+PARAMETER  useXrayImaging                  BOOLEAN    true
+
+USESETUPVARS threadXrayTrace
+IF threadXrayTrace
+   PARAMETER threadXrayTrace BOOLEAN true
+ELSE
+   PARAMETER threadXrayTrace BOOLEAN false
+ENDIF
+"""
+
+    ##################################
+    #                                #
+    #   CREATE DETECTOR PARAMETERS   #
+    #                                #
+    ##################################
+
+    #   Set the maximum number of X-ray detectors:
+    #   ------------------------------------------
+    #   The maximum number of detectors is in the variable maxDetectors, which is added
+    #   to Flash.h via a PPDEFINE statement. The default maximum number of detectors
+    #   is 1. The user can increase this number by using the xray_maxDetectors=<new number>
+    #   setup option. A runtime parameter xray_numberOfDetectors is then created to store
+    #   the actual number of detectors. Next we loop over the maximum number of detectors
+    #   and create the runtime parameters xray_<property>_<detector number> to specify
+    #   the properties of each detector.
+    #
+    #   Set the maximum number of X-ray energy levels:
+    #   ----------------------------------------------
+    #   Each detector can be associated with several X-ray energy levels, depending on
+    #   the backlighter material (origin) it is associated with. While usually only the
+    #   K-line is important, the code allows the user to simulate several energy levels
+    #   each with its own fraction (which have to add to 1). The maximum number of energy
+    #   levels is indicated by the variable maxEnergyLevels, which is added to Flash.h via
+    #   a PPDEFINE statement. The default maximum number of energy levels is 3. The user
+    #   can increase this number by using the xray_maxEnergyLevels=<new number> setup option.
+    #
+
+    maxDetectors = 1
+    if "xray_maxDetectors" in setupvars:
+        maxDetectors = int(setupvars["xray_maxDetectors"])
+
+    maxEnergyLevels = 3
+    if "xray_maxEnergyLevels" in setupvars:
+        maxEnergyLevels = int(setupvars["xray_maxEnergyLevels"])
+
+    yield "PPDEFINE XRAY_MAXDETECTORS "    + str (maxDetectors)
+    yield "PPDEFINE XRAY_MAXENERGYLEVELS " + str (maxEnergyLevels)
+
+    for i in range (maxDetectors):
+
+        var1  = "xray_detectorAlignWRTorigin_"     + str (i+1)
+        var2  = "xray_detectorCenterX_"            + str (i+1)
+        var3  = "xray_detectorCenterY_"            + str (i+1)
+        var4  = "xray_detectorCenterZ_"            + str (i+1)
+        var5  = "xray_detectorEnergyLevelCount_"   + str (i+1)
+
+        for j in range (maxEnergyLevels):
+
+            var6 = "xray_detectorEnergy_" + str (i+1) + "_Level_"    + str (j+1)
+            var7 = "xray_detectorEnergy_" + str (i+1) + "_Fraction_" + str (j+1)
+            yield "D " + var6 + " The X-ray energy (eV) of level "  + str (j+1) + " for the detector " + str (i+1)
+            yield "D " + var7 + " The X-ray energy fraction [0-1] " + str (j+1) + " for the detector " + str (i+1)
+            yield "PARAMETER " + var6 + " REAL -1.0"
+            yield "PARAMETER " + var7 + " REAL -1.0"
+
+        var8  = "xray_detectorNormalX_"            + str (i+1)
+        var9  = "xray_detectorNormalY_"            + str (i+1)
+        var10 = "xray_detectorNormalZ_"            + str (i+1)
+        var11 = "xray_detectorOriginX_"            + str (i+1)
+        var12 = "xray_detectorOriginY_"            + str (i+1)
+        var13 = "xray_detectorOriginZ_"            + str (i+1)
+        var14 = "xray_detectorPerpXrays_"          + str (i+1)
+        var15 = "xray_detectorResolution_"         + str (i+1)
+        var16 = "xray_detectorSideLength_"         + str (i+1)
+        var17 = "xray_detectorSideTiltingAngle_"   + str (i+1)
+        var18 = "xray_detectorSideTiltingAxis_"    + str (i+1)
+        var19 = "xray_detectorTime2record_"        + str (i+1)
+
+        yield "D " + var1  + " Place detector normal vector along X-ray origin? "                  + str (i+1)
+        yield "D " + var2  + " The x coordinate of the square detector center "                    + str (i+1)
+        yield "D " + var3  + " The y coordinate of the square detector center "                    + str (i+1)
+        yield "D " + var4  + " The z coordinate of the square detector center "                    + str (i+1)
+        yield "D " + var5  + " Number of detector X-ray energy levels  "                           + str (i+1)
+        yield "D " + var8  + " The x coordinate of the square detector normal vector "             + str (i+1)
+        yield "D " + var9  + " The y coordinate of the square detector normal vector "             + str (i+1)
+        yield "D " + var10 + " The z coordinate of the square detector normal vector "             + str (i+1)
+        yield "D " + var11 + " The x coordinate of the X-ray origin "                              + str (i+1)
+        yield "D " + var12 + " The y coordinate of the X-ray origin "                              + str (i+1)
+        yield "D " + var13 + " The z coordinate of the X-ray origin "                              + str (i+1)
+        yield "D " + var14 + " Should X-rays hit detector perpendicular on screen? "               + str (i+1)
+        yield "D " + var15 + " The square detector resolution R (number of pixels = R x R) "       + str (i+1)
+        yield "D " + var16 + " The side length of the square detector "                            + str (i+1)
+        yield "D " + var17 + " Side tilting angle (degrees) from tilting axis "                    + str (i+1)
+        yield "D " + var18 + " Global tilting axis to be used for side tilting "                   + str (i+1)
+        yield "D " + var19 + " The simulation time at which the X-ray imaging should be done "     + str (i+1)
+
+        yield "PARAMETER " + var1  + " BOOLEAN     false"
+        yield "PARAMETER " + var2  + " REAL       -HUGE(1.0)"
+        yield "PARAMETER " + var3  + " REAL       -HUGE(1.0)"
+        yield "PARAMETER " + var4  + " REAL       -HUGE(1.0)"
+        yield "PARAMETER " + var5  + " INTEGER    -HUGE(1)"
+        yield "PARAMETER " + var8  + " REAL       -HUGE(1.0)"
+        yield "PARAMETER " + var9  + " REAL       -HUGE(1.0)"
+        yield "PARAMETER " + var10 + " REAL       -HUGE(1.0)"
+        yield "PARAMETER " + var11 + " REAL       -HUGE(1.0)"
+        yield "PARAMETER " + var12 + " REAL       -HUGE(1.0)"
+        yield "PARAMETER " + var13 + " REAL       -HUGE(1.0)"
+        yield "PARAMETER " + var14 + " BOOLEAN     false"
+        yield "PARAMETER " + var15 + " INTEGER    -HUGE(1)"
+        yield "PARAMETER " + var16 + " REAL       -HUGE(1.0)"
+        yield "PARAMETER " + var17 + " REAL       -HUGE(1.0)"
+        yield "PARAMETER " + var18 + ' STRING     " "'
+        yield "PARAMETER " + var19 + " REAL       -HUGE(1.0)"

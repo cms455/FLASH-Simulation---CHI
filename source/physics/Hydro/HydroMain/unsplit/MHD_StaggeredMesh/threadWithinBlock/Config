@@ -1,0 +1,15 @@
+USESETUPVARS ThreeT
+IF ThreeT
+
+   # The special version of hy_uhd_unsplitUpdate for threadWithinBlock does not have code
+   # for storing intermediate values of several variables in additional cells (beyond interior
+   # cells) that are needed (per hy_uhd_getCurrents, in particular) for Hall and Biermann(?)
+   # computations.
+   # And the special version of hy_uhd_unsplit for MHD_StaggeredMesh/threadWithinBlock does not
+   # even request the additional space that is nneded to store such additional valuers in the
+   # scrch_Ptr array.
+   # Therefore:
+
+   SETUPERROR "Staggered Mesh MHD for 3T is currently not supported together with threadWithinBlock"
+
+ENDIF

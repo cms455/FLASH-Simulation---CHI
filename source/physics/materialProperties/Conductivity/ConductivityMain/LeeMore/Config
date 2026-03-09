@@ -1,0 +1,3 @@
+## logLambda function lives in PlasmaState unit
+REQUIRES physics/utilities/PlasmaState
+

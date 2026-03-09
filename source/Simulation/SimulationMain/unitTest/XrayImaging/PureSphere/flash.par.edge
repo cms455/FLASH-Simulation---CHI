@@ -1,0 +1,100 @@
+# Runtime parameters for the X-ray imaging test.
+
+basenm         = "XItest_"
+useXrayImaging = .true.
+
+################################
+#   XRAY IMAGING PARAMETERS    #
+################################
+
+xray_maxXrayCount              = 100000
+xray_printMain                 = .true.
+xray_printDetectors            = .true.
+xray_printSpecies              = .true.
+xray_printXrays                = .false.
+xray_cellWallThicknessFactor   = 1.0e-12
+xray_screenXrayBucketSize      = 100000
+xray_detectorFileNameTimeStamp = .false.       # do not add time stamp to detector file name
+
+xray_numberOfDetectors = 1
+
+xray_detectorAlignWRTorigin_1    = .false.
+xray_detectorCenterX_1           = 12.071067812      #
+xray_detectorCenterY_1           = 12.071067812      # place detector along (1,1,0) line
+xray_detectorCenterZ_1           =  5.0              #
+xray_detectorEnergyXrays_1       = 60000.0           # Rhodium X-ray (in eV)
+xray_detectorNormalX_1           = 1.0               #
+xray_detectorNormalY_1           = 1.0               # place detector screen normal to (1,1,0) line
+xray_detectorNormalZ_1           = 0.0               #
+xray_detectorOriginX_1           = -2.071067812      #
+xray_detectorOriginY_1           = -2.071067812      # place origin along (1,1,0) line
+xray_detectorOriginZ_1           =  5.0              #
+xray_detectorPerpXrays_1         = .false.           #
+xray_detectorResolution_1        = 1000
+xray_detectorSideLength_1        = 25.0              #
+xray_detectorSideTiltingAngle_1  = 0.0               # no tilting of the screen
+xray_detectorSideTiltingAxis_1   = "z"               #
+xray_detectorTime2record_1       = 0.0               # immediately
+
+##########################
+# SIMMULATION PARAMETERS #
+##########################
+
+sim_sphereRadius         = 5.0      # cm
+sim_densitySphere        = 0.3      # g/cm^3
+sim_densityDomain        = 0.01     # g/cm^3
+sim_printBlockVariables  = .false.
+
+#######################
+#  HYDRO PARAMETERS   #
+#######################
+#
+# No HYDRO parameters needed! HYDRO not included in setup!
+#
+#######################
+#    EOS PARAMETERS   #
+#######################
+#
+# No EOS parameters needed! EOS not included in setup!
+#
+#########################
+#   OUTPUT PARAMETERS   #
+#########################
+#
+# No IO parameters needed! IO is not included in setup!
+#
+#######################
+#   TIME PARAMETERS   #
+#######################
+tmax           = 1.0e-08
+dtmin          = 1.0e-15  # irrelevant -> no Hydro
+dtinit         = 1.0e-14  # irrelevant -> no Hydro
+dtmax          = 1.0e-11  # irrelevant -> no Hydro
+nend           = 1        # irrelevant -> no Hydro
+
+#######################
+#   MESH PARAMETERS   #
+#######################
+
+geometry = cartesian
+
+xmin = 0.0
+xmax = 10.0
+ymin = 0.0
+ymax = 10.0
+zmin = 0.0
+zmax = 10.0
+
+xl_boundary_type  = "outflow"
+xr_boundary_type  = "outflow"
+yl_boundary_type  = "outflow"
+yr_boundary_type  = "outflow"
+zl_boundary_type  = "outflow"
+zr_boundary_type  = "outflow"
+
+lrefine_min = 6
+lrefine_max = 6
+
+Nblockx = 1         # Number of top-level blocks for x direction
+Nblocky = 1         # Number of top-level blocks for y direction
+Nblockz = 1         # Number of top-level blocks for y direction

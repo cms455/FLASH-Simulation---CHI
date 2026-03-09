@@ -1,0 +1,170 @@
+# Runtime parameters for the Thomson scattering unit test.
+
+basenm                        = "ThscTest_"
+useThomsonScattering          = .true.
+useHydro                      = .false.
+
+############################################
+#  THOMSON SCATTERING GENERAL PARAMETERS   #
+############################################
+
+##thsc_detectorWriteFormatX     = "es20.10"
+##thsc_detectorWriteFormatY     = "es20.10"
+thsc_detectorXYwriteFormat = "(1P,G18.8)" #"es18.8"
+thsc_detectorDGwriteFormat = "(-1PG15.5)" #"es15.5"
+thsc_detectorWriteAnglesInDeg  = .TRUE.
+thsc_detectorWriteTempInKeV    = .TRUE.
+thsc_detectorFileAllowOverwrite = .TRUE.
+thsc_computeSpectra = .TRUE.
+thsc_spectrumFileAllowOverwrite = .TRUE.
+#?#thsc_enforcePositiveNele      = .true.
+#?#thsc_enforcePositiveTele      = .true.
+thsc_maxRayCount              = 100000
+thsc_detectedRayDiagnostics   = .TRUE.
+thsc_printBeams               = .true.
+thsc_printDetectors           = .true.
+thsc_printMain                = .true.
+thsc_printPulses              = .true.
+
+##########################################
+#  THOMSON SCATTERING PULSE PARAMETERS   #
+##########################################
+
+thsc_numberOfPulses = 1
+
+thsc_numberOfSections_1 = 2
+thsc_time_1_1           = 0.e+00     # in seconds
+thsc_time_1_2           = 1.e-08     # in seconds
+thsc_power_1_1          = 1.e+09     # in Watt (J/s)
+thsc_power_1_2          = 1.e+09     # in Watt (J/s)
+
+##########################################
+#  THOMSON SCATTERING LASER PARAMETERS   #
+##########################################
+
+thsc_numberOfBeams = 1
+
+thsc_crossSectionFunctionType_1  =  "uniform"           # laser beam cross section function type
+thsc_beamDetector_1    =  1                   # associated detector ID number
+thsc_gaussianExponent_1     =  1.0                 # gaussian exponent
+thsc_gaussianRadiusMajor_1  =  1.0                 # gaussian e-folding length along major semiaxis
+thsc_gaussianRadiusMinor_1  =  1.0                 # gaussian e-folding length along minor semiaxis
+thsc_lensSemiAxisMajor_1       =  0.5                # lens major semiaxis length
+thsc_beamLensX_1             =  5.5                 # lens X coordinate
+thsc_beamLensY_1             = -0.5                 # lens Y coordinate
+thsc_beamLensZ_1             =  5.5                 # lens Z coordinate
+
+thsc_beamDphi_1                = 45
+thsc_pulseNumber_1       =  1                   # pulse ID number
+thsc_semiAxisMajorTorsionAngle_1  =  0.0                 # major semiaxis torsion angle
+thsc_semiAxisMajorTorsionAxis_1   =  "x"                 # major semiaxis torsion axis
+thsc_targetSemiAxisMajor_1     =  0.5                # target major semiaxis length
+thsc_targetSemiAxisMinor_1     =  0.5                # target minor semiaxis length
+thsc_beamTargetX_1           =  5.5                 # target X coordinate
+thsc_beamTargetY_1           =  5.5                 # target Y coordinate
+thsc_beamTargetZ_1           =  5.5                 # target Z coordinate
+thsc_wavelength_1        =  500.e-03                 # wave length (in micrometers!)
+
+thsc_gridType_1                  = "square2D"
+thsc_beamPowerMeasureDist1_1     =  3.5
+thsc_beamPowerMeasureDist2_1     =  3.5
+
+thsc_nSubZonesI = 1
+thsc_nSubZonesJ = 1
+thsc_nSubZonesK = 1
+
+#############################################
+#  THOMSON SCATTERING DETECTOR PARAMETERS   #
+#############################################
+
+thsc_numberOfDetectors = 1
+
+thsc_detectorCenterX_1              =  10.5           # lens X coordinate
+thsc_detectorCenterY_1              =   5.5             # lens Y coordinate
+thsc_detectorCenterZ_1              =  5.5             # lens Z coordinate
+
+thsc_spectrumNpts_1 =  1000 # 13 # 50000 #100             # number of spectral points on horizontal axis
+
+thsc_detectorApertureAngle_1 = 70 # 20
+thsc_detectorTargetRadius_1      =   0.5             # target semiaxis length
+
+thsc_detectorTargetX_1            =  5.5             # target X coordinate
+thsc_detectorTargetY_1            =  5.5             # target Y coordinate
+thsc_detectorTargetZ_1            =  5.5             # target Z coordinate
+thsc_spectrumLamsMax_1      =  500.3 # 550             # maximum recording wave length (in nanometers)
+thsc_spectrumLamsMin_1      =  499.7 # 450             # minimum recording wave length (in nanometers)
+
+thsc_dOmegaOfDetector_1  = 3.14159265358979363E-004
+
+##########################
+# SIMMULATION PARAMETERS #
+##########################
+
+sim_densityTSM          = 1.0e-6    # g/cm^3
+sim_densitySUR          = 1.0e-10   # g/cm^3
+sim_printBlockVariables = .false.
+sim_sphereTSMcenterX    = 5.5       # cm
+sim_sphereTSMcenterY    = 5.5       # cm
+sim_sphereTSMcenterZ    = 5.5       # cm
+sim_sphereTSMradius     = 0.5
+sim_tempSURelectrons    = 1.e-1     # eV
+sim_tempSURions         = 1.e-1     # eV
+sim_tempTSMelectrons    = 1.e+2     # eV
+sim_tempTSMions         = 1.e+2     # eV
+sim_velXTSM             = 0.0       # cm/s
+sim_velYTSM             = 50.0e5    # cm/s
+sim_velZTSM             = 0.0       # cm/s
+sim_velXSUR             = 0.0       # cm/s
+sim_velYSUR             = 0.0       # cm/s
+sim_velZSUR             = 0.0       # cm/s
+
+#######################
+#    EOS PARAMETERS   #
+#######################
+#eosmodeInit = "dens_temp"
+eosmodeInit = "eos_nop"
+
+#########################
+#   OUTPUT PARAMETERS   #
+#########################
+
+checkpointFileIntervalStep = 1
+plotFileNumber             = 0
+plot_var_1                 = "dens"
+plot_var_2                 = "depo"
+plot_var_3                 = "icnt"
+plot_var_4                 = "scnt"
+
+#######################
+#   TIME PARAMETERS   #
+#######################
+tmax           = 1.0e-08
+dtmin          = 1.0e-15
+dtinit         = 1.0e-14
+dtmax          = 1.0e-11
+nend           = 1
+
+#######################
+#   MESH PARAMETERS   #
+#######################
+
+geometry = cartesian
+
+xmin =  0.0
+xmax = 10.0
+ymin =  0.0
+ymax = 10.0
+zmin =  0.0
+zmax = 10.0
+
+xl_boundary_type  = "outflow"
+xr_boundary_type  = "outflow"
+yl_boundary_type  = "outflow"
+yr_boundary_type  = "outflow"
+zl_boundary_type  = "outflow"
+zr_boundary_type  = "outflow"
+
+lrefine_min = 1
+lrefine_max = 1
+
+gr_sanitizeVerbosity = 1

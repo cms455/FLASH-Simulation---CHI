@@ -1,0 +1,16 @@
+#ifdef HAVE_MPIF08_MODULE
+
+   use mpi_f08
+   implicit none
+
+#elif defined(HAVE_MPI_MODULE)
+
+   use mpi
+   implicit none
+
+#else
+
+   implicit none
+   include "mpif.h"
+
+#endif

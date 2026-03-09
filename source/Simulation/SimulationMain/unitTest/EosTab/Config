@@ -1,0 +1,12 @@
+REQUIRES Driver
+
+# copy table data so we can read it
+DATAFILES al-imx-002.cn4
+DATAFILES he-imx-005.cn4
+DATAFILES matr_000000.ses
+DATAFILES matr_009999.ses
+DATAFILES sesame_ascii_3719.ses
+DATAFILES sesame_ascii_3720.ses
+DATAFILES sesame_ascii_5030.ses
+DATAFILES sesame_ascii_7592.ses
+

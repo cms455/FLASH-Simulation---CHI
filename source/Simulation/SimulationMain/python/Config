@@ -1,0 +1,3 @@
+REQUIRES Python/PythonMain
+
+LIBRARY pybind11 [pybind11::embed]

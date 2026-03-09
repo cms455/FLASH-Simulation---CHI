@@ -1,0 +1,3 @@
+#define CONSTANT 1
+#define SPITZERHIGHZ 2
+#define DAVIESWEN 3

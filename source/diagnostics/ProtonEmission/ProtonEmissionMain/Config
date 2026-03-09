@@ -1,0 +1,251 @@
+##python:genLines
+
+def genLines (setupvars):
+
+    yield """
+REQUIRES  flashUtilities/rng
+REQUIRES  numericalTools/Roots
+REQUIRES  numericalTools/RungeKutta
+REQUIRES  Grid/GridParticles
+REQUIRES  Multispecies
+REQUIRES  diagnostics/ProtonEmission/localAPI
+REQUIRES  diagnostics/ProtonEmission/ProtonEmissionMain/ProtonDetection
+REQUIRES  diagnostics/ProtonEmission/ProtonEmissionMain/ProtonsCreate
+REQUIRES  diagnostics/ProtonEmission/ProtonEmissionMain/ProtonsTrace
+REQUIRES  diagnostics/ProtonEmission/ProtonEmissionMain/ProtonUtilities
+REQUIRES  diagnostics/ProtonEmission/ProtonEmissionMain/ProtonSource
+
+PPDEFINE  FLASH_PEMI
+
+D       bdry_variable     The boundary indicator in each cell
+D       dens_variable     The mass density in each cell
+D       elex_variable     The center average x-component of the electric field in each cell
+D       eley_variable     The center average y-component of the electric field in each cell
+D       elez_variable     The center average z-component of the electric field in each cell
+D       magx_variable     The center average x-component of the magnetic flux in each cell
+D       magy_variable     The center average y-component of the magnetic flux in each cell
+D       magz_variable     The center average z-component of the magnetic flux in each cell
+D       tion_variable     The ion temperature in each cell
+D       emss_variable     The proton emissivity in each cell
+#D       sumy_mass_scalar  The inverse of the average atomic mass in each cell
+
+VARIABLE bdry
+VARIABLE dens
+VARIABLE elex
+VARIABLE eley
+VARIABLE elez
+VARIABLE magx
+VARIABLE magy
+VARIABLE magz
+VARIABLE tion
+VARIABLE emss
+
+#MASS_SCALAR sumy
+
+D       pem_appendOldDetectorFiles       Should protons be appended to existing detector files (for restart runs)?
+D       pem_cellStepTolerance            The allowed cell fractional error (units = cell edge) for a proton path step
+D       pem_cellWallThicknessFactor      Fraction of the shortest cell edge defining the cell wall thickness
+D       pem_detailedTiming               If true, proton creation, transport and detector file writing is timed
+D       pem_detectorFileNameTimeStamp    If true, a time stamp is added to each detector file name
+D       pem_detectorXYwriteFormat        Format string for writing out proton (x,y) pairs to detector file(s)
+D       pem_emissionAmplificationFactor  Globally amplifies the number of emitted protons in each cell
+D       pem_emissionConeHalfApexAngle    The proton emission half apex cone angle (in degrees, range 0-180)
+D       pem_emissionConeCenterX          The center global x-coordinate position of the proton emission cone
+D       pem_emissionConeCenterY          The center global y-coordinate position of the proton emission cone
+D       pem_emissionConeCenterZ          The center global z-coordinate position of the proton emission cone
+D       pem_ignoreElectricalField        If true, the effect of the electrical field is ignored (default).
+D       pem_ignoreMagneticField          If true, the effect of the magnetic field is ignored (default).
+D       pem_maxProtonCount               Maximum number of protons per processor
+D       pem_numberOfDetectors            Total number of proton detectors
+D       pem_numberOfEmissionBoxes        Total number of emission boxes (if none, whole domain will emit)
+D       pem_numberOfProtonReactions      Total number of proton reactions to be used as proton sources
+D       pem_opaqueBoundaries             If true, the protons do not go through cells belonging to boundaries
+D       pem_printDetectors               Print details about each detector?
+D       pem_printEmissionBoxes           Print details about each emmission box?
+D       pem_printMain                    Print details about the proton emission run?
+D       pem_printProtons                 Print details about each proton initially generated?
+D       pem_protonDeterminism            If true, the Grid Unit will use the Sieve Algorithm to move proton particles.
+D       pem_randomNumberSeedIncrement    Sets the seed increment for the random number generator
+D       pem_randomNumberSeedInitial      Sets the initial seeds for the random number generator
+D       pem_RungeKuttaMethod             The Runge Kutta method to be used for proton tracing.
+D       pem_screenProtonBucketSize       Bucket size for flushing out screen protons to disk.
+D       pem_useMaxTempReactivity         If true, maximum temperature reactivity is used when T > validity limit.
+D       pem_useMinTempReactivity         If true, minimum temperature reactivity is used when T < validity limit.
+D       pem_useParabolicApproximation    If true, the parabolic path approximation is used (enhanced performance).
+D       useProtonEmission                Use the proton emission?
+D       threadProtonTrace                Use threading when tracing the protons through each block?
+
+PARAMETER  pem_appendOldDetectorFiles       BOOLEAN    false
+PARAMETER  pem_cellStepTolerance            REAL       1.0e-06
+PARAMETER  pem_cellWallThicknessFactor      REAL       1.0e-06
+PARAMETER  pem_detailedTiming               BOOLEAN    false
+PARAMETER  pem_detectorFileNameTimeStamp    BOOLEAN    true
+PARAMETER  pem_detectorXYwriteFormat        STRING     "es20.10"
+PARAMETER  pem_emissionAmplificationFactor  REAL       1.0
+PARAMETER  pem_emissionConeHalfApexAngle    REAL       180.0
+PARAMETER  pem_emissionConeCenterX          REAL       0.0
+PARAMETER  pem_emissionConeCenterY          REAL       0.0
+PARAMETER  pem_emissionConeCenterZ          REAL       1.0
+PARAMETER  pem_ignoreElectricalField        BOOLEAN    true
+PARAMETER  pem_ignoreMagneticField          BOOLEAN    false
+PARAMETER  pem_maxProtonCount               INTEGER    100000
+PARAMETER  pem_numberOfDetectors            INTEGER    0
+PARAMETER  pem_numberOfEmissionBoxes        INTEGER    0
+PARAMETER  pem_numberOfProtonReactions      INTEGER    0
+PARAMETER  pem_opaqueBoundaries             BOOLEAN    true
+PARAMETER  pem_printDetectors               BOOLEAN    false
+PARAMETER  pem_printEmissionBoxes           BOOLEAN    false
+PARAMETER  pem_printMain                    BOOLEAN    false
+PARAMETER  pem_printProtons                 BOOLEAN    false
+PARAMETER  pem_protonDeterminism            BOOLEAN    false
+PARAMETER  pem_randomNumberSeedIncrement    INTEGER    1
+PARAMETER  pem_randomNumberSeedInitial      INTEGER    1
+PARAMETER  pem_RungeKuttaMethod             STRING     "CashKarp45"
+PARAMETER  pem_screenProtonBucketSize       INTEGER    100000
+PARAMETER  pem_useMaxTempReactivity         BOOLEAN    true
+PARAMETER  pem_useMinTempReactivity         BOOLEAN    true
+PARAMETER  pem_useParabolicApproximation    BOOLEAN    true
+PARAMETER  useProtonEmission                BOOLEAN    true
+
+USESETUPVARS threadProtonTrace
+IF threadProtonTrace
+   PARAMETER threadProtonTrace BOOLEAN true
+ELSE
+   PARAMETER threadProtonTrace BOOLEAN false
+ENDIF
+"""
+
+
+    #####################################
+    #                                   #
+    #   CREATE ATOMIC FUEL PARAMETERS   #
+    #                                   #
+    #####################################
+
+    #   For each species as defined through the setup parameter 'species', we state the
+    #   number fraction of atoms for each fuel kind.
+
+    if "species" in setupvars:
+        species = [s.lower() for s in setupvars["species"].split(',')]
+
+        for s in species:
+
+            var1 = "pem_" + s + "FuelFractionD"
+            var2 = "pem_" + s + "FuelFractionHe3"
+
+            yield "D " + var1  + " The number fraction of Deuterium atoms in species " + s
+            yield "D " + var2  + " The number fraction of  Helium 3 atoms in species " + s
+
+            yield "PARAMETER " + var1 + " REAL  0.0"
+            yield "PARAMETER " + var2 + " REAL  0.0"
+
+
+
+
+    ##################################
+    #                                #
+    #   CREATE DETECTOR PARAMETERS   #
+    #                                #
+    ##################################
+
+    #   Set the maximum number of proton detectors:
+    #   ------------------------------------------
+    #   The maximum number of detectors is in the variable maxDetectors, which is added
+    #   to Flash.h via a PPDEFINE statement. The default maximum number of detectors
+    #   is 1. The user can increase this number by using the pem_maxDetectors=<new number>
+    #   setup option. A runtime parameter pem_numberOfDetectors is then created to store
+    #   the actual number of detectors. Next we loop over the maximum number of detectors
+    #   and create the runtime parameters pem_<property>_<detector number> to specify
+    #   the properties of each detector.
+
+    maxDetectors = 1
+    if "pem_maxDetectors" in setupvars:
+        maxDetectors = int(setupvars["pem_maxDetectors"])
+
+    yield "PPDEFINE PEM_MAXDETECTORS " + str (maxDetectors)
+
+    for i in range (maxDetectors):
+
+        var1  = "pem_detectorCenterX_"            + str (i+1)
+        var2  = "pem_detectorCenterY_"            + str (i+1)
+        var3  = "pem_detectorCenterZ_"            + str (i+1)
+        var4  = "pem_detectorNormalX_"            + str (i+1)
+        var5  = "pem_detectorNormalY_"            + str (i+1)
+        var6  = "pem_detectorNormalZ_"            + str (i+1)
+        var7  = "pem_detectorPinholeDist2Det_"    + str (i+1)
+        var8  = "pem_detectorPinholeRadius_"      + str (i+1)
+        var9  = "pem_detectorSideLength_"         + str (i+1)
+        var10 = "pem_detectorSideTiltingAngle_"   + str (i+1)
+        var11 = "pem_detectorSideTiltingAxis_"    + str (i+1)
+
+        yield "D " + var1  + " The x coordinate of the square detector center "                    + str (i+1)
+        yield "D " + var2  + " The y coordinate of the square detector center "                    + str (i+1)
+        yield "D " + var3  + " The z coordinate of the square detector center "                    + str (i+1)
+        yield "D " + var4  + " The x coordinate of the square detector normal vector "             + str (i+1)
+        yield "D " + var5  + " The y coordinate of the square detector normal vector "             + str (i+1)
+        yield "D " + var6  + " The z coordinate of the square detector normal vector "             + str (i+1)
+        yield "D " + var7  + " The pinhole center distance from the detector center "              + str (i+1)
+        yield "D " + var8  + " The pinhole radius "                                                + str (i+1)
+        yield "D " + var9  + " The side length of the square detector "                            + str (i+1)
+        yield "D " + var10 + " Side tilting angle (degrees) from tilting axis "                    + str (i+1)
+        yield "D " + var11 + " Global tilting axis to be used for side tilting "                   + str (i+1)
+
+        yield "PARAMETER " + var1  + " REAL       -HUGE(1.0)"
+        yield "PARAMETER " + var2  + " REAL       -HUGE(1.0)"
+        yield "PARAMETER " + var3  + " REAL       -HUGE(1.0)"
+        yield "PARAMETER " + var4  + " REAL       -HUGE(1.0)"
+        yield "PARAMETER " + var5  + " REAL       -HUGE(1.0)"
+        yield "PARAMETER " + var6  + " REAL       -HUGE(1.0)"
+        yield "PARAMETER " + var7  + " REAL       -HUGE(1.0)"
+        yield "PARAMETER " + var8  + " REAL       -HUGE(1.0)"
+        yield "PARAMETER " + var9  + " REAL       -HUGE(1.0)"
+        yield "PARAMETER " + var10 + " REAL       -HUGE(1.0)"
+        yield "PARAMETER " + var11 + ' STRING     " "'
+
+
+
+
+    ######################################
+    #                                    #
+    #   CREATE EMISSION BOX PARAMETERS   #
+    #                                    #
+    ######################################
+
+    #   Set the maximum number of emission boxes:
+    #   ----------------------------------------
+    #   The maximum number of emission boxes is in the variable maxEmissionBoxes, which is
+    #   added to Flash.h via a PPDEFINE statement. The default maximum number of emission boxes
+    #   is 1. The user can increase this number by using the pem_maxEmissionBoxes=<new number>
+    #   setup option. A runtime parameter pem_numberOfEmissionBoxes is then created to store
+    #   the actual number of such boxes. Next we loop over the maximum number of emission boxes
+    #   and create the runtime parameters pem_<property>_<box number> to specify the properties
+    #   of each emission box.
+
+    maxEmissionBoxes = 1
+    if "pem_maxEmissionBoxes" in setupvars:
+        maxEmissionBoxes = int(setupvars["pem_maxEmissionBoxes"])
+
+    yield "PPDEFINE PEM_MAXEMISSIONBOXES " + str (maxEmissionBoxes)
+
+    for i in range (maxEmissionBoxes):
+
+        var1  = "pem_emissionBoxCornerLX_"  + str (i+1)
+        var2  = "pem_emissionBoxCornerLY_"  + str (i+1)
+        var3  = "pem_emissionBoxCornerLZ_"  + str (i+1)
+        var4  = "pem_emissionBoxCornerUX_"  + str (i+1)
+        var5  = "pem_emissionBoxCornerUY_"  + str (i+1)
+        var6  = "pem_emissionBoxCornerUZ_"  + str (i+1)
+
+        yield "D " + var1  + " The x coordinate of the lower bounding box corner "  + str (i+1)
+        yield "D " + var2  + " The y coordinate of the lower bounding box corner "  + str (i+1)
+        yield "D " + var3  + " The z coordinate of the lower bounding box corner "  + str (i+1)
+        yield "D " + var4  + " The x coordinate of the upper bounding box corner "  + str (i+1)
+        yield "D " + var5  + " The y coordinate of the upper bounding box corner "  + str (i+1)
+        yield "D " + var6  + " The z coordinate of the upper bounding box corner "  + str (i+1)
+
+        yield "PARAMETER " + var1  + " REAL  0.0"
+        yield "PARAMETER " + var2  + " REAL  0.0"
+        yield "PARAMETER " + var3  + " REAL  0.0"
+        yield "PARAMETER " + var4  + " REAL  0.0"
+        yield "PARAMETER " + var5  + " REAL  0.0"
+        yield "PARAMETER " + var6  + " REAL  0.0"

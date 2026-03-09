@@ -1,0 +1,7 @@
+REQUIRES Driver
+REQUESTS physics/sourceTerms/Circuit/CircuitMain/McBride/
+
+DATAFILES fake_data.txt
+DATAFILES perfection.txt
+
+PARAMETER sim_nsteps INTEGER 200

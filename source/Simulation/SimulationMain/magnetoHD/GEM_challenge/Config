@@ -1,0 +1,48 @@
+# One species: cham
+# ./setup -auto magnetoHD/GEM_challenge -2d +hdf5typeio -nxb=16 -nyb=16 +cartesian +usm3t species=cham -objdir=GEM_challenge
+
+
+REQUIRES Driver
+REQUIRES physics/Hydro
+REQUIRES physics/Hydro/HydroMain/unsplit/MHD_StaggeredMesh
+REQUIRES physics/materialProperties/MagneticResistivity/MagneticResistivityMain/Constant
+REQUIRES physics/Diffuse/DiffuseMain/Unsplit
+
+
+D sim_rho       Initial rho
+PARAMETER sim_rho    REAL    0.001
+
+D sim_rhoInf       Initial rhoInf
+PARAMETER sim_rhoInf    REAL    0.0002
+
+D sim_Te       Initial Te
+PARAMETER sim_Te    REAL    803.384663839
+
+D sim_Ti       Initial Ti
+PARAMETER sim_Ti    REAL    4016.92331919
+
+D sim_B0       Initial B0
+PARAMETER sim_B0    REAL    28209.479177387817
+
+D sim_B1x       Initial B1x
+PARAMETER sim_B1x    REAL    692.3647855099672
+
+D sim_B1y       Initial B1y
+PARAMETER sim_B1y    REAL    692.3647855099672
+
+D sim_lambda       Initial lambda
+PARAMETER sim_lambda    REAL    4.662337848376069e-4
+
+D sim_Lx       Initial Lx
+PARAMETER sim_Lx    REAL    0.023871169783685475
+
+D sim_Ly       Initial Ly
+PARAMETER sim_Ly    REAL    0.011935584891842738
+
+D sim_killdivb CT
+PARAMETER sim_killdivb   BOOLEAN    FALSE 
+
+VARIABLE vecz                  # vector potential Az
+VARIABLE curz                  # vector potential jz
+VARIABLE res1                  # vector potential jz
+VARIABLE res2                  # vector potential jz

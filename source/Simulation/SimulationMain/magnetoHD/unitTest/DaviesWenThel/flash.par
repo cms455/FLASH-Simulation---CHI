@@ -1,0 +1,12 @@
+## Simple, bare-bones flash.par for DaviesWenThel test
+#
+# setup command; ./setup -auto magnetoHD/unitTest/DaviesWenThel -1d +usm3t +mtmmmt species=dumy 
+
+run_comment = "DaviesWenThel"		# comment for run
+log_file    = "DaviesWenThel.log"	# name of log file to create
+basenm      = "DaviesWenThel_"		# base name for output files (both checkpoint and plot files)
+
+nend                           = 1
+eos_dumyEosType = "eos_gam"
+useHydro = .false.
+

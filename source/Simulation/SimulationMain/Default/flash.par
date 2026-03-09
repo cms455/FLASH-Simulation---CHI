@@ -1,0 +1,10 @@
+# These lines below look like assignung alues to runtime parameters,
+# but they will not be recognized unless definitions of these runtime
+parameters are added in some config file.
+
+# Print the following greeting
+greeting = "Hello World!"
+
+# so many times
+repeat = 5
+

@@ -1,0 +1,36 @@
+#Configuration for SD cooling test
+
+REQUIRES Driver
+REQUIRES physics/sourceTerms/Cool/CoolMain/SutherlandDopita/unitTest
+REQUIRES physics/Hydro
+REQUIRES physics/Eos/EosMain/Gamma
+
+D sim_densMin       Initial distribution of density, minimum. 
+D sim_densMax       Initial distribution of density, maximum. 
+
+PARAMETER sim_densMin  REAL 1.e-2
+PARAMETER sim_densMax  REAL 1.e8
+
+D sim_tempMin       Initial distribution of temperature, minimum. 
+D sim_tempMax       Initial distribution of temperature, maximum. 
+
+PARAMETER sim_tempMin  REAL 1.e5
+PARAMETER sim_tempMax  REAL 1.e9
+
+D  sim_xnMin        Initial distribution of a single species, minimum. 
+D  sim_xnMax        Initial distribution of a single species, maximum. 
+
+PARAMETER sim_xnMin    REAL 1.e-10
+PARAMETER sim_xnMax    REAL 1.0
+
+D sim_initialMass    Distribution of initial mass.  -1 to put gradient in SPEC(1) and SPEC(NSPECIES) 
+D &                                                   0 to divide evenly throughout SPECIES          
+D &                                                   i to put all mass on SPECIES i  
+PARAMETER sim_initialMass INTEGER -1   [-1 to ]
+
+D smallt            Cutoff value for temperature
+PARAMETER smallt        REAL    1.E-10
+
+PARAMETER eintSwitch REAL 0.0
+
+VARIABLE cool

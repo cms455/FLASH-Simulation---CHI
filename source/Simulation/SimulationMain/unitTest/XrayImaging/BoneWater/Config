@@ -1,0 +1,55 @@
+# The setup that tests the X-ray imaging unit.
+#
+# Sample setup line:
+#
+#   ./setup unitTest/XrayImaging/BoneWater
+#
+#             -auto
+#             -3d
+#             -geometry=cartesian
+#             -parfile=flash.par
+#             -maxblocks=1000
+#             +XrayImaging
+#             -without-unit=physics/Hydro    (get rid of Hydro -> get rid of a ton of UNK variables using memory)
+#             -without-unit=physics/Eos      (is also not needed here)
+#             -objdir=objectXrayImaging
+#             -nxb=8
+#             -nyb=8
+#             -nzb=8
+#             -debug
+#             +noio
+#             xray_maxDetectors=1
+#             ms_maxelems=4
+#             threadXrayTrace=True           (enables threading of X-ray tracing)
+#             species=H2O,CAP
+#
+# The +XrayImaging shortcut activates the inclusion of the X-ray Imaging unit.
+#
+
+REQUIRES diagnostics/XrayImaging/XrayImagingMain
+
+#
+# Define unk variables to be used by X-ray imaging unit. This is necessary, because Hydro is not
+# used for setup. The variables needed are...
+#
+#   !!!this is not needed anymore, since the X-ray imaging code defines all these variables!!!
+#
+#VARIABLE bdry
+#VARIABLE dens
+#
+# Parameters
+#
+
+D       sim_objectRadius             Radius of object (Cube/Sphere) inside domain
+D       sim_densityInside            Density of inside (Cube/Sphere) object
+D       sim_densityOutside           Density of outside in the rest of domain
+D       sim_doCube                   Simulate the cube?
+D       sim_doSphere                 Simulate the sphere?
+D       sim_printBlockVariables      Print what is in each block on each processor?
+
+PARAMETER  sim_objectRadius              REAL     -1.0
+PARAMETER  sim_densityInside             REAL     -1.0
+PARAMETER  sim_densityOutside            REAL     -1.0
+PARAMETER  sim_doCube                    BOOLEAN  false
+PARAMETER  sim_doSphere                  BOOLEAN  false
+PARAMETER  sim_printBlockVariables       BOOLEAN  false

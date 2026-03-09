@@ -1,0 +1,174 @@
+run_comment = "Cyl Biermann test"
+log_file    = "CylBierTest.log"
+basenm      = "CylBierTest_"
+
+# Configure with:
+# ./setup -auto magnetoHD/2DCylindricalBiermannTest -2d +hdf5typeio -nxb=24 -nyb=24 +cylindrical +usm3t species=cham
+
+
+##########################
+#                        #
+#     I/O PARAMETERS     #
+#                        #
+##########################
+
+### Checkpoint Options  ###
+checkpointFileIntervalTime = 1.0e-5
+checkpointFileIntervalStep = 8
+
+### Plot Options ###
+plotFileNumber       = 0
+plotFileIntervalStep = 1000000
+plot_var_1           = "dens"
+plot_var_3           = "tele"
+plot_var_4           = "tion"
+plot_var_6           = "ye  "
+plot_var_7           = "sumy"
+plot_var_8           = "magx"
+plot_var_9           = "magy"
+plot_var_10          = "magz"
+
+
+### Restart Options ###
+restart              = .false.
+checkpointFileNumber = 0
+
+
+########################################
+#                                      #
+#     RADIATION/OPACITY PARAMETERS     #
+#                                      #
+########################################
+rt_useMGD       = .false.
+useRadTrans     = .false.
+useCool = .false.
+
+#################################
+#                               #
+#     CONDUCTION PARAMETERS     #
+#                               #
+#################################
+useDiffuse      = .false.
+useConductivity = .false.
+diff_useEleCond = .false.
+diff_eleFlMode  = "fl_larsen"
+diff_eleFlCoef  = 0.06
+diff_thetaImplct = 1.0
+useMagneticResistivity = .false.
+
+####################################
+#                                  #
+#     HEAT EXCHANGE PARAMETERS     #
+#                                  #
+####################################
+useHeatexchange = .false.
+
+
+############################
+#                          #
+#     HYDRO PARAMETERS     #
+#                          #
+############################
+useHydro = .true.
+ 
+order            = 3        # Interpolation order (first/second/third/fifth order)
+slopeLimiter     = "minmod" # Slope limiters (minmod, mc, vanLeer, hybrid, limited)
+LimitedSlopeBeta = 1.       # Slope parameter for the "limited" slope by Toro
+charLimiting     = .true.   # Characteristic limiting vs. Primitive limiting
+use_avisc        = .true.   # use artificial viscosity (originally for PPM)
+cvisc            = 0.1      # coefficient for artificial viscosity
+use_flattening   = .false.  # use flattening (dissipative) (originally for PPM)
+use_steepening   = .false.  # use contact steepening (originally for PPM)
+use_upwindTVD    = .false.  # use upwind biased TVD slope for PPM (need nguard=6)
+RiemannSolver    = "hllc"   # Roe, HLL, HLLC, LLF, Marquina, hybrid
+entropy          = .false.  # Entropy fix for the Roe solver
+shockDetect      = .false.  # Shock Detect for numerical stability
+use_hybridOrder  = .true.   # Enforce Riemann density jump
+
+# Hydro boundary conditions:
+xl_boundary_type = "axisymmetric"
+xr_boundary_type = "outflow"
+
+# Hydro boundary conditions:
+yl_boundary_type = "outflow"
+yr_boundary_type = "outflow"
+
+enablemaskedgcfill = .TRUE.
+
+##########################
+#                        #
+#     EOS PARAMETERS     #
+#                        #
+##########################
+eosModeInit      = "dens_temp_gather"
+smallt           = 1.0
+smallx           = 1.0e-99
+eos_useLogTables = .false.
+smlrho = 1.6e-11
+
+############################
+#                          #
+#     MHD PARAMETERS       #
+#                          #
+############################
+
+use_Biermann = .true.
+use_Biermann3T = .false.
+hy_biermannSource = .true.
+
+conserveAngField = .true.
+
+flux_correct = .true.
+
+#	DivB control switch
+killdivb	= .true.
+
+##############################
+#                            #
+#     INITIAL CONDITIONS     #
+#                            #
+##############################
+
+eos_singleSpeciesA = 1.0
+eos_singleSpeciesZ = 1.0
+
+###########################
+#                         #
+#     TIME PARAMETERS     #
+#                         #
+###########################
+tstep_change_factor = 1.10
+cfl            = 0.1
+dt_diff_factor = 1.0e+100 # Disable diffusion dt
+rt_dtFactor    = 0.02
+hx_dtFactor    = 1.0e+100
+tmax           = 9.307036721950047e-05
+dtmin          = 1.0e-16
+dtinit         = 1.0e-20
+dtmax          = 1.0e-9
+nend           = 15
+
+
+###########################
+#                         #
+#     MESH PARAMETERS     #
+#                         #
+###########################
+geometry = "cylindrical"
+
+# Domain size:
+xmin = 0.0
+xmax = 0.1
+
+ymin = 0.0
+ymax = 0.3
+
+
+# Total number of blocks:
+nblockx = 3
+nblocky = 9
+
+lrefine_max = 1
+lrefine_min = 1
+refine_var_1 = "dens"
+refine_var_2 = "tele"

@@ -1,0 +1,1485 @@
+
+diagnostics/ThomsonScattering
+    useThomsonScattering [BOOLEAN] CONSTANT [FALSE]
+        flag indicating whether to use the ThomsonScattering unit
+
+diagnostics/ThomsonScattering/ThomsonScatteringMain/NoRayTracing
+    threadThomsonScBlockList [BOOLEAN] [true]
+        Use threading for Thomson scattering outer loop?
+    threadThomsonScWithinBlock [BOOLEAN] [true]
+        Use threading for Thomson scattering inner loop?
+    thsc_3Din2D [BOOLEAN] [false]
+        Use the 3D rays in a 2D cylindrical grid ray tracing?
+    thsc_beamDetector_1 [INTEGER] [-HUGE(1)]
+        Valid Values: Unconstrained
+        The detector associated with probe beam 1
+    thsc_beamDetector_2 [INTEGER] [-HUGE(1)]
+        Valid Values: Unconstrained
+        The detector associated with probe beam 2
+    thsc_beamDetector_3 [INTEGER] [-HUGE(1)]
+        Valid Values: Unconstrained
+        The detector associated with probe beam 3
+    thsc_beamDetector_4 [INTEGER] [-HUGE(1)]
+        Valid Values: Unconstrained
+        The detector associated with probe beam 4
+    thsc_beamDetector_5 [INTEGER] [-HUGE(1)]
+        Valid Values: Unconstrained
+        The detector associated with probe beam 5
+    thsc_beamDetector_6 [INTEGER] [-HUGE(1)]
+        Valid Values: Unconstrained
+        The detector associated with probe beam 6
+    thsc_beamDphi_1 [REAL] [40.64]
+        Valid Values: -45.0 to 90.0
+        Angle (deg) of linear polarization wrt scattering plane for beam 1
+    thsc_beamDphi_2 [REAL] [40.64]
+        Valid Values: -45.0 to 90.0
+        Angle (deg) of linear polarization wrt scattering plane for beam 2
+    thsc_beamDphi_3 [REAL] [40.64]
+        Valid Values: -45.0 to 90.0
+        Angle (deg) of linear polarization wrt scattering plane for beam 3
+    thsc_beamDphi_4 [REAL] [40.64]
+        Valid Values: -45.0 to 90.0
+        Angle (deg) of linear polarization wrt scattering plane for beam 4
+    thsc_beamDphi_5 [REAL] [40.64]
+        Valid Values: -45.0 to 90.0
+        Angle (deg) of linear polarization wrt scattering plane for beam 5
+    thsc_beamDphi_6 [REAL] [40.64]
+        Valid Values: -45.0 to 90.0
+        Angle (deg) of linear polarization wrt scattering plane for beam 6
+    thsc_beamLensX_1 [REAL] [-HUGE(1.0)]
+        Valid Values: Unconstrained
+        The x coordinate of the lens center for beam 1
+    thsc_beamLensX_2 [REAL] [-HUGE(1.0)]
+        Valid Values: Unconstrained
+        The x coordinate of the lens center for beam 2
+    thsc_beamLensX_3 [REAL] [-HUGE(1.0)]
+        Valid Values: Unconstrained
+        The x coordinate of the lens center for beam 3
+    thsc_beamLensX_4 [REAL] [-HUGE(1.0)]
+        Valid Values: Unconstrained
+        The x coordinate of the lens center for beam 4
+    thsc_beamLensX_5 [REAL] [-HUGE(1.0)]
+        Valid Values: Unconstrained
+        The x coordinate of the lens center for beam 5
+    thsc_beamLensX_6 [REAL] [-HUGE(1.0)]
+        Valid Values: Unconstrained
+        The x coordinate of the lens center for beam 6
+    thsc_beamLensY_1 [REAL] [-HUGE(1.0)]
+        Valid Values: Unconstrained
+        The y coordinate of the lens center for beam 1
+    thsc_beamLensY_2 [REAL] [-HUGE(1.0)]
+        Valid Values: Unconstrained
+        The y coordinate of the lens center for beam 2
+    thsc_beamLensY_3 [REAL] [-HUGE(1.0)]
+        Valid Values: Unconstrained
+        The y coordinate of the lens center for beam 3
+    thsc_beamLensY_4 [REAL] [-HUGE(1.0)]
+        Valid Values: Unconstrained
+        The y coordinate of the lens center for beam 4
+    thsc_beamLensY_5 [REAL] [-HUGE(1.0)]
+        Valid Values: Unconstrained
+        The y coordinate of the lens center for beam 5
+    thsc_beamLensY_6 [REAL] [-HUGE(1.0)]
+        Valid Values: Unconstrained
+        The y coordinate of the lens center for beam 6
+    thsc_beamLensZ_1 [REAL] [-HUGE(1.0)]
+        Valid Values: Unconstrained
+        The z coordinate of the lens center for beam 1
+    thsc_beamLensZ_2 [REAL] [-HUGE(1.0)]
+        Valid Values: Unconstrained
+        The z coordinate of the lens center for beam 2
+    thsc_beamLensZ_3 [REAL] [-HUGE(1.0)]
+        Valid Values: Unconstrained
+        The z coordinate of the lens center for beam 3
+    thsc_beamLensZ_4 [REAL] [-HUGE(1.0)]
+        Valid Values: Unconstrained
+        The z coordinate of the lens center for beam 4
+    thsc_beamLensZ_5 [REAL] [-HUGE(1.0)]
+        Valid Values: Unconstrained
+        The z coordinate of the lens center for beam 5
+    thsc_beamLensZ_6 [REAL] [-HUGE(1.0)]
+        Valid Values: Unconstrained
+        The z coordinate of the lens center for beam 6
+    thsc_beamPowerMeasureDist1_1 [REAL] [-HUGE(1.0)]
+        Valid Values: Unconstrained
+        Lower distance (before target) for measuring power of beam 1
+    thsc_beamPowerMeasureDist1_2 [REAL] [-HUGE(1.0)]
+        Valid Values: Unconstrained
+        Lower distance (before target) for measuring power of beam 2
+    thsc_beamPowerMeasureDist1_3 [REAL] [-HUGE(1.0)]
+        Valid Values: Unconstrained
+        Lower distance (before target) for measuring power of beam 3
+    thsc_beamPowerMeasureDist1_4 [REAL] [-HUGE(1.0)]
+        Valid Values: Unconstrained
+        Lower distance (before target) for measuring power of beam 4
+    thsc_beamPowerMeasureDist1_5 [REAL] [-HUGE(1.0)]
+        Valid Values: Unconstrained
+        Lower distance (before target) for measuring power of beam 5
+    thsc_beamPowerMeasureDist1_6 [REAL] [-HUGE(1.0)]
+        Valid Values: Unconstrained
+        Lower distance (before target) for measuring power of beam 6
+    thsc_beamPowerMeasureDist2_1 [REAL] [HUGE(1.0)]
+        Valid Values: Unconstrained
+        Upper distance (behind target) for measuring power of beam 1
+    thsc_beamPowerMeasureDist2_2 [REAL] [HUGE(1.0)]
+        Valid Values: Unconstrained
+        Upper distance (behind target) for measuring power of beam 2
+    thsc_beamPowerMeasureDist2_3 [REAL] [HUGE(1.0)]
+        Valid Values: Unconstrained
+        Upper distance (behind target) for measuring power of beam 3
+    thsc_beamPowerMeasureDist2_4 [REAL] [HUGE(1.0)]
+        Valid Values: Unconstrained
+        Upper distance (behind target) for measuring power of beam 4
+    thsc_beamPowerMeasureDist2_5 [REAL] [HUGE(1.0)]
+        Valid Values: Unconstrained
+        Upper distance (behind target) for measuring power of beam 5
+    thsc_beamPowerMeasureDist2_6 [REAL] [HUGE(1.0)]
+        Valid Values: Unconstrained
+        Upper distance (behind target) for measuring power of beam 6
+    thsc_beamTargetX_1 [REAL] [-HUGE(1.0)]
+        Valid Values: Unconstrained
+        The x coordinate of the target (direction) for beam 1
+    thsc_beamTargetX_2 [REAL] [-HUGE(1.0)]
+        Valid Values: Unconstrained
+        The x coordinate of the target (direction) for beam 2
+    thsc_beamTargetX_3 [REAL] [-HUGE(1.0)]
+        Valid Values: Unconstrained
+        The x coordinate of the target (direction) for beam 3
+    thsc_beamTargetX_4 [REAL] [-HUGE(1.0)]
+        Valid Values: Unconstrained
+        The x coordinate of the target (direction) for beam 4
+    thsc_beamTargetX_5 [REAL] [-HUGE(1.0)]
+        Valid Values: Unconstrained
+        The x coordinate of the target (direction) for beam 5
+    thsc_beamTargetX_6 [REAL] [-HUGE(1.0)]
+        Valid Values: Unconstrained
+        The x coordinate of the target (direction) for beam 6
+    thsc_beamTargetY_1 [REAL] [-HUGE(1.0)]
+        Valid Values: Unconstrained
+        The y coordinate of the target (direction) for beam 1
+    thsc_beamTargetY_2 [REAL] [-HUGE(1.0)]
+        Valid Values: Unconstrained
+        The y coordinate of the target (direction) for beam 2
+    thsc_beamTargetY_3 [REAL] [-HUGE(1.0)]
+        Valid Values: Unconstrained
+        The y coordinate of the target (direction) for beam 3
+    thsc_beamTargetY_4 [REAL] [-HUGE(1.0)]
+        Valid Values: Unconstrained
+        The y coordinate of the target (direction) for beam 4
+    thsc_beamTargetY_5 [REAL] [-HUGE(1.0)]
+        Valid Values: Unconstrained
+        The y coordinate of the target (direction) for beam 5
+    thsc_beamTargetY_6 [REAL] [-HUGE(1.0)]
+        Valid Values: Unconstrained
+        The y coordinate of the target (direction) for beam 6
+    thsc_beamTargetZ_1 [REAL] [-HUGE(1.0)]
+        Valid Values: Unconstrained
+        The z coordinate of the target (direction) for beam 1
+    thsc_beamTargetZ_2 [REAL] [-HUGE(1.0)]
+        Valid Values: Unconstrained
+        The z coordinate of the target (direction) for beam 2
+    thsc_beamTargetZ_3 [REAL] [-HUGE(1.0)]
+        Valid Values: Unconstrained
+        The z coordinate of the target (direction) for beam 3
+    thsc_beamTargetZ_4 [REAL] [-HUGE(1.0)]
+        Valid Values: Unconstrained
+        The z coordinate of the target (direction) for beam 4
+    thsc_beamTargetZ_5 [REAL] [-HUGE(1.0)]
+        Valid Values: Unconstrained
+        The z coordinate of the target (direction) for beam 5
+    thsc_beamTargetZ_6 [REAL] [-HUGE(1.0)]
+        Valid Values: Unconstrained
+        The z coordinate of the target (direction) for beam 6
+    thsc_computeSpectra [BOOLEAN] [true]
+        Whether to compute (and write) scattered light spectra
+    thsc_crossSectionFunctionType_1 [STRING] [" "]
+        Valid Values: Unconstrained
+        Function type which sets the irradiance pattern for beam 1
+    thsc_crossSectionFunctionType_2 [STRING] [" "]
+        Valid Values: Unconstrained
+        Function type which sets the irradiance pattern for beam 2
+    thsc_crossSectionFunctionType_3 [STRING] [" "]
+        Valid Values: Unconstrained
+        Function type which sets the irradiance pattern for beam 3
+    thsc_crossSectionFunctionType_4 [STRING] [" "]
+        Valid Values: Unconstrained
+        Function type which sets the irradiance pattern for beam 4
+    thsc_crossSectionFunctionType_5 [STRING] [" "]
+        Valid Values: Unconstrained
+        Function type which sets the irradiance pattern for beam 5
+    thsc_crossSectionFunctionType_6 [STRING] [" "]
+        Valid Values: Unconstrained
+        Function type which sets the irradiance pattern for beam 6
+    thsc_dOmegaOfDetector_1 [REAL] [-HUGE(1.0)]
+        Valid Values: Unconstrained
+        Solid angle (as seen from scattering region) covered by detector 1
+    thsc_detectedRayBucketSize [INTEGER] [100000]
+        Valid Values: Unconstrained
+        Bucket size for flushing out detected rays to disk.
+    thsc_detectedRayDiagnostics [BOOLEAN] [false]
+        If true, calculates/records extra diagnostic values for the detected
+        rays.
+    thsc_detectorApertureAngle_1 [REAL] [-HUGE(1.0)]
+        Valid Values: Unconstrained
+        Aperture angle (conical opening, in degrees) of detector 1
+    thsc_detectorCenterX_1 [REAL] [-HUGE(1.0)]
+        Valid Values: Unconstrained
+        The x coordinate of the spectral detector center 1
+    thsc_detectorCenterY_1 [REAL] [-HUGE(1.0)]
+        Valid Values: Unconstrained
+        The y coordinate of the spectral detector center 1
+    thsc_detectorCenterZ_1 [REAL] [-HUGE(1.0)]
+        Valid Values: Unconstrained
+        The z coordinate of the spectral detector center 1
+    thsc_detectorDGwriteFormat [STRING] ["es15.5"]
+        Valid Values: Unconstrained
+        Format string for writing out diagnostic variables to detector file(s)
+    thsc_detectorFileAllowOverwrite [BOOLEAN] [false]
+        If false, attempts to rewrite an existing detector file cause an error
+    thsc_detectorFileIntervalStep [INTEGER] [0]
+        Valid Values: Unconstrained
+        minimum number of time steps between detector file writes
+    thsc_detectorFileIntervalTime [REAL] [0.0]
+        Valid Values: 0.0 to INFTY
+        minimum time interval between detector file writes
+    thsc_detectorFileNameTimeStamp [BOOLEAN] [true]
+        If true, a time stamp is added to each detector file name
+    thsc_detectorTargetRadius_1 [REAL] [-HUGE(1.0)]
+        Valid Values: Unconstrained
+        Radius of target area for detector 1
+    thsc_detectorTargetX_1 [REAL] [-HUGE(1.0)]
+        Valid Values: Unconstrained
+        The x coordinate of the spectral detector target location 1
+    thsc_detectorTargetY_1 [REAL] [-HUGE(1.0)]
+        Valid Values: Unconstrained
+        The y coordinate of the spectral detector target location 1
+    thsc_detectorTargetZ_1 [REAL] [-HUGE(1.0)]
+        Valid Values: Unconstrained
+        The z coordinate of the spectral detector target location 1
+    thsc_detectorWriteAnglesInDeg [BOOLEAN] [false]
+        If true, write out angles in degrees, otherwise use radians
+    thsc_detectorWriteTempInKeV [BOOLEAN] [false]
+        If true, write out electron and ion temperatures in keV, otherwise use
+        kelvin
+    thsc_detectorXYwriteFormat [STRING] ["es20.10"]
+        Valid Values: Unconstrained
+        Format string for writing out the first items to detector file(s)
+    thsc_gaussianCenterMajor_1 [REAL] [0.0]
+        Valid Values: Unconstrained
+        The gaussian center location along the major semiaxis for beam 1
+    thsc_gaussianCenterMajor_2 [REAL] [0.0]
+        Valid Values: Unconstrained
+        The gaussian center location along the major semiaxis for beam 2
+    thsc_gaussianCenterMajor_3 [REAL] [0.0]
+        Valid Values: Unconstrained
+        The gaussian center location along the major semiaxis for beam 3
+    thsc_gaussianCenterMajor_4 [REAL] [0.0]
+        Valid Values: Unconstrained
+        The gaussian center location along the major semiaxis for beam 4
+    thsc_gaussianCenterMajor_5 [REAL] [0.0]
+        Valid Values: Unconstrained
+        The gaussian center location along the major semiaxis for beam 5
+    thsc_gaussianCenterMajor_6 [REAL] [0.0]
+        Valid Values: Unconstrained
+        The gaussian center location along the major semiaxis for beam 6
+    thsc_gaussianCenterMinor_1 [REAL] [0.0]
+        Valid Values: Unconstrained
+        The gaussian center location along the minor semiaxis for beam 1
+    thsc_gaussianCenterMinor_2 [REAL] [0.0]
+        Valid Values: Unconstrained
+        The gaussian center location along the minor semiaxis for beam 2
+    thsc_gaussianCenterMinor_3 [REAL] [0.0]
+        Valid Values: Unconstrained
+        The gaussian center location along the minor semiaxis for beam 3
+    thsc_gaussianCenterMinor_4 [REAL] [0.0]
+        Valid Values: Unconstrained
+        The gaussian center location along the minor semiaxis for beam 4
+    thsc_gaussianCenterMinor_5 [REAL] [0.0]
+        Valid Values: Unconstrained
+        The gaussian center location along the minor semiaxis for beam 5
+    thsc_gaussianCenterMinor_6 [REAL] [0.0]
+        Valid Values: Unconstrained
+        The gaussian center location along the minor semiaxis for beam 6
+    thsc_gaussianExponent_1 [REAL] [-HUGE(1.0)]
+        Valid Values: Unconstrained
+        The gaussian exponent for beam 1
+    thsc_gaussianExponent_2 [REAL] [-HUGE(1.0)]
+        Valid Values: Unconstrained
+        The gaussian exponent for beam 2
+    thsc_gaussianExponent_3 [REAL] [-HUGE(1.0)]
+        Valid Values: Unconstrained
+        The gaussian exponent for beam 3
+    thsc_gaussianExponent_4 [REAL] [-HUGE(1.0)]
+        Valid Values: Unconstrained
+        The gaussian exponent for beam 4
+    thsc_gaussianExponent_5 [REAL] [-HUGE(1.0)]
+        Valid Values: Unconstrained
+        The gaussian exponent for beam 5
+    thsc_gaussianExponent_6 [REAL] [-HUGE(1.0)]
+        Valid Values: Unconstrained
+        The gaussian exponent for beam 6
+    thsc_gaussianRadiusMajor_1 [REAL] [-HUGE(1.0)]
+        Valid Values: Unconstrained
+        The gaussian e-folding length along the major semiaxis for beam 1
+    thsc_gaussianRadiusMajor_2 [REAL] [-HUGE(1.0)]
+        Valid Values: Unconstrained
+        The gaussian e-folding length along the major semiaxis for beam 2
+    thsc_gaussianRadiusMajor_3 [REAL] [-HUGE(1.0)]
+        Valid Values: Unconstrained
+        The gaussian e-folding length along the major semiaxis for beam 3
+    thsc_gaussianRadiusMajor_4 [REAL] [-HUGE(1.0)]
+        Valid Values: Unconstrained
+        The gaussian e-folding length along the major semiaxis for beam 4
+    thsc_gaussianRadiusMajor_5 [REAL] [-HUGE(1.0)]
+        Valid Values: Unconstrained
+        The gaussian e-folding length along the major semiaxis for beam 5
+    thsc_gaussianRadiusMajor_6 [REAL] [-HUGE(1.0)]
+        Valid Values: Unconstrained
+        The gaussian e-folding length along the major semiaxis for beam 6
+    thsc_gaussianRadiusMinor_1 [REAL] [-HUGE(1.0)]
+        Valid Values: Unconstrained
+        The gaussian e-folding length along the minor semiaxis for beam 1
+    thsc_gaussianRadiusMinor_2 [REAL] [-HUGE(1.0)]
+        Valid Values: Unconstrained
+        The gaussian e-folding length along the minor semiaxis for beam 2
+    thsc_gaussianRadiusMinor_3 [REAL] [-HUGE(1.0)]
+        Valid Values: Unconstrained
+        The gaussian e-folding length along the minor semiaxis for beam 3
+    thsc_gaussianRadiusMinor_4 [REAL] [-HUGE(1.0)]
+        Valid Values: Unconstrained
+        The gaussian e-folding length along the minor semiaxis for beam 4
+    thsc_gaussianRadiusMinor_5 [REAL] [-HUGE(1.0)]
+        Valid Values: Unconstrained
+        The gaussian e-folding length along the minor semiaxis for beam 5
+    thsc_gaussianRadiusMinor_6 [REAL] [-HUGE(1.0)]
+        Valid Values: Unconstrained
+        The gaussian e-folding length along the minor semiaxis for beam 6
+    thsc_gridType_1 [STRING] [" "]
+        Valid Values: Unconstrained
+        The type of shape for beam 1
+    thsc_gridType_2 [STRING] [" "]
+        Valid Values: Unconstrained
+        The type of shape for beam 2
+    thsc_gridType_3 [STRING] [" "]
+        Valid Values: Unconstrained
+        The type of shape for beam 3
+    thsc_gridType_4 [STRING] [" "]
+        Valid Values: Unconstrained
+        The type of shape for beam 4
+    thsc_gridType_5 [STRING] [" "]
+        Valid Values: Unconstrained
+        The type of shape for beam 5
+    thsc_gridType_6 [STRING] [" "]
+        Valid Values: Unconstrained
+        The type of shape for beam 6
+    thsc_ignoreElectricalField [BOOLEAN] [true]
+        If true, the effect of the electrical field is ignored (default).
+    thsc_lensSemiAxisMajor_1 [REAL] [-HUGE(1.0)]
+        Valid Values: Unconstrained
+        Lens major elliptical semiaxis length for beam 1
+    thsc_lensSemiAxisMajor_2 [REAL] [-HUGE(1.0)]
+        Valid Values: Unconstrained
+        Lens major elliptical semiaxis length for beam 2
+    thsc_lensSemiAxisMajor_3 [REAL] [-HUGE(1.0)]
+        Valid Values: Unconstrained
+        Lens major elliptical semiaxis length for beam 3
+    thsc_lensSemiAxisMajor_4 [REAL] [-HUGE(1.0)]
+        Valid Values: Unconstrained
+        Lens major elliptical semiaxis length for beam 4
+    thsc_lensSemiAxisMajor_5 [REAL] [-HUGE(1.0)]
+        Valid Values: Unconstrained
+        Lens major elliptical semiaxis length for beam 5
+    thsc_lensSemiAxisMajor_6 [REAL] [-HUGE(1.0)]
+        Valid Values: Unconstrained
+        Lens major elliptical semiaxis length for beam 6
+    thsc_logLevel [INTEGER] [700]
+        Valid Values: 0 to INFTY
+        controls the level of logging for some conditions. See
+        ThomsonScattering.h for relevant THSC_LOGLEVEL_* definitions. Not yet
+        used.
+    thsc_maxRayCount [INTEGER] [100000]
+        Valid Values: Unconstrained
+        Maximum number of rays per processor
+    thsc_nSubZonesI [INTEGER] [1]
+        Valid Values: 1 to INFTY
+        Number of sub-zone intervals in the X direction for Thomson scattering
+    thsc_nSubZonesJ [INTEGER] [1]
+        Valid Values: 1 to INFTY
+        Number of sub-zone intervals in the Y direction for Thomson scattering
+    thsc_nSubZonesK [INTEGER] [1]
+        Valid Values: 1 to INFTY
+        Number of sub-zone intervals in the Z direction for Thomson scattering
+    thsc_numberOfBeams [INTEGER] [-1]
+        Valid Values: Unconstrained
+        Total number of probe beams
+    thsc_numberOfDetectors [INTEGER] [-1]
+        Valid Values: Unconstrained
+        Total number of Thomson scattering detectors
+    thsc_numberOfPulses [INTEGER] [-1]
+        Valid Values: Unconstrained
+        Total number of probe laser pulses
+    thsc_numberOfSections_1 [INTEGER] [-1]
+        Valid Values: Unconstrained
+        The number of time/power pairs (sections) for probe laser pulse 1
+    thsc_numberOfSections_2 [INTEGER] [-1]
+        Valid Values: Unconstrained
+        The number of time/power pairs (sections) for probe laser pulse 2
+    thsc_numberOfSections_3 [INTEGER] [-1]
+        Valid Values: Unconstrained
+        The number of time/power pairs (sections) for probe laser pulse 3
+    thsc_numberOfSections_4 [INTEGER] [-1]
+        Valid Values: Unconstrained
+        The number of time/power pairs (sections) for probe laser pulse 4
+    thsc_numberOfSections_5 [INTEGER] [-1]
+        Valid Values: Unconstrained
+        The number of time/power pairs (sections) for probe laser pulse 5
+    thsc_power_1_1 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The power (W) for probe laser pulse 1 section 1
+    thsc_power_1_10 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The power (W) for probe laser pulse 1 section 10
+    thsc_power_1_11 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The power (W) for probe laser pulse 1 section 11
+    thsc_power_1_12 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The power (W) for probe laser pulse 1 section 12
+    thsc_power_1_13 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The power (W) for probe laser pulse 1 section 13
+    thsc_power_1_14 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The power (W) for probe laser pulse 1 section 14
+    thsc_power_1_15 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The power (W) for probe laser pulse 1 section 15
+    thsc_power_1_16 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The power (W) for probe laser pulse 1 section 16
+    thsc_power_1_17 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The power (W) for probe laser pulse 1 section 17
+    thsc_power_1_18 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The power (W) for probe laser pulse 1 section 18
+    thsc_power_1_19 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The power (W) for probe laser pulse 1 section 19
+    thsc_power_1_2 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The power (W) for probe laser pulse 1 section 2
+    thsc_power_1_20 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The power (W) for probe laser pulse 1 section 20
+    thsc_power_1_3 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The power (W) for probe laser pulse 1 section 3
+    thsc_power_1_4 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The power (W) for probe laser pulse 1 section 4
+    thsc_power_1_5 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The power (W) for probe laser pulse 1 section 5
+    thsc_power_1_6 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The power (W) for probe laser pulse 1 section 6
+    thsc_power_1_7 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The power (W) for probe laser pulse 1 section 7
+    thsc_power_1_8 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The power (W) for probe laser pulse 1 section 8
+    thsc_power_1_9 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The power (W) for probe laser pulse 1 section 9
+    thsc_power_2_1 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The power (W) for probe laser pulse 2 section 1
+    thsc_power_2_10 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The power (W) for probe laser pulse 2 section 10
+    thsc_power_2_11 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The power (W) for probe laser pulse 2 section 11
+    thsc_power_2_12 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The power (W) for probe laser pulse 2 section 12
+    thsc_power_2_13 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The power (W) for probe laser pulse 2 section 13
+    thsc_power_2_14 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The power (W) for probe laser pulse 2 section 14
+    thsc_power_2_15 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The power (W) for probe laser pulse 2 section 15
+    thsc_power_2_16 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The power (W) for probe laser pulse 2 section 16
+    thsc_power_2_17 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The power (W) for probe laser pulse 2 section 17
+    thsc_power_2_18 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The power (W) for probe laser pulse 2 section 18
+    thsc_power_2_19 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The power (W) for probe laser pulse 2 section 19
+    thsc_power_2_2 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The power (W) for probe laser pulse 2 section 2
+    thsc_power_2_20 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The power (W) for probe laser pulse 2 section 20
+    thsc_power_2_3 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The power (W) for probe laser pulse 2 section 3
+    thsc_power_2_4 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The power (W) for probe laser pulse 2 section 4
+    thsc_power_2_5 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The power (W) for probe laser pulse 2 section 5
+    thsc_power_2_6 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The power (W) for probe laser pulse 2 section 6
+    thsc_power_2_7 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The power (W) for probe laser pulse 2 section 7
+    thsc_power_2_8 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The power (W) for probe laser pulse 2 section 8
+    thsc_power_2_9 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The power (W) for probe laser pulse 2 section 9
+    thsc_power_3_1 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The power (W) for probe laser pulse 3 section 1
+    thsc_power_3_10 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The power (W) for probe laser pulse 3 section 10
+    thsc_power_3_11 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The power (W) for probe laser pulse 3 section 11
+    thsc_power_3_12 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The power (W) for probe laser pulse 3 section 12
+    thsc_power_3_13 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The power (W) for probe laser pulse 3 section 13
+    thsc_power_3_14 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The power (W) for probe laser pulse 3 section 14
+    thsc_power_3_15 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The power (W) for probe laser pulse 3 section 15
+    thsc_power_3_16 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The power (W) for probe laser pulse 3 section 16
+    thsc_power_3_17 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The power (W) for probe laser pulse 3 section 17
+    thsc_power_3_18 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The power (W) for probe laser pulse 3 section 18
+    thsc_power_3_19 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The power (W) for probe laser pulse 3 section 19
+    thsc_power_3_2 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The power (W) for probe laser pulse 3 section 2
+    thsc_power_3_20 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The power (W) for probe laser pulse 3 section 20
+    thsc_power_3_3 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The power (W) for probe laser pulse 3 section 3
+    thsc_power_3_4 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The power (W) for probe laser pulse 3 section 4
+    thsc_power_3_5 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The power (W) for probe laser pulse 3 section 5
+    thsc_power_3_6 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The power (W) for probe laser pulse 3 section 6
+    thsc_power_3_7 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The power (W) for probe laser pulse 3 section 7
+    thsc_power_3_8 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The power (W) for probe laser pulse 3 section 8
+    thsc_power_3_9 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The power (W) for probe laser pulse 3 section 9
+    thsc_power_4_1 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The power (W) for probe laser pulse 4 section 1
+    thsc_power_4_10 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The power (W) for probe laser pulse 4 section 10
+    thsc_power_4_11 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The power (W) for probe laser pulse 4 section 11
+    thsc_power_4_12 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The power (W) for probe laser pulse 4 section 12
+    thsc_power_4_13 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The power (W) for probe laser pulse 4 section 13
+    thsc_power_4_14 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The power (W) for probe laser pulse 4 section 14
+    thsc_power_4_15 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The power (W) for probe laser pulse 4 section 15
+    thsc_power_4_16 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The power (W) for probe laser pulse 4 section 16
+    thsc_power_4_17 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The power (W) for probe laser pulse 4 section 17
+    thsc_power_4_18 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The power (W) for probe laser pulse 4 section 18
+    thsc_power_4_19 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The power (W) for probe laser pulse 4 section 19
+    thsc_power_4_2 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The power (W) for probe laser pulse 4 section 2
+    thsc_power_4_20 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The power (W) for probe laser pulse 4 section 20
+    thsc_power_4_3 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The power (W) for probe laser pulse 4 section 3
+    thsc_power_4_4 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The power (W) for probe laser pulse 4 section 4
+    thsc_power_4_5 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The power (W) for probe laser pulse 4 section 5
+    thsc_power_4_6 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The power (W) for probe laser pulse 4 section 6
+    thsc_power_4_7 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The power (W) for probe laser pulse 4 section 7
+    thsc_power_4_8 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The power (W) for probe laser pulse 4 section 8
+    thsc_power_4_9 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The power (W) for probe laser pulse 4 section 9
+    thsc_power_5_1 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The power (W) for probe laser pulse 5 section 1
+    thsc_power_5_10 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The power (W) for probe laser pulse 5 section 10
+    thsc_power_5_11 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The power (W) for probe laser pulse 5 section 11
+    thsc_power_5_12 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The power (W) for probe laser pulse 5 section 12
+    thsc_power_5_13 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The power (W) for probe laser pulse 5 section 13
+    thsc_power_5_14 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The power (W) for probe laser pulse 5 section 14
+    thsc_power_5_15 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The power (W) for probe laser pulse 5 section 15
+    thsc_power_5_16 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The power (W) for probe laser pulse 5 section 16
+    thsc_power_5_17 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The power (W) for probe laser pulse 5 section 17
+    thsc_power_5_18 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The power (W) for probe laser pulse 5 section 18
+    thsc_power_5_19 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The power (W) for probe laser pulse 5 section 19
+    thsc_power_5_2 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The power (W) for probe laser pulse 5 section 2
+    thsc_power_5_20 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The power (W) for probe laser pulse 5 section 20
+    thsc_power_5_3 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The power (W) for probe laser pulse 5 section 3
+    thsc_power_5_4 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The power (W) for probe laser pulse 5 section 4
+    thsc_power_5_5 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The power (W) for probe laser pulse 5 section 5
+    thsc_power_5_6 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The power (W) for probe laser pulse 5 section 6
+    thsc_power_5_7 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The power (W) for probe laser pulse 5 section 7
+    thsc_power_5_8 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The power (W) for probe laser pulse 5 section 8
+    thsc_power_5_9 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The power (W) for probe laser pulse 5 section 9
+    thsc_printBeams [BOOLEAN] [false]
+        Print details about each beam?
+    thsc_printDetectors [BOOLEAN] [false]
+        Print details about each detector?
+    thsc_printMain [BOOLEAN] [false]
+        Print details about the Thomson scattering run?
+    thsc_printPulses [BOOLEAN] [false]
+        Print details about each pulse?
+    thsc_pulseNumber_1 [INTEGER] [-HUGE(1)]
+        Valid Values: Unconstrained
+        The pulse number to use for probe beam 1
+    thsc_pulseNumber_2 [INTEGER] [-HUGE(1)]
+        Valid Values: Unconstrained
+        The pulse number to use for probe beam 2
+    thsc_pulseNumber_3 [INTEGER] [-HUGE(1)]
+        Valid Values: Unconstrained
+        The pulse number to use for probe beam 3
+    thsc_pulseNumber_4 [INTEGER] [-HUGE(1)]
+        Valid Values: Unconstrained
+        The pulse number to use for probe beam 4
+    thsc_pulseNumber_5 [INTEGER] [-HUGE(1)]
+        Valid Values: Unconstrained
+        The pulse number to use for probe beam 5
+    thsc_pulseNumber_6 [INTEGER] [-HUGE(1)]
+        Valid Values: Unconstrained
+        The pulse number to use for probe beam 6
+    thsc_recalculateCellData [BOOLEAN] [false]
+        If true, the Thomson scattering calculates its own cell data for each
+        block
+    thsc_semiAxisMajorTorsionAngle_1 [REAL] [-HUGE(1.0)]
+        Valid Values: Unconstrained
+        Major semiaxis/{x,y,z} axis rotation angle (in degrees) for beam 1
+    thsc_semiAxisMajorTorsionAngle_2 [REAL] [-HUGE(1.0)]
+        Valid Values: Unconstrained
+        Major semiaxis/{x,y,z} axis rotation angle (in degrees) for beam 2
+    thsc_semiAxisMajorTorsionAngle_3 [REAL] [-HUGE(1.0)]
+        Valid Values: Unconstrained
+        Major semiaxis/{x,y,z} axis rotation angle (in degrees) for beam 3
+    thsc_semiAxisMajorTorsionAngle_4 [REAL] [-HUGE(1.0)]
+        Valid Values: Unconstrained
+        Major semiaxis/{x,y,z} axis rotation angle (in degrees) for beam 4
+    thsc_semiAxisMajorTorsionAngle_5 [REAL] [-HUGE(1.0)]
+        Valid Values: Unconstrained
+        Major semiaxis/{x,y,z} axis rotation angle (in degrees) for beam 5
+    thsc_semiAxisMajorTorsionAngle_6 [REAL] [-HUGE(1.0)]
+        Valid Values: Unconstrained
+        Major semiaxis/{x,y,z} axis rotation angle (in degrees) for beam 6
+    thsc_semiAxisMajorTorsionAxis_1 [STRING] [" "]
+        Valid Values: Unconstrained
+        {x,y,z} axis to use for rotating major semiaxis for beam1
+    thsc_semiAxisMajorTorsionAxis_2 [STRING] [" "]
+        Valid Values: Unconstrained
+        {x,y,z} axis to use for rotating major semiaxis for beam2
+    thsc_semiAxisMajorTorsionAxis_3 [STRING] [" "]
+        Valid Values: Unconstrained
+        {x,y,z} axis to use for rotating major semiaxis for beam3
+    thsc_semiAxisMajorTorsionAxis_4 [STRING] [" "]
+        Valid Values: Unconstrained
+        {x,y,z} axis to use for rotating major semiaxis for beam4
+    thsc_semiAxisMajorTorsionAxis_5 [STRING] [" "]
+        Valid Values: Unconstrained
+        {x,y,z} axis to use for rotating major semiaxis for beam5
+    thsc_semiAxisMajorTorsionAxis_6 [STRING] [" "]
+        Valid Values: Unconstrained
+        {x,y,z} axis to use for rotating major semiaxis for beam6
+    thsc_spectrumFileAllowOverwrite [BOOLEAN] [false]
+        If false, attempts to rewrite an existing Thomson spectrum file cause an
+        error
+    thsc_spectrumFileIntervalStep [INTEGER] [0]
+        Valid Values: Unconstrained
+        minimum number of time steps between spectrum file writes (and
+        computations)
+    thsc_spectrumFileIntervalTime [REAL] [0.0]
+        Valid Values: 0.0 to INFTY
+        minimum time interval between spectrum file writes (and computations)
+    thsc_spectrumFileNameTimeStamp [BOOLEAN] [true]
+        If true, a time stamp is added to each Thomson spectrum file name
+    thsc_spectrumLamsMax_1 [REAL] [-HUGE(1.0)]
+        Valid Values: Unconstrained
+        Upper wavelength in nm for spectrum of detector 1
+    thsc_spectrumLamsMin_1 [REAL] [-HUGE(1.0)]
+        Valid Values: Unconstrained
+        Lower wavelength in nm for spectrum of detector 1
+    thsc_spectrumNpts_1 [INTEGER] [0]
+        Valid Values: 0 to INFTY
+        Number of wavelengths for spectrum of detector  1
+    thsc_spectrumUseRelativityTerm [BOOLEAN] [true]
+        If true, use Pogutse's factor according to Froula et al. for all spectra
+    thsc_targetSemiAxisMajor_1 [REAL] [-HUGE(1.0)]
+        Valid Values: Unconstrained
+        Target major elliptical semiaxis length for beam 1
+    thsc_targetSemiAxisMajor_2 [REAL] [-HUGE(1.0)]
+        Valid Values: Unconstrained
+        Target major elliptical semiaxis length for beam 2
+    thsc_targetSemiAxisMajor_3 [REAL] [-HUGE(1.0)]
+        Valid Values: Unconstrained
+        Target major elliptical semiaxis length for beam 3
+    thsc_targetSemiAxisMajor_4 [REAL] [-HUGE(1.0)]
+        Valid Values: Unconstrained
+        Target major elliptical semiaxis length for beam 4
+    thsc_targetSemiAxisMajor_5 [REAL] [-HUGE(1.0)]
+        Valid Values: Unconstrained
+        Target major elliptical semiaxis length for beam 5
+    thsc_targetSemiAxisMajor_6 [REAL] [-HUGE(1.0)]
+        Valid Values: Unconstrained
+        Target major elliptical semiaxis length for beam 6
+    thsc_targetSemiAxisMinor_1 [REAL] [-HUGE(1.0)]
+        Valid Values: Unconstrained
+        Target minor elliptical semiaxis length for beam 1
+    thsc_targetSemiAxisMinor_2 [REAL] [-HUGE(1.0)]
+        Valid Values: Unconstrained
+        Target minor elliptical semiaxis length for beam 2
+    thsc_targetSemiAxisMinor_3 [REAL] [-HUGE(1.0)]
+        Valid Values: Unconstrained
+        Target minor elliptical semiaxis length for beam 3
+    thsc_targetSemiAxisMinor_4 [REAL] [-HUGE(1.0)]
+        Valid Values: Unconstrained
+        Target minor elliptical semiaxis length for beam 4
+    thsc_targetSemiAxisMinor_5 [REAL] [-HUGE(1.0)]
+        Valid Values: Unconstrained
+        Target minor elliptical semiaxis length for beam 5
+    thsc_targetSemiAxisMinor_6 [REAL] [-HUGE(1.0)]
+        Valid Values: Unconstrained
+        Target minor elliptical semiaxis length for beam 6
+    thsc_time_1_1 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The time (s)  for probe laser pulse 1 section 1
+    thsc_time_1_10 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The time (s)  for probe laser pulse 1 section 10
+    thsc_time_1_11 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The time (s)  for probe laser pulse 1 section 11
+    thsc_time_1_12 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The time (s)  for probe laser pulse 1 section 12
+    thsc_time_1_13 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The time (s)  for probe laser pulse 1 section 13
+    thsc_time_1_14 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The time (s)  for probe laser pulse 1 section 14
+    thsc_time_1_15 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The time (s)  for probe laser pulse 1 section 15
+    thsc_time_1_16 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The time (s)  for probe laser pulse 1 section 16
+    thsc_time_1_17 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The time (s)  for probe laser pulse 1 section 17
+    thsc_time_1_18 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The time (s)  for probe laser pulse 1 section 18
+    thsc_time_1_19 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The time (s)  for probe laser pulse 1 section 19
+    thsc_time_1_2 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The time (s)  for probe laser pulse 1 section 2
+    thsc_time_1_20 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The time (s)  for probe laser pulse 1 section 20
+    thsc_time_1_3 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The time (s)  for probe laser pulse 1 section 3
+    thsc_time_1_4 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The time (s)  for probe laser pulse 1 section 4
+    thsc_time_1_5 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The time (s)  for probe laser pulse 1 section 5
+    thsc_time_1_6 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The time (s)  for probe laser pulse 1 section 6
+    thsc_time_1_7 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The time (s)  for probe laser pulse 1 section 7
+    thsc_time_1_8 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The time (s)  for probe laser pulse 1 section 8
+    thsc_time_1_9 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The time (s)  for probe laser pulse 1 section 9
+    thsc_time_2_1 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The time (s)  for probe laser pulse 2 section 1
+    thsc_time_2_10 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The time (s)  for probe laser pulse 2 section 10
+    thsc_time_2_11 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The time (s)  for probe laser pulse 2 section 11
+    thsc_time_2_12 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The time (s)  for probe laser pulse 2 section 12
+    thsc_time_2_13 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The time (s)  for probe laser pulse 2 section 13
+    thsc_time_2_14 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The time (s)  for probe laser pulse 2 section 14
+    thsc_time_2_15 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The time (s)  for probe laser pulse 2 section 15
+    thsc_time_2_16 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The time (s)  for probe laser pulse 2 section 16
+    thsc_time_2_17 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The time (s)  for probe laser pulse 2 section 17
+    thsc_time_2_18 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The time (s)  for probe laser pulse 2 section 18
+    thsc_time_2_19 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The time (s)  for probe laser pulse 2 section 19
+    thsc_time_2_2 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The time (s)  for probe laser pulse 2 section 2
+    thsc_time_2_20 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The time (s)  for probe laser pulse 2 section 20
+    thsc_time_2_3 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The time (s)  for probe laser pulse 2 section 3
+    thsc_time_2_4 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The time (s)  for probe laser pulse 2 section 4
+    thsc_time_2_5 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The time (s)  for probe laser pulse 2 section 5
+    thsc_time_2_6 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The time (s)  for probe laser pulse 2 section 6
+    thsc_time_2_7 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The time (s)  for probe laser pulse 2 section 7
+    thsc_time_2_8 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The time (s)  for probe laser pulse 2 section 8
+    thsc_time_2_9 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The time (s)  for probe laser pulse 2 section 9
+    thsc_time_3_1 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The time (s)  for probe laser pulse 3 section 1
+    thsc_time_3_10 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The time (s)  for probe laser pulse 3 section 10
+    thsc_time_3_11 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The time (s)  for probe laser pulse 3 section 11
+    thsc_time_3_12 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The time (s)  for probe laser pulse 3 section 12
+    thsc_time_3_13 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The time (s)  for probe laser pulse 3 section 13
+    thsc_time_3_14 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The time (s)  for probe laser pulse 3 section 14
+    thsc_time_3_15 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The time (s)  for probe laser pulse 3 section 15
+    thsc_time_3_16 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The time (s)  for probe laser pulse 3 section 16
+    thsc_time_3_17 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The time (s)  for probe laser pulse 3 section 17
+    thsc_time_3_18 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The time (s)  for probe laser pulse 3 section 18
+    thsc_time_3_19 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The time (s)  for probe laser pulse 3 section 19
+    thsc_time_3_2 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The time (s)  for probe laser pulse 3 section 2
+    thsc_time_3_20 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The time (s)  for probe laser pulse 3 section 20
+    thsc_time_3_3 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The time (s)  for probe laser pulse 3 section 3
+    thsc_time_3_4 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The time (s)  for probe laser pulse 3 section 4
+    thsc_time_3_5 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The time (s)  for probe laser pulse 3 section 5
+    thsc_time_3_6 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The time (s)  for probe laser pulse 3 section 6
+    thsc_time_3_7 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The time (s)  for probe laser pulse 3 section 7
+    thsc_time_3_8 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The time (s)  for probe laser pulse 3 section 8
+    thsc_time_3_9 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The time (s)  for probe laser pulse 3 section 9
+    thsc_time_4_1 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The time (s)  for probe laser pulse 4 section 1
+    thsc_time_4_10 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The time (s)  for probe laser pulse 4 section 10
+    thsc_time_4_11 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The time (s)  for probe laser pulse 4 section 11
+    thsc_time_4_12 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The time (s)  for probe laser pulse 4 section 12
+    thsc_time_4_13 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The time (s)  for probe laser pulse 4 section 13
+    thsc_time_4_14 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The time (s)  for probe laser pulse 4 section 14
+    thsc_time_4_15 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The time (s)  for probe laser pulse 4 section 15
+    thsc_time_4_16 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The time (s)  for probe laser pulse 4 section 16
+    thsc_time_4_17 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The time (s)  for probe laser pulse 4 section 17
+    thsc_time_4_18 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The time (s)  for probe laser pulse 4 section 18
+    thsc_time_4_19 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The time (s)  for probe laser pulse 4 section 19
+    thsc_time_4_2 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The time (s)  for probe laser pulse 4 section 2
+    thsc_time_4_20 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The time (s)  for probe laser pulse 4 section 20
+    thsc_time_4_3 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The time (s)  for probe laser pulse 4 section 3
+    thsc_time_4_4 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The time (s)  for probe laser pulse 4 section 4
+    thsc_time_4_5 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The time (s)  for probe laser pulse 4 section 5
+    thsc_time_4_6 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The time (s)  for probe laser pulse 4 section 6
+    thsc_time_4_7 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The time (s)  for probe laser pulse 4 section 7
+    thsc_time_4_8 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The time (s)  for probe laser pulse 4 section 8
+    thsc_time_4_9 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The time (s)  for probe laser pulse 4 section 9
+    thsc_time_5_1 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The time (s)  for probe laser pulse 5 section 1
+    thsc_time_5_10 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The time (s)  for probe laser pulse 5 section 10
+    thsc_time_5_11 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The time (s)  for probe laser pulse 5 section 11
+    thsc_time_5_12 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The time (s)  for probe laser pulse 5 section 12
+    thsc_time_5_13 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The time (s)  for probe laser pulse 5 section 13
+    thsc_time_5_14 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The time (s)  for probe laser pulse 5 section 14
+    thsc_time_5_15 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The time (s)  for probe laser pulse 5 section 15
+    thsc_time_5_16 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The time (s)  for probe laser pulse 5 section 16
+    thsc_time_5_17 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The time (s)  for probe laser pulse 5 section 17
+    thsc_time_5_18 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The time (s)  for probe laser pulse 5 section 18
+    thsc_time_5_19 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The time (s)  for probe laser pulse 5 section 19
+    thsc_time_5_2 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The time (s)  for probe laser pulse 5 section 2
+    thsc_time_5_20 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The time (s)  for probe laser pulse 5 section 20
+    thsc_time_5_3 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The time (s)  for probe laser pulse 5 section 3
+    thsc_time_5_4 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The time (s)  for probe laser pulse 5 section 4
+    thsc_time_5_5 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The time (s)  for probe laser pulse 5 section 5
+    thsc_time_5_6 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The time (s)  for probe laser pulse 5 section 6
+    thsc_time_5_7 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The time (s)  for probe laser pulse 5 section 7
+    thsc_time_5_8 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The time (s)  for probe laser pulse 5 section 8
+    thsc_time_5_9 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The time (s)  for probe laser pulse 5 section 9
+    thsc_wavelength_1 [REAL] [-HUGE(1.0)]
+        Valid Values: Unconstrained
+        Wave length [in microns] of probe beam 1
+    thsc_wavelength_2 [REAL] [-HUGE(1.0)]
+        Valid Values: Unconstrained
+        Wave length [in microns] of probe beam 2
+    thsc_wavelength_3 [REAL] [-HUGE(1.0)]
+        Valid Values: Unconstrained
+        Wave length [in microns] of probe beam 3
+    thsc_wavelength_4 [REAL] [-HUGE(1.0)]
+        Valid Values: Unconstrained
+        Wave length [in microns] of probe beam 4
+    thsc_wavelength_5 [REAL] [-HUGE(1.0)]
+        Valid Values: Unconstrained
+        Wave length [in microns] of probe beam 5
+    thsc_wavelength_6 [REAL] [-HUGE(1.0)]
+        Valid Values: Unconstrained
+        Wave length [in microns] of probe beam 6
+    useThomsonScattering [BOOLEAN] [true]
+        Use the unit?
+
+diagnostics/ThomsonScattering/ThomsonScatteringMain/WithRayTracing
+    threadThscRayTrace [BOOLEAN] [true]
+        Use threading when tracing the Thomson rays through each block?
+    thsc_cellTimeEnergyDeposition [BOOLEAN] [false]
+        If true, calculates cell energy deposition based only on time spent in
+        cell
+    thsc_cellWallThicknessFactor [REAL] [1.0e-06]
+        Valid Values: Unconstrained
+        Fraction of the shortest cell edge defining the cell wall thickness
+    thsc_detectorLaserBeamNumber_1 [INTEGER] [-HUGE(1)]
+        Valid Values: Unconstrained
+        The laser beam number associated with the detector 1
+    thsc_detectorLensSAMajor_1 [REAL] [-HUGE(1.0)]
+        Valid Values: Unconstrained
+        Lens major elliptical semiaxis length for detector 1
+    thsc_detectorLensX_1 [REAL] [-HUGE(1.0)]
+        Valid Values: Unconstrained
+        The x coordinate of the lens center for detector 1
+    thsc_detectorLensY_1 [REAL] [-HUGE(1.0)]
+        Valid Values: Unconstrained
+        The y coordinate of the lens center for detector 1
+    thsc_detectorLensZ_1 [REAL] [-HUGE(1.0)]
+        Valid Values: Unconstrained
+        The z coordinate of the lens center for detector 1
+    thsc_detectorNoRayDeflection_1 [BOOLEAN] [false]
+        If true, laser -> detector rays will not be deflected for detector 1
+    thsc_detectorNoRayPowerLoss_1 [BOOLEAN] [false]
+        If true, laser -> detector rays have no power loss for detector 1
+    thsc_detectorNumberOfRays_1 [INTEGER] [-HUGE(1)]
+        Valid Values: Unconstrained
+        The number of rays to be used for detector 1
+    thsc_detectorNumberOfSpecPoints_1 [INTEGER] [-HUGE(1)]
+        Valid Values: Unconstrained
+        The number of spectral points for detector 1
+    thsc_detectorSAMajorTorsAngle_1 [REAL] [-HUGE(1.0)]
+        Valid Values: Unconstrained
+        Major {x,y,z} semiaxis rotation angle (in degrees) for detector 1
+    thsc_detectorSAMajorTorsAxis_1 [STRING] [" "]
+        Valid Values: Unconstrained
+        {x,y,z} global axis to use for rotating major semiaxis for detector1
+    thsc_detectorScreenSpectralFlux_1 [BOOLEAN] [true]
+        If true, power/frequency, if false, power output for detector 1
+    thsc_detectorScreenWavelengths_1 [BOOLEAN] [true]
+        If true, wavelengths, if false, frequencies output for detector 1
+    thsc_detectorSkipTimeResolve_1 [BOOLEAN] [false]
+        If true, skip time resolve into time-tagged files for detector 1
+    thsc_detectorTargetSAMajor_1 [REAL] [-HUGE(1.0)]
+        Valid Values: Unconstrained
+        Target major elliptical semiaxis length for detector 1
+    thsc_detectorTargetSAMinor_1 [REAL] [-HUGE(1.0)]
+        Valid Values: Unconstrained
+        Target minor elliptical semiaxis length for detector 1
+    thsc_detectorTargetX_1 [REAL] [-HUGE(1.0)]
+        Valid Values: Unconstrained
+        The x coordinate of the target center for detector 1
+    thsc_detectorTargetY_1 [REAL] [-HUGE(1.0)]
+        Valid Values: Unconstrained
+        The y coordinate of the target center for detector 1
+    thsc_detectorTargetZ_1 [REAL] [-HUGE(1.0)]
+        Valid Values: Unconstrained
+        The z coordinate of the target center for detector 1
+    thsc_detectorUseRelativityTerm_1 [BOOLEAN] [false]
+        Should the 1st order v/c correction of 2 * omega / omegaI be used? 1
+    thsc_detectorWavelengthMax_1 [REAL] [-HUGE(1.0)]
+        Valid Values: Unconstrained
+        The maximum recording spectral wavelength (in nm) for detector 1
+    thsc_detectorWavelengthMin_1 [REAL] [-HUGE(1.0)]
+        Valid Values: Unconstrained
+        The minimum recording spectral wavelength (in nm) for detector 1
+    thsc_detectorWriteFormatX [STRING] ["es20.10"]
+        Valid Values: Unconstrained
+        Format string for writing out the x-axis data to detector file(s)
+    thsc_detectorWriteFormatY [STRING] ["es20.10"]
+        Valid Values: Unconstrained
+        Format string for writing out the y-axis data to detector file(s)
+    thsc_enforcePositiveNele [BOOLEAN] [true]
+        Rescale the number of electrons gradient such that it is always >= 0?
+    thsc_enforcePositiveTele [BOOLEAN] [true]
+        Rescale the electron temperature gradient such that it is always >= 0?
+    thsc_laserCrossSecFuncType_1 [STRING] [" "]
+        Valid Values: Unconstrained
+        Function type which sets the irradiance pattern for laser beam 1
+    thsc_laserGaussCenterMajor_1 [REAL] [0.0]
+        Valid Values: Unconstrained
+        The gaussian center location along the major semiaxis for laser beam 1
+    thsc_laserGaussCenterMinor_1 [REAL] [0.0]
+        Valid Values: Unconstrained
+        The gaussian center location along the minor semiaxis for laser beam 1
+    thsc_laserGaussExponent_1 [REAL] [-HUGE(1.0)]
+        Valid Values: Unconstrained
+        The gaussian exponent for laser beam 1
+    thsc_laserGaussRadiusMajor_1 [REAL] [-HUGE(1.0)]
+        Valid Values: Unconstrained
+        The gaussian e-folding length along the major semiaxis for laser beam 1
+    thsc_laserGaussRadiusMinor_1 [REAL] [-HUGE(1.0)]
+        Valid Values: Unconstrained
+        The gaussian e-folding length along the minor semiaxis for laser beam 1
+    thsc_laserLensSAMajor_1 [REAL] [-HUGE(1.0)]
+        Valid Values: Unconstrained
+        Lens major elliptical semiaxis length for laser beam 1
+    thsc_laserLensX_1 [REAL] [-HUGE(1.0)]
+        Valid Values: Unconstrained
+        The x coordinate of the lens center for laser beam 1
+    thsc_laserLensY_1 [REAL] [-HUGE(1.0)]
+        Valid Values: Unconstrained
+        The y coordinate of the lens center for laser beam 1
+    thsc_laserLensZ_1 [REAL] [-HUGE(1.0)]
+        Valid Values: Unconstrained
+        The z coordinate of the lens center for laser beam 1
+    thsc_laserNoEnergyDeposition_1 [BOOLEAN] [false]
+        If true, no energy deposition is done for laser beam 1
+    thsc_laserNumberOfRays_1 [INTEGER] [-HUGE(1)]
+        Valid Values: Unconstrained
+        The number of rays to be used for laser beam 1
+    thsc_laserPolarizationAngle_1 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        Polarization/scattering plane angle for laser beam (-ve -> unpolarized)1
+    thsc_laserPulseNumber_1 [INTEGER] [-HUGE(1)]
+        Valid Values: Unconstrained
+        The pulse number to use for laser beam 1
+    thsc_laserSAMajorTorsAngle_1 [REAL] [-HUGE(1.0)]
+        Valid Values: Unconstrained
+        Major {x,y,z} semiaxis rotation angle (in degrees) for laser beam 1
+    thsc_laserSAMajorTorsAxis_1 [STRING] [" "]
+        Valid Values: Unconstrained
+        {x,y,z} global axis to use for rotating major semiaxis for laser beam1
+    thsc_laserTargetSAMajor_1 [REAL] [-HUGE(1.0)]
+        Valid Values: Unconstrained
+        Target major elliptical semiaxis length for laser beam 1
+    thsc_laserTargetSAMinor_1 [REAL] [-HUGE(1.0)]
+        Valid Values: Unconstrained
+        Target minor elliptical semiaxis length for laser beam 1
+    thsc_laserTargetX_1 [REAL] [-HUGE(1.0)]
+        Valid Values: Unconstrained
+        The x coordinate of the target center for laser beam 1
+    thsc_laserTargetY_1 [REAL] [-HUGE(1.0)]
+        Valid Values: Unconstrained
+        The y coordinate of the target center for laser beam 1
+    thsc_laserTargetZ_1 [REAL] [-HUGE(1.0)]
+        Valid Values: Unconstrained
+        The z coordinate of the target center for laser beam 1
+    thsc_laserWavelength_1 [REAL] [-HUGE(1.0)]
+        Valid Values: Unconstrained
+        Wave length (in nm) of laser beam 1
+    thsc_maxRayCount [INTEGER] [100000]
+        Valid Values: Unconstrained
+        Maximum number of rays per processor
+    thsc_numberOfDetectors [INTEGER] [-1]
+        Valid Values: Unconstrained
+        Total number of Thomson scattering detectors
+    thsc_numberOfLaserBeams [INTEGER] [-1]
+        Valid Values: Unconstrained
+        Total number of Thomson scattering laser beams
+    thsc_numberOfPulses [INTEGER] [-1]
+        Valid Values: Unconstrained
+        Total number of Thomson scattering laser pulses
+    thsc_numberOfSections_1 [INTEGER] [-1]
+        Valid Values: Unconstrained
+        The number of time/power pairs (sections) for probe laser pulse 1
+    thsc_power_1_1 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The power (W) for Thomson laser pulse 1 section 1
+    thsc_power_1_10 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The power (W) for Thomson laser pulse 1 section 10
+    thsc_power_1_11 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The power (W) for Thomson laser pulse 1 section 11
+    thsc_power_1_12 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The power (W) for Thomson laser pulse 1 section 12
+    thsc_power_1_13 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The power (W) for Thomson laser pulse 1 section 13
+    thsc_power_1_14 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The power (W) for Thomson laser pulse 1 section 14
+    thsc_power_1_15 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The power (W) for Thomson laser pulse 1 section 15
+    thsc_power_1_16 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The power (W) for Thomson laser pulse 1 section 16
+    thsc_power_1_17 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The power (W) for Thomson laser pulse 1 section 17
+    thsc_power_1_18 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The power (W) for Thomson laser pulse 1 section 18
+    thsc_power_1_19 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The power (W) for Thomson laser pulse 1 section 19
+    thsc_power_1_2 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The power (W) for Thomson laser pulse 1 section 2
+    thsc_power_1_20 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The power (W) for Thomson laser pulse 1 section 20
+    thsc_power_1_3 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The power (W) for Thomson laser pulse 1 section 3
+    thsc_power_1_4 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The power (W) for Thomson laser pulse 1 section 4
+    thsc_power_1_5 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The power (W) for Thomson laser pulse 1 section 5
+    thsc_power_1_6 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The power (W) for Thomson laser pulse 1 section 6
+    thsc_power_1_7 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The power (W) for Thomson laser pulse 1 section 7
+    thsc_power_1_8 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The power (W) for Thomson laser pulse 1 section 8
+    thsc_power_1_9 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The power (W) for Thomson laser pulse 1 section 9
+    thsc_printDetectors [BOOLEAN] [false]
+        Print details about each detector?
+    thsc_printEnergyInfo [BOOLEAN] [true]
+        Print details about the laser energy entering/leaving the domain?
+    thsc_printLaserBeams [BOOLEAN] [false]
+        Print details about each laser beam?
+    thsc_printMain [BOOLEAN] [false]
+        Print details about the Thomson scattering run?
+    thsc_printPulses [BOOLEAN] [false]
+        Print details about each laser pulse?
+    thsc_printRays [BOOLEAN] [false]
+        Print details about each Thomson ray currently generated?
+    thsc_printSpecies [BOOLEAN] [false]
+        Print details about the species present in the current simulation?
+    thsc_rayDeterminism [BOOLEAN] [false]
+        If true, the Grid Unit will use the Sieve Algorithm to move the ray
+        particle.
+    thsc_rayZeroPower [REAL] [1.0e-06]
+        Valid Values: Unconstrained
+        Below this value (erg/s), the Thomson ray is considered to have zero
+        power
+    thsc_recalculateCellData [BOOLEAN] [false]
+        If true, the Thomson scattering calculates its own cell data for each
+        block
+    thsc_time_1_1 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The time (s)  for Thomson laser pulse 1 section 1
+    thsc_time_1_10 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The time (s)  for Thomson laser pulse 1 section 10
+    thsc_time_1_11 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The time (s)  for Thomson laser pulse 1 section 11
+    thsc_time_1_12 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The time (s)  for Thomson laser pulse 1 section 12
+    thsc_time_1_13 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The time (s)  for Thomson laser pulse 1 section 13
+    thsc_time_1_14 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The time (s)  for Thomson laser pulse 1 section 14
+    thsc_time_1_15 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The time (s)  for Thomson laser pulse 1 section 15
+    thsc_time_1_16 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The time (s)  for Thomson laser pulse 1 section 16
+    thsc_time_1_17 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The time (s)  for Thomson laser pulse 1 section 17
+    thsc_time_1_18 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The time (s)  for Thomson laser pulse 1 section 18
+    thsc_time_1_19 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The time (s)  for Thomson laser pulse 1 section 19
+    thsc_time_1_2 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The time (s)  for Thomson laser pulse 1 section 2
+    thsc_time_1_20 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The time (s)  for Thomson laser pulse 1 section 20
+    thsc_time_1_3 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The time (s)  for Thomson laser pulse 1 section 3
+    thsc_time_1_4 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The time (s)  for Thomson laser pulse 1 section 4
+    thsc_time_1_5 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The time (s)  for Thomson laser pulse 1 section 5
+    thsc_time_1_6 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The time (s)  for Thomson laser pulse 1 section 6
+    thsc_time_1_7 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The time (s)  for Thomson laser pulse 1 section 7
+    thsc_time_1_8 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The time (s)  for Thomson laser pulse 1 section 8
+    thsc_time_1_9 [REAL] [-1.0]
+        Valid Values: Unconstrained
+        The time (s)  for Thomson laser pulse 1 section 9
+    useThomsonScattering [BOOLEAN] [true]
+        Use the unit?

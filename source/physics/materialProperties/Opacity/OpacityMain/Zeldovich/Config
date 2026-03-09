@@ -1,0 +1,3 @@
+# Config file for the Opacity/OpacityMain/Zeldovich implementation
+
+CONFLICTS physics/materialProperties/Opacity/OpacityMain/Multispecies

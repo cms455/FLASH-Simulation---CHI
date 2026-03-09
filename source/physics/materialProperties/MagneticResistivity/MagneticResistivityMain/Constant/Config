@@ -1,0 +1,5 @@
+PARAMETER resistivity     REAL    0.0 # Magnetic resistivity
+
+PARAMETER res_constantParallel REAL 0.0
+PARAMETER res_constantPerpendicular REAL 0.0
+PARAMETER res_constantCross REAL 0.0

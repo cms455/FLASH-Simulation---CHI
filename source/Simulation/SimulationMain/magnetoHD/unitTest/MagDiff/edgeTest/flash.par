@@ -1,0 +1,178 @@
+#	Runtime parameters for the 2D magnetic diffusion test problem.
+#	Please also look at default.par for more runtime parameters in the object directory
+
+# ./setup -auto magnetoHD/unitTest/MagDiff -2d +cartesian +usm3t +mtmmmt species=dumy -objdir=imp_res +pm4dev -parfile=implicit_amr.par
+#
+
+# Turn off hydro
+useHydro = .false.
+updateHydroFluxes = .true.
+
+#	Specific heats ratio
+eosModeInit        = "dens_temp"
+eosMode            = "dens_ie_gather"
+eos_dumyEosType = "eos_gam"
+ms_dumyA = 1.0
+ms_dumyZ = 1.0
+gamma = 1.6667
+
+#       Grid dimensionality and geometry
+geometry	= "cartesian"
+
+
+#	Size of computational volume
+xmin		= 0.
+xmax		= 4.
+ymin		= 0.
+ymax		= 4.
+
+# Total number of blocks:
+nblockx = 1
+nblocky = 1
+
+lrefine_min = 1
+lrefine_max = 4
+lrefine_min_init = 4
+refine_var_1 = "dens"
+
+
+
+
+#	Boundary conditions
+xl_boundary_type = "reflecting"
+xr_boundary_type = "outflow"
+yl_boundary_type = "outflow"
+yr_boundary_type = "outflow"
+zl_boundary_type = "outflow"
+zr_boundary_type = "outflow"
+
+
+#	Parameters for initial model
+#	Density (g/cc), temperature (keV), and magnetic field (T)
+rhoinit		= 1.e-06
+tempinit	= 1.e-04
+bxinit		= 0.0  # hard-coded in initBlock to use B=1.
+byinit		= 10.0
+bzinit		= 0.0
+sim_gaussComp = 1
+
+
+#	Simulation (grid, time, I/O) parameters
+run_comment	= "2D magnetic diffusion problem (B=10)"
+log_file        = "2d_magdiff_B10.log"
+basenm          = "2d_magdiff_B10_"
+restart         = .false.
+#checkPointFileNumber=1
+#plotFileNumber  = 1
+nend            = 1
+
+tmax            = 10.e-2
+dr_tstepSlowStartFactor = 0.5
+dr_shortenLastStepBeforeTMax = .true.
+tstep_change_factor = 1.1		# "The initial time step dt is multiplied with this factor at every timestep,"
+cfl		= 0.5
+dtinit          = 1.0e-9
+dtmin           = 1.0e-9
+dtmax		= 5.0e-9
+
+plot_var_1	= "dens"
+plot_var_2	= "tele"
+plot_var_3	= "tion"
+plot_var_4	= "trad"
+plot_var_5	= "magx"
+plot_var_6	= "magy"
+plot_var_7	= "magz"
+plot_var_8	= "magp"
+plot_var_9	= "res1"
+plot_var_10	= "res2"
+plot_var_11	= "eint"
+plot_var_12	= "eele"
+plot_var_13	= "ener"
+plot_var_14	= "divb"
+plot_var_15	= "maga"
+
+
+checkpointFileIntervalTime = 10.e-9
+plotFileIntervalTime = 10.0e-9
+
+
+#	DivB control switch
+killdivb	= .false.
+
+#	Flux Conservation for AMR
+flux_correct    = .true.
+
+## Magnetic Diffusion
+useDiffuse = .true.
+useConductivity = .false.
+useMagneticResistivity = .true.
+resistivitySolver = "implicit"
+resistivityForm = "perpendicular"
+# resistivity = 5.e7
+res_constantPerpendicular = 5.e07
+diff_magThetaImplct = 1.
+diff_magFlMode = "fl_none"
+diff_magFlCoef = 1.0
+toffset = 1.e-09
+
+
+gr_hypreSolverType = "HYPRE_GMRES"
+gr_hypreMaxIterMag = 500
+gr_hypreRelTolMag = 1.0e-12
+gr_hypreUseMagFloor = .false.
+gr_hypreMagFloor = 0.0
+
+diff_magxXlBoundaryType = "neumann"
+diff_magxXrBoundaryType = "neumann"
+diff_magxYlBoundaryType = "neumann"
+diff_magxYrBoundaryType = "neumann"
+diff_magxZlBoundaryType = "neumann"
+diff_magxZrBoundaryType = "neumann"
+
+diff_magyXlBoundaryType = "neumann"
+diff_magyXrBoundaryType = "neumann"
+diff_magyYlBoundaryType = "neumann"
+diff_magyYrBoundaryType = "neumann"
+diff_magyZlBoundaryType = "neumann"
+diff_magyZrBoundaryType = "neumann"
+
+diff_magzXlBoundaryType = "neumann"
+diff_magzXrBoundaryType = "neumann"
+diff_magzYlBoundaryType = "neumann"
+diff_magzYrBoundaryType = "neumann"
+diff_magzZlBoundaryType = "neumann"
+diff_magzZrBoundaryType = "neumann"
+
+dt_diff_factor = 1000.e100
+useDiffuseComputeDtTherm = .false.
+useDiffuseComputeDtMagnetic = .true.
+
+sim_solnFile = analytic_impAMR.dat
+
+
+## -------------------------------------------------------------##
+##  SWITCHES SPECIFIC TO THE UNSPLIT STAGGERED MESH MHD SOLVER  ##
+#	I. INTERPOLATION SCHEME:
+order		= 2      # Interpolation order (First/Second order)
+slopeLimiter    = "mc"   # Slope limiters (minmod, mc, vanLeer, hybrid, limited)
+LimitedSlopeBeta= 1.     # Slope parameter for the "limited" slope by Toro
+charLimiting	= .true. # Characteristic limiting vs. Primitive limiting
+
+
+#	II. MAGNETIC(B) AND ELECTRIC(E) FIELDS:
+E_modification	= .false.           # High order algorithm for E-field construction
+energyFix	= .true.           # Update magnetic energy using staggered B-fields
+ForceHydroLimit	= .false.          # Pure Hydro Limit (B=0)
+prolMethod      = "injection_prol" # Prolongation method (injecton_prol, balsara_prol)
+
+
+#	III. RIEMANN SOLVERS:
+RiemannSolver = "ZERO"
+entropy         = .false.     # Entropy fix for the Roe solver
+
+
+#	IV. STRONG SHOCK HANDELING SCHEME:
+shockDetect	= .false.     # Shock Detect for numerical stability
+## -------------------------------------------------------------##
+
+

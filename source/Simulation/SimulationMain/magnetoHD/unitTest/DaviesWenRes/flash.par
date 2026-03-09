@@ -1,0 +1,12 @@
+## Simple, bare-bones flash.par for DaviesWenRes test
+#
+# setup command; ./setup -auto magnetoHD/unitTest/DaviesWenRes -1d +usm3t +mtmmmt species=dumy 
+
+run_comment = "DaviesWenRes"		# comment for run
+log_file    = "DaviesWenRes.log"	# name of log file to create
+basenm      = "DaviesWenRes_"		# base name for output files (both checkpoint and plot files)
+
+nend                           = 1
+eos_dumyEosType = "eos_gam"
+useHydro = .false.
+

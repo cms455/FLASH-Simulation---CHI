@@ -1,0 +1,8 @@
+# Config file for RayTrace unit
+DEFAULT RayTraceMain
+
+D 	useRayTrace flag indicating whether to use RayTrace unit
+PARAMETER useRayTrace BOOLEAN CONSTANT FALSE
+
+# localAPI 
+CHILDORDER localAPI

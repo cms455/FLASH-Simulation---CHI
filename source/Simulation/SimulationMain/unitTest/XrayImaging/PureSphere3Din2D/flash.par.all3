@@ -1,0 +1,147 @@
+# Runtime parameters for the X-ray imaging test.
+
+basenm         = "XItest_"
+useXrayImaging = .true.
+
+################################
+#   XRAY IMAGING PARAMETERS    #
+################################
+
+xray_3Din2D                    = .true.
+xray_maxXrayCount              = 100000
+xray_printMain                 = .true.
+xray_printDetectors            = .true.
+xray_printSpecies              = .true.
+xray_printXrays                = .false.
+xray_cellWallThicknessFactor   = 1.0e-12
+xray_screenXrayBucketSize      = 100000
+xray_detectorFileNameTimeStamp = .false.       # do not add time stamp to detector file name
+
+##################################################################
+#   XRAY IMAGING DETECTORS: 1 -> radial, 2 -> axial, 3 -> edge   #
+##################################################################
+
+xray_numberOfDetectors = 3
+
+xray_detectorAlignWRTorigin_1    = .false.
+xray_detectorCenterX_1           = 10.0              #
+xray_detectorCenterY_1           = 0.0               # place at (1,0) position -> dist to sphere = 10
+xray_detectorCenterZ_1           = 5.0               #
+xray_detectorEnergyLevelCount_1  = 1                 #
+xray_detectorEnergy_1_Level_1    = 60000.0           # Rhodium X-ray (in eV)
+xray_detectorEnergy_1_Fraction_1 = 1.0               #
+xray_detectorNormalX_1           = 1.0               #
+xray_detectorNormalY_1           = 0.0               # place detector screen normal to (1,0) position
+xray_detectorNormalZ_1           = 0.0               #
+xray_detectorOriginX_1           = -10.0             #
+xray_detectorOriginY_1           = 0.0               # place at (1,0) position -> dist to sphere = 10
+xray_detectorOriginZ_1           = 5.0               #
+xray_detectorPerpXrays_1         = .false.           #
+xray_detectorResolution_1        = 1000
+xray_detectorSideLength_1        = 25.0              #
+xray_detectorSideTiltingAngle_1  = 0.0               # no tilting of the screen
+xray_detectorSideTiltingAxis_1   = "z"               #
+xray_detectorTime2record_1       = 0.0               # immediately
+
+xray_detectorAlignWRTorigin_2    = .false.
+xray_detectorCenterX_2           = 0.0               #
+xray_detectorCenterY_2           = 0.0               # place at (0,1) position -> dist to sphere = 10
+xray_detectorCenterZ_2           = 15.0              #
+xray_detectorEnergyLevelCount_2  = 1                 #
+xray_detectorEnergy_2_Level_1    = 60000.0           # Rhodium X-ray (in eV)
+xray_detectorEnergy_2_Fraction_1 = 1.0               #
+xray_detectorNormalX_2           = 0.0               #
+xray_detectorNormalY_2           = 0.0               # place detector screen normal to (0,1) position
+xray_detectorNormalZ_2           = 1.0               #
+xray_detectorOriginX_2           = 0.0               #
+xray_detectorOriginY_2           = 0.0               # place at (0,1) position -> dist to sphere = 10
+xray_detectorOriginZ_2           = -5.0              #
+xray_detectorPerpXrays_2         = .false.           #
+xray_detectorResolution_2        = 1000
+xray_detectorSideLength_2        = 25.0              #
+xray_detectorSideTiltingAngle_2  = 0.0               # no tilting of the screen
+xray_detectorSideTiltingAxis_2   = "x"               #
+xray_detectorTime2record_2       = 0.0               # immediately
+
+xray_detectorAlignWRTorigin_3    = .false.
+xray_detectorCenterX_3           = 7.071067812       #
+xray_detectorCenterY_3           = 0.0               # place at (1,1) position -> dist to sphere = 10
+xray_detectorCenterZ_3           = 12.071067812      #
+xray_detectorEnergyLevelCount_3  = 1                 #
+xray_detectorEnergy_3_Level_1    = 60000.0           # Rhodium X-ray (in eV)
+xray_detectorEnergy_3_Fraction_1 = 1.0               #
+xray_detectorNormalX_3           = 1.0               #
+xray_detectorNormalY_3           = 0.0               # place detector screen normal to (1,1) position
+xray_detectorNormalZ_3           = 1.0               #
+xray_detectorOriginX_3           = -7.071067812      #
+xray_detectorOriginY_3           = 0.0               # place at (1,1) position -> dist to sphere = 10
+xray_detectorOriginZ_3           = -2.071067812      #
+xray_detectorPerpXrays_3         = .false.           #
+xray_detectorResolution_3        = 1000
+xray_detectorSideLength_3        = 25.0              #
+xray_detectorSideTiltingAngle_3  = 0.0               # no tilting of the screen
+xray_detectorSideTiltingAxis_3   = "z"               #
+xray_detectorTime2record_3       = 0.0               # immediately
+
+##########################
+# SIMMULATION PARAMETERS #
+##########################
+
+sim_sphereRadius         = 5.0      # cm
+sim_densitySphere        = 0.3      # g/cm^3
+sim_densityDomain        = 0.01     # g/cm^3
+sim_printBlockVariables  = .false.
+
+#######################
+#  HYDRO PARAMETERS   #
+#######################
+#
+# No HYDRO parameters needed! HYDRO not included in setup!
+#
+#######################
+#    EOS PARAMETERS   #
+#######################
+#
+# No EOS parameters needed! EOS not included in setup!
+#
+#########################
+#   OUTPUT PARAMETERS   #
+#########################
+#
+# No IO parameters needed! IO is not included in setup!
+#
+#######################
+#   TIME PARAMETERS   #
+#######################
+tmax           = 1.0e-08
+dtmin          = 1.0e-15  # irrelevant -> no Hydro
+dtinit         = 1.0e-14  # irrelevant -> no Hydro
+dtmax          = 1.0e-11  # irrelevant -> no Hydro
+nend           = 1        # irrelevant -> no Hydro
+
+#######################
+#   MESH PARAMETERS   #
+#######################
+
+geometry = cylindrical
+
+xmin = 0.0  # the radial minimum
+xmax = 5.0  # the radial maximum
+ymin = 0.0  # the  axial minimum
+ymax = 10.0 # the  axial maximum
+zmin = 0.0  # irrelevant
+zmax = 0.0  # irrelevant
+
+xl_boundary_type  = "reflecting"
+xr_boundary_type  = "outflow"
+yl_boundary_type  = "outflow"
+yr_boundary_type  = "outflow"
+zl_boundary_type  = "outflow"  # irrelevant
+zr_boundary_type  = "outflow"  # irrelevant
+
+lrefine_min = 6
+lrefine_max = 6
+
+Nblockx = 1         # Number of top-level blocks for x direction
+Nblocky = 1         # Number of top-level blocks for y direction
+Nblockz = 1         # Number of top-level blocks for z direction (irrelevant)

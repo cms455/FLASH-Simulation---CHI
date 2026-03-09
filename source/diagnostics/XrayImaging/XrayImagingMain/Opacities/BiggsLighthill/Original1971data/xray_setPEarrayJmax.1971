@@ -1,0 +1,173 @@
+!!****if* source/diagnostics/XrayImaging/XrayImagingMain/Opacities/BiggsLighthill/xray_setPEarrayJmax
+!!
+!! NAME
+!!
+!!  xray_setPEarrayJmax
+!!
+!! SYNOPSIS
+!!
+!!  call xray_setPEarrayJmax ()
+!!
+!! DESCRIPTION
+!!
+!!  This routine sets the Jmax array for determining the photoelectric
+!!  cross sections according to the F.Biggs and R.Lighthill report:
+!!
+!!       Analytical Approximations for X-Ray Cross Sections II
+!!       Frank Biggs and Ruth Lighthill
+!!       Weapons Effects Research Department
+!!       Sandia Laboratories, December 1971
+!!
+!!  The data is NOT the updated data from the 1988 update of the report!
+!!  This routine can only be called after all the necessary arrays have
+!!  been allocated.
+!!
+!! ARGUMENTS
+!!
+!!***
+subroutine xray_setPEarrayJmax ()
+
+  use xray_BiggsLighthillData,  ONLY : xray_Jmax
+  use Driver_interface,         ONLY : Driver_abortFlash
+
+  implicit none
+
+  logical :: arrayExists
+  logical :: goodShape
+!
+!
+!   ...Check allocation and dimensions of the j-index delimiter array.
+!
+!
+  arrayExists = allocated (xray_Jmax)
+
+  if (.not.arrayExists) then
+       call Driver_abortFlash ('[xray_setPEarrayJmax] ERROR: array xray_Jmax not allocated')
+  end if
+
+  goodShape = size (xray_Jmax) == 100
+
+  if (.not.goodShape) then
+       call Driver_abortFlash ('[xray_setPEarrayJmax] ERROR: array xray_Jmax has bad shape')
+  end if
+!
+!
+!   ...Set the j-index delimiter array
+!
+!
+  xray_Jmax (  1) = 8
+  xray_Jmax (  2) = 8
+  xray_Jmax (  3) = 7
+  xray_Jmax (  4) = 7
+  xray_Jmax (  5) = 7
+  xray_Jmax (  6) = 7
+  xray_Jmax (  7) = 7
+  xray_Jmax (  8) = 6
+  xray_Jmax (  9) = 6
+  xray_Jmax ( 10) = 7
+
+  xray_Jmax ( 11) = 6
+  xray_Jmax ( 12) = 6
+  xray_Jmax ( 13) = 6
+  xray_Jmax ( 14) = 6
+  xray_Jmax ( 15) = 6
+  xray_Jmax ( 16) = 6
+  xray_Jmax ( 17) = 6
+  xray_Jmax ( 18) = 6
+  xray_Jmax ( 19) = 7
+  xray_Jmax ( 20) = 7
+
+  xray_Jmax ( 21) = 6
+  xray_Jmax ( 22) = 5
+  xray_Jmax ( 23) = 5
+  xray_Jmax ( 24) = 5
+  xray_Jmax ( 25) = 6
+  xray_Jmax ( 26) = 6
+  xray_Jmax ( 27) = 6
+  xray_Jmax ( 28) = 8
+  xray_Jmax ( 29) = 7
+  xray_Jmax ( 30) = 8
+
+  xray_Jmax ( 31) = 9
+  xray_Jmax ( 32) = 9
+  xray_Jmax ( 33) = 9
+  xray_Jmax ( 34) = 9
+  xray_Jmax ( 35) = 9
+  xray_Jmax ( 36) = 9
+  xray_Jmax ( 37) = 9
+  xray_Jmax ( 38) = 10
+  xray_Jmax ( 39) = 10
+  xray_Jmax ( 40) = 9
+
+  xray_Jmax ( 41) = 9
+  xray_Jmax ( 42) = 9
+  xray_Jmax ( 43) = 9
+  xray_Jmax ( 44) = 9
+  xray_Jmax ( 45) = 9
+  xray_Jmax ( 46) = 9
+  xray_Jmax ( 47) = 9
+  xray_Jmax ( 48) = 8
+  xray_Jmax ( 49) = 9
+  xray_Jmax ( 50) = 10
+
+  xray_Jmax ( 51) = 10
+  xray_Jmax ( 52) = 10
+  xray_Jmax ( 53) = 10
+  xray_Jmax ( 54) = 11
+  xray_Jmax ( 55) = 11
+  xray_Jmax ( 56) = 12
+  xray_Jmax ( 57) = 12
+  xray_Jmax ( 58) = 12
+  xray_Jmax ( 59) = 12
+  xray_Jmax ( 60) = 11
+
+  xray_Jmax ( 61) = 13
+  xray_Jmax ( 62) = 13
+  xray_Jmax ( 63) = 13
+  xray_Jmax ( 64) = 12
+  xray_Jmax ( 65) = 12
+  xray_Jmax ( 66) = 12
+  xray_Jmax ( 67) = 12
+  xray_Jmax ( 68) = 12
+  xray_Jmax ( 69) = 12
+  xray_Jmax ( 70) = 12
+
+  xray_Jmax ( 71) = 12
+  xray_Jmax ( 72) = 12
+  xray_Jmax ( 73) = 12
+  xray_Jmax ( 74) = 12
+  xray_Jmax ( 75) = 12
+  xray_Jmax ( 76) = 12
+  xray_Jmax ( 77) = 12
+  xray_Jmax ( 78) = 12
+  xray_Jmax ( 79) = 12
+  xray_Jmax ( 80) = 12
+
+  xray_Jmax ( 81) = 12
+  xray_Jmax ( 82) = 12
+  xray_Jmax ( 83) = 12
+  xray_Jmax ( 84) = 12
+  xray_Jmax ( 85) = 12
+  xray_Jmax ( 86) = 12
+  xray_Jmax ( 87) = 12
+  xray_Jmax ( 88) = 12
+  xray_Jmax ( 89) = 12
+  xray_Jmax ( 90) = 12
+
+  xray_Jmax ( 91) = 12
+  xray_Jmax ( 92) = 12
+  xray_Jmax ( 93) = 12
+  xray_Jmax ( 94) = 12
+  xray_Jmax ( 95) = 12
+  xray_Jmax ( 96) = 12
+  xray_Jmax ( 97) = 12
+  xray_Jmax ( 98) = 12
+  xray_Jmax ( 99) = 12
+  xray_Jmax (100) = 12
+!
+!
+!   ...Ready! 
+!
+!
+  return
+end subroutine xray_setPEarrayJmax

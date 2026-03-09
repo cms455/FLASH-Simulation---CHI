@@ -1,0 +1,13 @@
+# One species: cham
+# ./setup -auto magnetoHD/2DCylindricalBiermannTest -2d +hdf5typeio -nxb=24 -nyb=24 +cylindrical +usm3t species=cham
+
+
+REQUIRES Driver
+REQUIRES physics/Hydro
+REQUIRES physics/Hydro/HydroMain/unsplit/MHD_StaggeredMesh
+REQUIRES physics/Eos/EosMain/multiTemp/Gamma
+
+#D sim_killdivb     Divergence B
+#PARAMETER sim_killdivb   LOGICAL    .FALSE. 
+
+VARIABLE TMSP

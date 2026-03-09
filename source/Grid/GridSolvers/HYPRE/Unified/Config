@@ -1,0 +1,50 @@
+##python:genLines
+
+def genLines(setupvars):
+    from globals import GVars
+    setupVars = GVars.setupVars
+
+    from rpStructs import UHYPRE
+    yield "PPDEFINE HYPRE_UNIFIED"
+    yield "LIBRARY lapack [LAPACK::LAPACK]"
+
+# these will define type(hypreSolution) data structures in gr_uhypre
+# need to specify if the pde for each system uses CROSSDERIVS or is just LAPLACIAN
+# as well as the number of UNK variables involved in the system
+# setup will then write corresponding RuntimeParameters_get calls for these in gr_uhypreInit.F90
+# according to the template bin/hypreInitParams.tpl
+    rpSystems = {}
+    rpSystems['MagZ'] = UHYPRE('MagZ', 'CROSSDERIVS', SolverType='"HYPRE_GMRES"', RelTol="1.e-10")
+    rpSystems['Mag'] = UHYPRE('Mag', 'CROSSDERIVS', SolverType='"HYPRE_GMRES"', RelTol="1.e-10")
+
+
+# see bin/rpStructs.py for all runtime parameters these will define. You can change any of the default values
+    # by specifying named **kwargs
+    rpSystems['Viscosity'] = UHYPRE('Viscosity', 'CROSSDERIVS')
+
+    solniVars = {}
+
+    yield 'PPDEFINE NUMSYS %d' % len(rpSystems)
+    nsys = 0
+    systems = []
+    pdes = {}
+    for systm, hyp in rpSystems.items():
+        nsys += 1
+        systems.append(systm)
+        # pdes[systm] = hyp.pde
+        # solniVars[systm] = nsys
+        hyp.iVar = nsys
+        yield 'PPDEFINE I%s %d' % (systm.upper(), nsys)
+        yield hyp.printParms()
+
+    setupVars.set('uHypreSys', rpSystems)
+    # setupVars.set('pdes' , pdes)
+    setupVars.set('solniVars' , solniVars)
+    # setupVars.set('systems' , systems)
+
+
+
+
+
+
+

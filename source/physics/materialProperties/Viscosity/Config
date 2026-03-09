@@ -1,0 +1,12 @@
+# Config file for the Viscosity Unit
+
+DEFAULT ViscosityMain
+
+
+D	  useViscosity flags whether the viscosity material property is being used
+
+PARAMETER useViscosity 		BOOLEAN CONSTANT FALSE
+
+D	  useExplicitViscosity flags whether to use explicit (or implicit) viscosity solver
+PARAMETER useExplicitViscosity 		BOOLEAN TRUE
+

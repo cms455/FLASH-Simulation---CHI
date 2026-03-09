@@ -1,0 +1,11 @@
+#
+D useXrayImaging	 Use X-ray Imaging module
+#
+####################################################################
+
+DEFAULT  XrayImagingMain
+
+PARAMETER useXrayImaging    BOOLEAN  CONSTANT FALSE
+
+# localAPI 
+CHILDORDER localAPI

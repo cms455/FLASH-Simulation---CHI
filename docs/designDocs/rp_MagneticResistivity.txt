@@ -1,0 +1,70 @@
+
+physics/materialProperties/MagneticResistivity
+    useMagneticResistivity [BOOLEAN] CONSTANT [FALSE]
+        flags whether the magnetic resistivity material property is being used
+
+physics/materialProperties/MagneticResistivity/MagneticResistivityMain
+    res_addAnomRes [BOOLEAN] [FALSE]
+        adds anomalous resistivity to classic calculation
+    res_anomCoef [REAL] [0.01]
+        Valid Values: Unconstrained
+        coefficient for anomalous resistivity
+    res_vacDens [REAL] [0.0]
+        Valid Values: Unconstrained
+        cells with density at or below this value treated as vacuum
+    res_vacFrac [REAL] [0.5]
+        Valid Values: Unconstrained
+        cells with vacuum  mass fraction greater than this value treated as
+        vacuum
+    res_vacRes [REAL] [0.0]
+        Valid Values: Unconstrained
+        anomalous vacuum resistivity added to total resistivity for vacuum cells
+    res_vacSpec [STRING] ["vacu"]
+        Valid Values: Unconstrained
+        cells that are this species may be treated as vacuum
+    resistivityForm [STRING] ["perpendicular"]
+        Valid Values: Unconstrained
+        choose the form of the resistive term used in Ohm's Law
+    resistivitySolver [STRING] ["explicit"]
+        Valid Values: Unconstrained
+        choose implicit or explicit solver
+    useMagneticResistivity [BOOLEAN] [TRUE]
+        flags whether the magnetic resistivity material property is being used
+
+physics/materialProperties/MagneticResistivity/MagneticResistivityMain/Constant
+    res_constantCross [REAL] [0.0]
+        Valid Values: Unconstrained
+
+    res_constantParallel [REAL] [0.0]
+        Valid Values: Unconstrained
+
+    res_constantPerpendicular [REAL] [0.0]
+        Valid Values: Unconstrained
+
+    resistivity [REAL] [0.0]
+        Valid Values: Unconstrained
+
+
+physics/materialProperties/MagneticResistivity/MagneticResistivityMain/DaviesWen
+    res_coef [REAL] [1.0]
+        Valid Values: 0.0 to INFTY
+        Constant coefficient for scaling the final resistivity
+    res_ieTimeCoef [REAL] [1.0]
+        Valid Values: 0.0 to INFTY
+        Constant coefficient for scaling ion/ele coupling time
+    res_maxRes [REAL] [-1.0]
+        Valid Values: -1.0, 0.0 to INFTY
+        Ceiling value applied to the magnetic resistivities; use -1.0 to
+        disable.
+
+physics/materialProperties/MagneticResistivity/MagneticResistivityMain/SpitzerHighZ
+    res_coef [REAL] [1.0]
+        Valid Values: 0.0 to INFTY
+        Constant coefficient for scaling the final resistivity
+    res_ieTimeCoef [REAL] [1.0]
+        Valid Values: 0.0 to INFTY
+        Constant coefficient for scaling ion/ele coupling time
+    res_maxRes [REAL] [-1.0]
+        Valid Values: -1.0, 0.0 to INFTY
+        Ceiling value applied to the magnetic resistivities; use -1.0 to
+        disable.
