@@ -47,6 +47,7 @@ Subroutine hy_uhd_shockDetect( blockID )
   use Logfile_interface, ONLY : Logfile_open,Logfile_close
   use Driver_interface,  ONLY : Driver_abortFlash
 
+  use Eos_data, ONLY : eos_pInf
   implicit none
 
 #include "constants.h"
@@ -111,7 +112,7 @@ Subroutine hy_uhd_shockDetect( blockID )
   do k=blkLimits(LOW,KAXIS)-K3D,blkLimits(HIGH,KAXIS)+K3D
      do j=blkLimits(LOW,JAXIS)-K2D,blkLimits(HIGH,JAXIS)+K2D
         do i=blkLimits(LOW,IAXIS)-1,blkLimits(HIGH,IAXIS)+1
-           Vc(i,j,k) = sqrt(U(GAMC_VAR,i,j,k)*U(PRES_VAR,i,j,k)/U(DENS_VAR,i,j,k))
+           Vc(i,j,k) = sqrt(U(GAMC_VAR,i,j,k)*(U(PRES_VAR,i,j,k) + eos_pInf)/U(DENS_VAR,i,j,k))
         enddo
      enddo
   enddo

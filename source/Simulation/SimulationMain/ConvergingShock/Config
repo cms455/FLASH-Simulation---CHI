@@ -1,0 +1,39 @@
+#  Configuration file for the Converging Shock problem
+#  A cylindrical shock wave converging inward in water (stiffened gas EOS)
+
+REQUIRES Driver
+REQUIRES physics/Hydro
+REQUIRES physics/Eos
+
+D sim_pAmbient       Initial ambient pressure (dyn/cm^2)
+PARAMETER sim_pAmbient     REAL    1.01325E6
+
+D sim_rhoAmbient     Initial ambient density (g/cm^3)
+PARAMETER sim_rhoAmbient   REAL    1.0
+
+D sim_pShock         Shock front pressure (dyn/cm^2)
+PARAMETER sim_pShock       REAL    1.0E11
+
+D sim_rhoShock       Shocked density (g/cm^3)
+PARAMETER sim_rhoShock     REAL    1.509
+
+D sim_velShock       Particle velocity behind shock (cm/s, positive = inward)
+PARAMETER sim_velShock     REAL    1.837E5
+
+D sim_rInit          Initial shock radius (cm)
+PARAMETER sim_rInit        REAL    5.0E-3
+
+D sim_shockWidth     Width of the shock shell (cm)
+PARAMETER sim_shockWidth   REAL    5.0E-4
+
+D sim_xctr           Center x coordinate
+PARAMETER sim_xctr         REAL    1.0E-2
+
+D sim_yctr           Center y coordinate
+PARAMETER sim_yctr         REAL    1.0E-2
+
+D sim_zctr           Center z coordinate
+PARAMETER sim_zctr         REAL    1.0E-2
+
+D sim_nsubzones      Number of sub-zones in cells for applying profile
+PARAMETER sim_nsubzones    INTEGER 7   [1 ...]

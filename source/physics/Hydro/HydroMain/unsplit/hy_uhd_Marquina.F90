@@ -47,6 +47,7 @@ Subroutine hy_uhd_Marquina(dir,Vm,Vp,Fstar,speed,ierr)
                                hy_uhd_prim2con,       &
                                hy_uhd_prim2flx
 
+  use Eos_data, ONLY : eos_pInf
   implicit none
 
 #include "constants.h"
@@ -86,8 +87,8 @@ Subroutine hy_uhd_Marquina(dir,Vm,Vp,Fstar,speed,ierr)
   ierr = 0
 
   ! Set sound speed
-  aL2 = Vm(HY_GAMC)*Vm(HY_PRES)/Vm(HY_DENS)
-  aR2 = Vp(HY_GAMC)*Vp(HY_PRES)/Vp(HY_DENS)
+  aL2 = Vm(HY_GAMC)*(Vm(HY_PRES) + eos_pInf)/Vm(HY_DENS)
+  aR2 = Vp(HY_GAMC)*(Vp(HY_PRES) + eos_pInf)/Vp(HY_DENS)
 
   ! Check unphysical negativity
   if ((Vm(HY_DENS) < tiny .and. Vm(HY_DENS) > 0.) .or. &

@@ -78,6 +78,7 @@ subroutine Eos_init()
   call RuntimeParameters_get("eos_singleSpeciesA", eos_singleSpeciesA)
   call RuntimeParameters_get("eos_singleSpeciesZ", eos_singleSpeciesZ)
   call RuntimeParameters_get("eos_logLevel", eos_logLevel)
+  call RuntimeParameters_get("eos_pInf", eos_pInf)
   call RuntimeParameters_get("smalle",eos_smalle)
   call RuntimeParameters_get("eintSwitch",eos_eintSwitch)
 #ifndef EINT_VAR

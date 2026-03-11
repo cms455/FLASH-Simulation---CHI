@@ -110,6 +110,7 @@ Subroutine hy_uhd_getRiemannState(blockID,blkLimits,blkLimitsGC,dt,del,&
                                    Grid_releaseBlkPtr, &
                                    Grid_getCellCoords
 
+  use Eos_data, ONLY : eos_pInf
   implicit none
 
 #include "constants.h"
@@ -877,7 +878,7 @@ Subroutine hy_uhd_getRiemannState(blockID,blkLimits,blkLimitsGC,dt,del,&
                     geoFac    = 2.*Rinv
                  end select
 
-                 cs  = sqrt(U(GAMC_VAR,i,j,k)*U(PRES_VAR,i,j,k)/U(DENS_VAR,i,j,k))
+                 cs  = sqrt(U(GAMC_VAR,i,j,k)*(U(PRES_VAR,i,j,k) + eos_pInf)/U(DENS_VAR,i,j,k))
                  eta = (abs(U(VELX_VAR,i,j,k)) + cs) * dt/del(DIR_X)
                  eta = (1.-eta) / (cs*dt*abs(geoFac))
                  eta = min(1.,eta)

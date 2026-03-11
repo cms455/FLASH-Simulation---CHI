@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(ls:*)",
+      "Bash(python3:*)",
+      "Bash(wsl:*)",
+      "Bash(python:*)",
+      "Bash(rm:*)"
+    ]
+  }
+}

@@ -54,6 +54,7 @@ Subroutine hy_uhd_HLL(dir,Vm,Vp,Fstar,speed,ierr)
   
   use hy_uhd_interface, ONLY : hy_uhd_prim2con,hy_uhd_prim2flx
 
+  use Eos_data, ONLY : eos_pInf
   implicit none
 
 #include "Flash.h"
@@ -98,8 +99,8 @@ Subroutine hy_uhd_HLL(dir,Vm,Vp,Fstar,speed,ierr)
   velNR = Vp(HY_VELX+dir-1)
 
   ! Set sound speed
-  aL2   = Vm(HY_GAMC)*Vm(HY_PRES)/Vm(HY_DENS)
-  aR2   = Vp(HY_GAMC)*Vp(HY_PRES)/Vp(HY_DENS)
+  aL2   = Vm(HY_GAMC)*(Vm(HY_PRES) + eos_pInf)/Vm(HY_DENS)
+  aR2   = Vp(HY_GAMC)*(Vp(HY_PRES) + eos_pInf)/Vp(HY_DENS)
 
 #if defined(FLASH_USM_MHD) || defined(FLASH_UGLM_MHD) /* compute additional MHD waves */
   magNL = Vm(HY_MAGX+dir-1)
@@ -118,8 +119,14 @@ Subroutine hy_uhd_HLL(dir,Vm,Vp,Fstar,speed,ierr)
      speed = 0.0                ! ?? need to return something here
      return
   elseif (aL2 < 0. .or. aR2 < 0.) then
-     ierr = 1
-     return
+     ! Floor for stiffened gas: use minimum sound speed
+     if (eos_pInf > 0.0) then
+        if (aL2 < 0.) aL2 = Vm(HY_GAMC) * eos_pInf / Vm(HY_DENS)
+        if (aR2 < 0.) aR2 = Vp(HY_GAMC) * eos_pInf / Vp(HY_DENS)
+     else
+        ierr = 1
+        return
+     end if
   else
 
 #if defined(FLASH_USM_MHD) || defined(FLASH_UGLM_MHD) /* for MHD */

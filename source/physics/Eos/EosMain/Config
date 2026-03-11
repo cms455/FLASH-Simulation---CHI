@@ -54,7 +54,10 @@ PARAMETER    eintSwitch   REAL    0.0
 
 
 D gamma       Ratio of specific heats for gas (available ONLY for Eos/Gamma)
-PARAMETER gamma         REAL    1.6667 [0.0 to ] 
+PARAMETER gamma         REAL    1.6667 [0.0 to ]
+
+D eos_pInf    Stiffened gas pressure offset p_infinity (0 = ideal gas)
+PARAMETER eos_pInf      REAL    0.0    [0.0 to ] 
 
 D gammaA       Ratio of specific heats for gas (available ONLY for Eos/Gamma)
 PARAMETER gammaA         REAL    1.6667 [0.0 to ] 

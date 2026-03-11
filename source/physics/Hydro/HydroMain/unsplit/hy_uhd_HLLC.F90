@@ -56,6 +56,7 @@ Subroutine hy_uhd_HLLC(dir,Vm,Vp,Fstar,speed,ierr)
   use Driver_interface, ONLY : Driver_abortFlash
   use Hydro_data,       ONLY : hy_tiny, fP => hy_fPresInMomFlux
 
+  use Eos_data, ONLY : eos_pInf
   implicit none
 
 #include "constants.h"
@@ -99,8 +100,8 @@ Subroutine hy_uhd_HLLC(dir,Vm,Vp,Fstar,speed,ierr)
   velNR = Vp(HY_VELX+dir-1)
 
   ! Set sound speed
-  aL2   = Vm(HY_GAMC)*Vm(HY_PRES)/Vm(HY_DENS)
-  aR2   = Vp(HY_GAMC)*Vp(HY_PRES)/Vp(HY_DENS)
+  aL2   = Vm(HY_GAMC)*(Vm(HY_PRES) + eos_pInf)/Vm(HY_DENS)
+  aR2   = Vp(HY_GAMC)*(Vp(HY_PRES) + eos_pInf)/Vp(HY_DENS)
 
 
   ! Set zero magnetic quantities by default for hydro
@@ -124,8 +125,14 @@ Subroutine hy_uhd_HLLC(dir,Vm,Vp,Fstar,speed,ierr)
      speed = 0.0                ! ?? need to return something here
      return
   elseif (aL2 < 0. .or. aR2 < 0.) then
-     ierr = 1
-     return
+     ! Floor for stiffened gas: use minimum sound speed
+     if (eos_pInf > 0.0) then
+        if (aL2 < 0.) aL2 = Vm(HY_GAMC) * eos_pInf / Vm(HY_DENS)
+        if (aR2 < 0.) aR2 = Vp(HY_GAMC) * eos_pInf / Vp(HY_DENS)
+     else
+        ierr = 1
+        return
+     end if
   else
 #ifdef FLASH_UHD_HYDRO /* for hydro */
      cfL = sqrt(aL2)

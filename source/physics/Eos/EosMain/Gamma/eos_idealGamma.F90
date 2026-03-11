@@ -232,7 +232,7 @@ subroutine eos_idealGamma(mode, vecLen, eosData, vecBegin,vecEnd, massFrac, mask
 
 !==============================================================================
   use Eos_data, ONLY : eos_gasConstant, eos_gamma, &
-       eos_singleSpeciesA, eos_singleSpeciesZ
+       eos_singleSpeciesA, eos_singleSpeciesZ, eos_pInf
   use eos_idealGammaData, ONLY: eos_gammam1
   use Driver_interface, ONLY : Driver_abortFlash
 
@@ -304,17 +304,34 @@ subroutine eos_idealGamma(mode, vecLen, eosData, vecBegin,vecEnd, massFrac, mask
   do i = ilo,ihi
      eosData(gamc+i) = eos_gamma
      eosData(abar+i) = eos_singleSpeciesA
-     eosData(zbar+i) = eos_singleSpeciesZ    
+     eosData(zbar+i) = eos_singleSpeciesZ
   end do
+
+  ! For stiffened gas, gamc must be updated after P is computed
+  ! so that c^2 = gamc * P / rho = gamma * (P + pInf) / rho.
+  ! We do this after the mode-dependent block below.
 
 
   ! density, temperature taken as input
   if (mode == MODE_DENS_TEMP) then
 
-     eosData(pres+ilo:pres+ihi) = eos_gasConstant*eosData(dens+ilo:dens+ihi) * &
-                                 eosData(temp+ilo:temp+ihi) / eosData(abar+ilo:abar+ihi)
      eosData(eint+ilo:eint+ihi) = ggprod * eosData(temp+ilo:temp+ihi) &
                                  / eosData(abar+ilo:abar+ihi)
+     eosData(pres+ilo:pres+ihi) = eos_gasConstant*eosData(dens+ilo:dens+ihi) * &
+                                 eosData(temp+ilo:temp+ihi) / eosData(abar+ilo:abar+ihi) &
+                                 - eos_gamma * eos_pInf
+
+     ! Pressure floor for stiffened gas
+     if (eos_pInf > 0.0) then
+        do i = ilo, ihi
+           if (eosData(pres+i) < -0.99 * eos_pInf) then
+              eosData(pres+i) = -0.99 * eos_pInf
+              eosData(eint+i) = (eosData(pres+i) + eos_gamma * eos_pInf) &
+                                * eos_gammam1 / eosData(dens+i)
+           end if
+        end do
+     end if
+
      eosData(entr+ilo:entr+ihi) = (eosData(pres+ilo:pres+ihi)/eosData(dens+ilo:dens+ihi) +  &
              &  eosData(eint+ilo:eint+ihi))/eosData(temp+ilo:temp+ihi)
 
@@ -325,7 +342,22 @@ subroutine eos_idealGamma(mode, vecLen, eosData, vecBegin,vecEnd, massFrac, mask
      ggprodinv = 1. / ggprod
      gam1inv   = 1. / eos_gammam1
      eosData(pres+ilo:pres+ihi) = eosData(dens+ilo:dens+ihi) * &
-                                    eosData(eint+ilo:eint+ihi) * gam1inv
+                                    eosData(eint+ilo:eint+ihi) * gam1inv &
+                                    - eos_gamma * eos_pInf
+
+     ! Pressure floor for stiffened gas: prevent P < -pInf (unphysical)
+     ! This ensures c^2 = gamma*(P+pInf)/rho > 0 everywhere
+     if (eos_pInf > 0.0) then
+        do i = ilo, ihi
+           if (eosData(pres+i) < -0.99 * eos_pInf) then
+              eosData(pres+i) = -0.99 * eos_pInf
+              ! Recalculate eint to be thermodynamically consistent
+              eosData(eint+i) = (eosData(pres+i) + eos_gamma * eos_pInf) &
+                                * eos_gammam1 / eosData(dens+i)
+           end if
+        end do
+     end if
+
      eosData(temp+ilo:temp+ihi) = eosData(eint+ilo:eint+ihi) * ggprodinv * &
                                     eosData(abar+ilo:abar+ihi)
      eosData(entr+ilo:entr+ihi) = (eosData(pres+ilo:pres+ihi)/eosData(dens+ilo:dens+ihi) +  &
@@ -337,7 +369,8 @@ subroutine eos_idealGamma(mode, vecLen, eosData, vecBegin,vecEnd, massFrac, mask
 
      ggprodinv = 1. / ggprod
      gam1inv   = 1. / eos_gammam1
-     eosData(eint+ilo:eint+ihi) = eosData(pres+ilo:pres+ihi) * eos_gammam1 / &
+     eosData(eint+ilo:eint+ihi) = (eosData(pres+ilo:pres+ihi) + &
+                                   eos_gamma * eos_pInf) * eos_gammam1 / &
                                    eosData(dens+ilo:dens+ihi)
      eosData(temp+ilo:temp+ihi) = eosData(eint+ilo:eint+ihi) * ggprodinv * &
                                    eosData(abar+ilo:abar+ihi)
@@ -349,6 +382,9 @@ subroutine eos_idealGamma(mode, vecLen, eosData, vecBegin,vecEnd, massFrac, mask
      call Driver_abortFlash("[Eos] Unrecognized input mode given to Eos")
   endif
 
+
+  ! For stiffened gas, gamc remains gamma. The sound speed correction
+  ! c^2 = gamma*(P+pInf)/rho is handled directly in hy_uhd_eigenParameters.
 
   if(present(mask)) then
 

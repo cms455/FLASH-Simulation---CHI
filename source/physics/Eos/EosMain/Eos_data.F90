@@ -50,6 +50,7 @@ module Eos_data
   real, save :: eos_singleSpeciesZ
 !  real, save :: eos_gammam1
   real, save :: eos_eintSwitch
+  real, save :: eos_pInf = 0.0
   integer, save :: eos_type, eos_meshMe, eos_meshNumProcs, eos_globalMe
 
   ! maximum number of iterations for the Newton loop to find T from e

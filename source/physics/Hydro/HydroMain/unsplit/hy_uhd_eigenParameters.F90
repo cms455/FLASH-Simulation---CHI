@@ -41,8 +41,9 @@
 
 Subroutine hy_uhd_eigenParameters(V,dir,U_normal,C_fast,C_alfn,C_slow,A_f,A_s,B_beta,C_hyp)
 
-  use Hydro_data!,        ONLY : hy_meshMe,hy_forceHydroLimit
-  use Driver_data,       ONLY : dr_nStep 
+  use Hydro_data
+  use Eos_data, ONLY : eos_pInf
+  use Driver_data,       ONLY : dr_nStep
   use Driver_interface,  ONLY : Driver_abortFlash
   use Logfile_interface, ONLY : Logfile_stampMessage,Logfile_open,Logfile_close
 
@@ -77,7 +78,7 @@ Subroutine hy_uhd_eigenParameters(V,dir,U_normal,C_fast,C_alfn,C_slow,A_f,A_s,B_
 
 
   U_normal = V(HY_VELX+dir-1)
-  a2 = V(HY_GAMC)*V(HY_PRES)/V(HY_DENS)
+  a2 = V(HY_GAMC)*(V(HY_PRES) + eos_pInf)/V(HY_DENS)
   !C_fast = sqrt(a2)
 
   if (a2 .le. 0.) then

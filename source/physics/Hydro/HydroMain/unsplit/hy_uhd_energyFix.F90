@@ -81,6 +81,7 @@ Subroutine hy_uhd_energyFix(blockID,blkLimits,dt,dtOld,del,eosMode,rangeSwitch,n
   use Grid_interface, ONLY : Grid_getBlkPtr, Grid_releaseBlkPtr,&
                              Grid_getCellCoords
 
+  use Eos_data, ONLY : eos_pInf
   implicit none
 
   !! ---- Argument List ----------------------------------
@@ -291,7 +292,7 @@ Subroutine hy_uhd_energyFix(blockID,blkLimits,dt,dtOld,del,eosMode,rangeSwitch,n
                  ! ------------------------------------------------------------------------!
                  ! Time step calculation for the next run                                  !
                  ! ------------------------------------------------------------------------!
-                 sndspd2  = U(GAMC_VAR,i,j,k)*U(PRES_VAR,i,j,k)/U(DENS_VAR,i,j,k)
+                 sndspd2  = U(GAMC_VAR,i,j,k)*(U(PRES_VAR,i,j,k) + eos_pInf)/U(DENS_VAR,i,j,k)
 
 #if defined(FLASH_USM_MHD) || defined(FLASH_UGLM_MHD) /*compute additional magneto-acoustic speeds for MHD */
                  bbx2 = U(MAGX_VAR,i,j,k)**2/U(DENS_VAR,i,j,k)

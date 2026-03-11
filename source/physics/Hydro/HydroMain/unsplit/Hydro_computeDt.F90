@@ -85,6 +85,7 @@ Subroutine Hydro_computeDt( blockID,       &
 #endif
   use Grid_interface, ONLY : Grid_getBlkBC
   use Driver_interface, ONLY : Driver_abortFlash
+  use Eos_data, ONLY : eos_pInf
   implicit none
 
   !! Arguments type declaration ------------------------------------------
@@ -252,7 +253,7 @@ Subroutine Hydro_computeDt( blockID,       &
                     localCfl = minval(U(CFL_VAR,imS:ipS,jmS:jpS,kmS:kpS))
                  end if
 #endif
-                 sndspd2 = U(GAMC_VAR,i,j,k)*U(PRES_VAR,i,j,k)/U(DENS_VAR,i,j,k)
+                 sndspd2 = U(GAMC_VAR,i,j,k)*(U(PRES_VAR,i,j,k) + eos_pInf)/U(DENS_VAR,i,j,k)
                  cfx2    = sndspd2
                  cfy2    = sndspd2
                  cfz2    = sndspd2
@@ -262,7 +263,7 @@ Subroutine Hydro_computeDt( blockID,       &
                  bby2 = U(MAGY_VAR,i,j,k)**2/U(DENS_VAR,i,j,k)
                  bbz2 = U(MAGZ_VAR,i,j,k)**2/U(DENS_VAR,i,j,k)
                  b2   = bbx2 + bby2 + bbz2
-                 sndspd2= U(GAMC_VAR,i,j,k)*U(PRES_VAR,i,j,k)/U(DENS_VAR,i,j,k)
+                 sndspd2= U(GAMC_VAR,i,j,k)*(U(PRES_VAR,i,j,k) + eos_pInf)/U(DENS_VAR,i,j,k)
 
                  !! Use this form to avoid negative argument in sqrt
                  cfx2 = .5*((sndspd2+b2)+sqrt((sndspd2-b2)*(sndspd2-b2)+4.*sndspd2*(bby2+bbz2)))
