@@ -99,7 +99,7 @@ CFLAGS_NCMPI = -I${NCMPI_PATH}/include
 #  _DEBUG, and _TEST cases.
 #----------------------------------------------------------------------------
 
-LFLAGS_OPT   = -ggdb -o
+LFLAGS_OPT   = -ggdb -no-pie -o
 LFLAGS_DEBUG = -ggdb -O0 -o
 LFLAGS_TEST  = -ggdb -O0 -o
 

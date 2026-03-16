@@ -1,0 +1,117 @@
+#  Runtime parameters for Four Laser Ring Shock in Water
+#  2D Cartesian (x-y top-down view)
+#  Stiffened gas EOS for water (Cochran-Chan: gamma=4.4, p_inf=6.0e9)
+#  Domain: 350 um x 350 um, ring at r=150 um centered
+
+#  Stiffened gas EOS parameters (water)
+#  Sound speed: c = sqrt(gamma*(P+pInf)/rho) ~ 1625 m/s
+gamma           = 4.4
+eos_pInf        = 6.0E9
+eos_singleSpeciesA = 18.015
+eos_singleSpeciesZ = 10.0
+
+#  Initial conditions: uniform water at rest
+#  Energy injection handled by Simulation_adjustEvolution
+#  Pulse 1: 0.05 mJ at r=150 um, FWHM_t=500 ps, 5% spatial noise
+sim_pAmbient    = 1.01325E6
+sim_rhoAmbient  = 1.0
+sim_pShock      = 1.01325E6
+sim_rhoShock    = 1.0
+sim_velShock    = 0.0
+sim_rInit       = 1.5E-2
+sim_shockWidth  = 5.0E-4
+
+#  Center of domain (175 um, 175 um)
+sim_xctr        = 1.75E-2
+sim_yctr        = 1.75E-2
+sim_zctr        = 0.0
+
+#  Computational volume
+#  2D Cartesian (x-y top-down view), 350 um x 350 um
+#  z-thickness = 30 um handled analytically in source term normalization
+geometry        = "cartesian"
+xmin            = 0.0
+xmax            = 3.5E-2
+ymin            = 0.0
+ymax            = 3.5E-2
+
+#  Boundary conditions (outflow on all sides)
+xl_boundary_type = "outflow"
+xr_boundary_type = "outflow"
+yl_boundary_type = "outflow"
+yr_boundary_type = "outflow"
+
+#  Simulation time parameters
+tmax            = 1.2E-7
+nend            = 999999
+cfl             = 0.2
+dtinit          = 1.0E-14
+dtmax           = 1.0E-12
+
+#  I/O parameters
+basenm          = "lrs_"
+restart         = .true.
+log_file        = "lrs.log"
+run_comment     = "Four laser ring shock - scout pulse 0.05mJ@150um FWHM500ps 5%noise - 50ns"
+
+#  Checkpoint file output (every 0.5 ns)
+checkpointFileIntervalTime = 5.0E-10
+checkpointFileIntervalStep = 0
+checkpointFileNumber = 100
+
+#  Plot file output (every 0.5 ns)
+plotfileIntervalTime = 5.0E-10
+plotfileIntervalStep = 0
+plotfileNumber = 0
+
+plot_var_1 = "dens"
+plot_var_2 = "pres"
+plot_var_3 = "temp"
+
+#  Adaptive mesh refinement
+lrefine_max     = 5
+lrefine_min     = 1
+refine_var_1    = "pres"
+refine_var_2    = "dens"
+
+#  Small values (appropriate for water: rho~1, P~1e6)
+smallp          = 1.0E4
+smlrho          = 1.0E-6
+smallt          = 10.0
+smalle          = 1.0E0
+smallu          = 1.0E-10
+smallx          = 1.0E-20
+
+eintSwitch      = 1.0E-4
+
+#  Root block layout (8x8 = 64 root blocks)
+#  350 um / (8*16) = 2.73 um base cell size
+nblockx = 8
+nblocky = 8
+
+#  Processor layout
+iProcs = 1
+jProcs = 1
+kProcs = 1
+
+## Unsplit Hydro Solver Parameters
+order           = 1
+slopeLimiter    = "minmod"
+LimitedSlopeBeta = 1.0
+charLimiting    = .true.
+
+use_avisc       = .true.
+cvisc           = 0.05
+use_flattening  = .true.
+use_steepening  = .false.
+use_upwindTVD   = .false.
+
+RiemannSolver   = "HLL"
+entropy         = .false.
+
+shockDetect     = .true.
+
+## Super-time-stepping
+useSTS          = .false.
+nstepTotalSTS   = 5
+nuSTS           = 0.2

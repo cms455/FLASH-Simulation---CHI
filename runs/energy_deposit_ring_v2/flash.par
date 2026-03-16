@@ -1,0 +1,118 @@
+#  Runtime parameters for Laser Energy Deposit into Ring (v2)
+#  150 um diameter ring, FWHM=1 um, reduced energy
+#  Ideal gas EOS, gamma=1.4
+
+#  Ideal gas parameters (diatomic, air-like)
+gamma           = 1.4
+eos_pInf        = 0.0
+eos_singleSpeciesA = 28.97
+eos_singleSpeciesZ = 14.0
+
+#  Energy deposition parameters
+#  Ring: r=75 um, FWHM=1 um, Gaussian profile
+#  Reduced energy: P_shock = 7.973E8 dyn/cm^2 (two orders below original)
+#
+#  No initial velocity or density change (pure energy deposit)
+sim_pAmbient    = 1.01325E6
+sim_rhoAmbient  = 1.225E-3
+sim_pShock      = 7.973E8
+sim_rhoShock    = 1.225E-3
+sim_velShock    = 0.0
+sim_rInit       = 7.5E-3
+sim_shockWidth  = 1.0E-4
+
+#  Center of domain
+sim_xctr        = 5.0E-2
+sim_yctr        = 5.0E-2
+sim_zctr        = 5.0E-2
+
+#  Computational volume (1000 um x 1000 um, centered at 500 um)
+geometry        = "cartesian"
+xmin            = 0.0
+xmax            = 1.0E-1
+ymin            = 0.0
+ymax            = 1.0E-1
+zmin            = 0.0
+zmax            = 1.0E-3
+
+#  Boundary conditions
+xl_boundary_type = "outflow"
+xr_boundary_type = "outflow"
+yl_boundary_type = "outflow"
+yr_boundary_type = "outflow"
+zl_boundary_type = "reflect"
+zr_boundary_type = "reflect"
+
+#  Simulation time parameters (70 ns)
+tmax            = 7.0E-8
+nend            = 999999
+cfl             = 0.3
+dtinit          = 1.0E-13
+dtmax           = 1.0E-11
+
+#  I/O parameters
+basenm          = "edep_"
+restart         = .true.
+log_file        = "edep.log"
+run_comment     = "Energy deposit ring v2 - FWHM=1um, P_shock=7.973E8, 50ns convergence"
+
+#  Checkpoint file output (every 1 ns)
+checkpointFileIntervalTime = 1.0E-9
+checkpointFileIntervalStep = 0
+checkpointFileNumber = 50
+
+#  Plot file output (every 1 ns)
+plotfileIntervalTime = 1.0E-9
+plotfileIntervalStep = 0
+plotfileNumber = 50
+
+plot_var_1 = "dens"
+plot_var_2 = "pres"
+plot_var_3 = "temp"
+
+#  Adaptive mesh refinement
+lrefine_max     = 4
+lrefine_min     = 1
+refine_var_1    = "pres"
+refine_var_2    = "dens"
+
+#  Small values
+smallp          = 1.0E2
+smlrho          = 1.0E-8
+smallt          = 1.0
+smalle          = 1.0E0
+smallu          = 1.0E-10
+smallx          = 1.0E-20
+
+eintSwitch      = 1.0E-4
+
+#  Root block layout (8x8 = 64 root blocks for fine base grid)
+nblockx = 8
+nblocky = 8
+
+#  Processor layout
+iProcs = 1
+jProcs = 1
+kProcs = 1
+
+## Unsplit Hydro Solver Parameters
+order           = 1
+slopeLimiter    = "minmod"
+LimitedSlopeBeta = 1.0
+charLimiting    = .true.
+
+use_avisc       = .true.
+cvisc           = 0.05
+use_flattening  = .true.
+use_steepening  = .false.
+use_upwindTVD   = .false.
+
+RiemannSolver   = "HLL"
+entropy         = .false.
+
+shockDetect     = .true.
+
+## Super-time-stepping
+useSTS          = .false.
+nstepTotalSTS   = 5
+nuSTS           = 0.2

@@ -1,7 +1,11 @@
-# Entire object directory (compiled files)
+# Entire compiled object directory
 object/
 
-# FLASH binary output files
+# Entire run directories (large HDF5 checkpoint/plot files)
+sedov_run/
+
+# Any future run directories
+*_run/
 *_hdf5_chk_*
 *_hdf5_plt_cnt_*
 *_hdf5_part_*
@@ -14,5 +18,18 @@ object/
 amr_runtime_parameters.dump
 LargestSummary.out
 
+# Compiled binaries
+flash4
+
 # Tar archives
 *.tar.gz
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Watch and plot output
+watch_and_plot.out
+
+# Data files
+*.dat
